@@ -1,0 +1,25 @@
+人福·仁福 RENFU — Open Agent Service Network
+Copyright (c) 2026 惠子鑫（huizixin） <zixin_hui@163.com>
+
+本项目的理念、目标、建设内容与命名由惠子鑫（huizixin）提出。
+任何人可基于本理念与仓库中已有代码继续开发、部署与撰写实现，须保留本署名与相应许可声明。
+
+一、权威版本
+- docs/RENFU-00-vision-naming-v1.0.md 中第一节至第五节为 RENFU-00 v1.0 冻结正文，SHA-256：
+  aa5b1d4e1e49aa2797b4fb01ee71b9148891760597f2c00cc9a5ac42bfd6f684
+- 任何修订须通过 RFC 形成新版本文件（如 RENFU-00 v1.1），不得改写 v1.0 或分发篡改版冒充官方。
+- 翻译、注释与改编版须标明「非权威改编」及是否修改。
+
+二、许可分层
+- 文档、RFC 与治理文件：CC BY-SA 4.0（见 LICENSE-DOCS）。署名惠子鑫（huizixin），改编版须以相同许可共享。
+- 源代码、schema、网页代码、脚本与配置：Business Source License 1.1（见 LICENSE），Change License 为 Apache License 2.0，每个版本首次公开发布起 4 周年为该版本 Change Date。
+
+三、BSL 1.1 Additional Use Grant 摘要（以 LICENSE 全文为准）
+- 自然人可为自己非商业目的生产使用，包括部署并使用自己的私有云；
+- 硬件厂商可将个人助手嵌入硬件设备交付给最终用户，但必须提供配置项让最终用户把助手云端接入到用户自己选择、自己控制的云服务，不得强制绑定厂商云或禁止用户切换；
+- 非营利、教育与科研机构可为非商业目的生产使用；
+- 上述之外的公司托管/代管服务或产品化转售盈利，在 Change Date 前需向许可人购买商业许可。
+
+四、「开源」释义
+RENFU-00 中的「开源」指源码开放、可自部署、可审计、可分叉继续开发、可镜像、用户可迁移；
+商业生产使用受 BSL 1.1 约束，Change Date 后对应版本按 Apache-2.0 完全开放。

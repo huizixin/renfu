@@ -1,0 +1,47 @@
+# 文档索引与编号体系
+
+本目录存放人福·仁福 RENFU 的项目级规则、权威文档与规划。所有文档适用 `CC BY-SA 4.0`（署名惠子鑫 huizixin），规则变更走 RFC PR，不写进全局或私有记忆。
+
+## 文档编号
+
+| 编号 | 文档 | 归属 | 状态 |
+|---|---|---|---|
+| RENFU-00 | [理念、目标、建设内容与命名 v1.0](RENFU-00-vision-naming-v1.0.md) | 全项目 | **ratified（冻结权威版）** |
+| RENFU-01 | Axis 能力清单 / 签名 / 版本 / 透明日志 / 争议与「不做清单」规范 | P0 独立规范层 | planned |
+| RENFU-02 | Mercury 服务接入与回执规范 | P2 支撑套件 | planned |
+| RENFU-03 | Sol 登记台 API、数据模型与中性检索契约 | P1 | planned |
+| RENFU-04 | Luna / Venus 端侧隐私、审批与支付授权协议 | P3 / P5 | planned |
+| RENFU-05 | Mars 运行时与工具调用安全边界 | P4 | planned |
+| RENFU-06 | Jupiter 硬件参考入口与隐私指示要求 | P6 | planned |
+| RENFU-07 | Saturn 联邦镜像、透明日志同步与偏好迁移 | P7 | planned |
+
+## 项目级治理与规划文档
+
+| 文件 | 用途 |
+|---|---|
+| [`../AGENTS.md`](../AGENTS.md) | 所有智能体通读的唯一规则入口 |
+| [`../README.md`](../README.md) | 项目总入口与八域速查 |
+| [`../LICENSE`](../LICENSE) | 代码许可 BSL 1.1（Change License Apache-2.0） |
+| [`../LICENSE-DOCS`](../LICENSE-DOCS) | 文档许可 CC BY-SA 4.0 全文 |
+| [`../NOTICE`](../NOTICE) | 署名、权威版本哈希、商业使用与硬件接入边界 |
+| [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) | 阶段路线图 S0～S8、依赖、里程碑与风险 |
+| [GIT-AND-LICENSE-STANDARD.md](GIT-AND-LICENSE-STANDARD.md) | 许可署名、单仓 Git 管理、CI 门禁与维护权交接 |
+| [WEBSITE-PLAN.md](WEBSITE-PLAN.md) | 官网设计、内容结构与 GitHub Pages 上线说明 |
+| [`../GOVERNANCE.md`](../GOVERNANCE.md) | RFC、分权、争议与维护权移交 |
+| [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | 贡献方式、提交身份、DCO 与 PR 自查 |
+| [rfcs/README.md](rfcs/README.md) | RFC 提案索引与模板 |
+
+## 单仓八域映射（全部在 `huizixin/renfu`）
+
+| 编号 | 中文名 | 代号 | 目录 / 包名 | 归属 | 状态 |
+|---|---|---|---|---|---|
+| P0 | 枢·协议治理 | Axis | `specs/axis/`、`packages/axis/`（`@renfu/axis`） | 独立规范层 | 待具体实现 |
+| P1 | 明·中性登记台 | Sol | `packages/sol/`（`@renfu/sol`） | 主线产品：登记平台 | 待具体实现 |
+| P2 | 桥·服务接入套件 | Mercury | `packages/mercury/`（`@renfu/mercury`） | 支撑套件 | 待具体实现 |
+| P3 | 守·端侧网关 | Luna | `packages/luna/`（`@renfu/luna`） | 个人助手模块 | 待具体实现 |
+| P4 | 思·云侧运行时 | Mars | `packages/mars/`（`@renfu/mars`） | 个人助手模块 | 待具体实现 |
+| P5 | 契·身份支付审计 | Venus | `packages/venus/`（`@renfu/venus`） | 个人助手横切模块 | 待具体实现 |
+| P6 | 形·硬件参考入口 | Jupiter | `packages/jupiter/`（`@renfu/jupiter`） | 文档 + 模拟器 | 待具体实现 |
+| P7 | 联·联邦镜像 | Saturn | `packages/saturn/`（`@renfu/saturn`） | 登记平台后置模块 | 待具体实现 |
+
+`renfu-` 仓库前缀保留为将来某一域独立发布/拆分时的命名约定（可用 `git subtree split` 或 `git filter-repo` 提取）。

@@ -1,0 +1,13 @@
+name: 安全问题（请勿在此公开细节）
+description: 安全漏洞请使用 GitHub 私密漏洞报告或邮件 zixin_hui@163.com
+title: "[安全] "
+labels: ["security"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **重要**：公开 Issue 会暴露未修复漏洞。请改用仓库 Security 标签页的「Report a vulnerability」，或私信 `zixin_hui@163.com`。本模板仅用于一般性安全流程讨论，请勿填写漏洞利用细节、密钥或真实用户数据。
+  - type: textarea
+    id: topic
+    attributes:
+      label: 一般性安全流程建议（不含未修复漏洞细节）

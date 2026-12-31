@@ -1,0 +1,146 @@
+name: PR Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  dco:
+    name: DCO 与提交身份校验
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 校验每个提交的 Signed-off-by 与作者一致
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="origin/${{ github.base_ref }}"
+          elif git rev-parse --verify HEAD^ >/dev/null 2>&1; then
+            BASE="HEAD^"
+          else
+            BASE="$(git hash-object -t tree /dev/null)"
+          fi
+          python3 - "$BASE" <<'PY'
+          import subprocess, sys
+          base = sys.argv[1]
+          out = subprocess.check_output(["git", "log", f"{base}..HEAD", "--format=%H%x1f%an <%ae>%x1f%B%x00"], text=True)
+          commits = [c for c in out.split("\x00") if c.strip()]
+          failed = False
+          for entry in commits:
+              parts = entry.strip().split("\x1f", 2)
+              if len(parts) < 3:
+                  continue
+              sha, author, body = parts
+              expected = "Signed-off-by: " + author
+              if expected not in body:
+                  print(f"DCO 缺失或不一致：{sha[:8]} 需要 {expected}")
+                  failed = True
+          if failed:
+              sys.exit(1)
+          print(f"DCO 校验通过（{len(commits)} 个提交）")
+          PY
+
+  boundary:
+    name: 单仓规范与实现路径边界
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 禁止同一 PR 混改 specs/axis 与 packages
+        shell: bash
+        run: |
+          FILES="$(git diff --name-only origin/${{ github.base_ref }}...HEAD)"
+          echo "$FILES" | grep -q '^specs/axis/' && SPEC=1 || SPEC=0
+          echo "$FILES" | grep -q '^packages/' && PKG=1 || PKG=0
+          if [ "$SPEC" = "1" ] && [ "$PKG" = "1" ]; then
+            echo "禁止同一 PR 同时改动 specs/axis/** 与 packages/**；请先定稿规范版本，再跟进实现。"
+            exit 1
+          fi
+          echo "路径边界校验通过"
+
+  standards:
+    name: 命名、署名、冻结正文与官网静态检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 必备文件与冻结正文哈希
+        shell: bash
+        run: |
+          for f in AGENTS.md README.md LICENSE LICENSE-DOCS NOTICE index.html .nojekyll scripts/setup-git-identity.sh docs/INDEX.md docs/RENFU-00-vision-naming-v1.0.md docs/IMPLEMENTATION-PLAN.md docs/GIT-AND-LICENSE-STANDARD.md docs/WEBSITE-PLAN.md; do
+            test -f "$f" || { echo "缺少必备文件：$f"; exit 1; }
+          done
+          HASH="$(head -c 11958 docs/RENFU-00-vision-naming-v1.0.md | shasum -a 256 | awk '{print $1}')"
+          test "$HASH" = "aa5b1d4e1e49aa2797b4fb01ee71b9148891760597f2c00cc9a5ac42bfd6f684" || { echo "RENFU-00 v1.0 冻结正文被改动"; exit 1; }
+          echo "必备文件与冻结正文校验通过"
+      - name: 旧命名与敏感样本扫描
+        shell: bash
+        run: |
+          if grep -rniE '七曜周行|HEPTAD|heptad-|@heptad/|Genesis|SevenDays' \
+              --exclude-dir=.git --exclude=LICENSE-DOCS --exclude=LICENSE \
+              --exclude=AGENTS.md --exclude=RENFU-00-vision-naming-v1.0.md \
+              --exclude=WEBSITE-PLAN.md --exclude=pr-checks.yml . ; then
+            echo "发现禁用旧命名或宗教叙事用词"
+            exit 1
+          fi
+          echo "命名扫描通过"
+      - name: 静态页面结构、本地链接与许可署名检查
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          from html.parser import HTMLParser
+
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.hrefs = []
+                  self.srcs = []
+              def handle_starttag(self, tag, attrs):
+                  d = dict(attrs)
+                  if "id" in d:
+                      self.ids.add(d["id"])
+                  if tag == "a" and "href" in d:
+                      self.hrefs.append(d["href"])
+                  if tag in ("link", "script", "img") and ("href" in d or "src" in d):
+                      self.srcs.append(d.get("href") or d.get("src"))
+
+          html = open("index.html", encoding="utf-8").read()
+          p = Check()
+          p.feed(html)
+          required_ids = {"vision", "goals", "domains", "roadmap", "contribute", "p0-axis", "p7-saturn"}
+          missing = required_ids - p.ids
+          if missing:
+              sys.exit(f"官网缺少区块锚点：{sorted(missing)}")
+          if "待具体实现" not in html or "惠子鑫" not in html:
+              sys.exit("官网缺少「待具体实现」标注或署名")
+          if re.search(r'https?://(cdn|unpkg|fonts\.googleapis)', html):
+              sys.exit("官网不允许外部 CDN 依赖")
+
+          local_targets = []
+          for h in p.hrefs + p.srcs:
+              if not h or h.startswith(("http://", "https://", "mailto:", "data:", "#")):
+                  continue
+              local_targets.append(h.split("#", 1)[0])
+
+          for name in ["README.md", "docs/INDEX.md", "docs/IMPLEMENTATION-PLAN.md",
+                       "docs/GIT-AND-LICENSE-STANDARD.md", "docs/WEBSITE-PLAN.md",
+                       "docs/rfcs/README.md", "CONTRIBUTING.md", "GOVERNANCE.md"]:
+              text = open(name, encoding="utf-8").read()
+              for m in re.finditer(r'\]\(([^)]+)\)', text):
+                  target = m.group(1).split("#", 1)[0]
+                  if not target or target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  local_targets.append(os.path.normpath(os.path.join(os.path.dirname(name), target)))
+
+          bad = [t for t in local_targets if t and not os.path.exists(t)]
+          if bad:
+              sys.exit("失效本地链接：" + ", ".join(sorted(set(bad))))
+          print(f"官网结构与 {len(set(local_targets))} 个本地链接校验通过")
+          PY

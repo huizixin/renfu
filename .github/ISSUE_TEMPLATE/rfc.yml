@@ -1,0 +1,35 @@
+name: RFC 提案
+description: 提出规范、治理或顶层基线变更（公开评议不少于 7 天）
+title: "[RFC] "
+labels: ["rfc"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先阅读 AGENTS.md 与 docs/rfcs/README.md。本 Issue 用于讨论，定稿后请提交 RFC PR 到 `docs/rfcs/`。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 摘要与动机
+      description: 要改什么、为什么现在需要它
+    validations:
+      required: true
+  - type: textarea
+    id: principles
+    attributes:
+      label: 与四条不可妥协原则的关系
+      description: 逐条说明影响（无影响也请写明）
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 替代方案与放弃理由
+    validations:
+      required: true
+  - type: textarea
+    id: dispute
+    attributes:
+      label: 争议、风险与申诉路径
+    validations:
+      required: true

@@ -1,0 +1,35 @@
+name: 建议与讨论
+description: 对理念、目标、官网或八域规划提出建议——人人可提
+title: "[建议] "
+labels: ["suggestion"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 建议内容
+      description: 描述你的想法、适用场景与预期收益
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及范围
+      options:
+        - 理念与目标
+        - 官网与文档
+        - P0 枢 Axis
+        - P1 明 Sol
+        - P2 桥 Mercury
+        - P3 守 Luna
+        - P4 思 Mars
+        - P5 契 Venus
+        - P6 形 Jupiter
+        - P7 联 Saturn
+        - 治理与许可
+    validations:
+      required: true
+  - type: textarea
+    id: principles
+    attributes:
+      label: 与四条原则的关系
+      description: 是否影响服务方自发布、用户数据、人工确认、联邦可迁移

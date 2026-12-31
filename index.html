@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="人福·仁福 RENFU — 开源个人助手与中性服务登记网络：开放、可审计、可替换的 Agent 服务基础设施。">
+  <title>人福·仁福 RENFU — Open Agent Service Network</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">人福·仁福 <span>RENFU</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">导航</button>
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#vision">理念</a>
+        <a href="#goals">目标</a>
+        <a href="#domains">八域</a>
+        <a href="#roadmap">路线图</a>
+        <a href="#contribute">参与</a>
+        <a href="https://github.com/huizixin/renfu">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow">OPEN AGENT SERVICE NETWORK</p>
+        <h1 id="hero-title">人福·仁福 RENFU</h1>
+        <p class="hero-lead">要做的，不是“万能助手”，而是一套开放、可审计、可替换的 Agent 服务基础设施：所有数字交互都可以从个人助手发起；服务方以能力端点存在；登记平台只记录和中性检索；端侧持有密钥、社交关系、内容偏好和审批；云侧负责智能；支付、审计、争议独立处理；平台开源、可联邦、可镜像、用户可迁移。</p>
+        <div class="hero-note">
+          <strong>“所有”是发起范围，不是自动执行范围。</strong><br>
+          高风险、隐私敏感、社交关系和内容消费保留端侧处理、显式确认和可撤回授权。
+        </div>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#vision">阅读理念</a>
+          <a class="text-link" href="#domains">查看八域规划</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision" aria-labelledby="vision-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">01 / 理念</p>
+          <h2 id="vision-title">入口可以更短，权力不能更集中</h2>
+          <p>未来不是“只有订票、打车这类低决策服务交给助手”，而是所有数字交互的入口都可能从 App 迁移到个人助手。助手是意图到能力端点的编排层，不是内容所有者、社交图谱所有者或支付权力所有者。</p>
+        </div>
+
+        <div class="grid-two stack-reset">
+          <article class="card">
+            <h3>真正的风险</h3>
+            <p>如果这个入口由少数厂商的闭源 Bot 控制，用户的意图、位置、联系人、社交关系、内容偏好、支付和长期记忆会向少数节点集中。入口越短，用户比价越少，默认调用权越值钱；最后不是“用户选择服务”，而是“少数平台决定用户看见谁、默认调用谁”。这会形成比 App Store 更集中的新入口。</p>
+          </article>
+          <article class="card">
+            <h3>我们的主张</h3>
+            <p>不是回到碎片化 App，也不是把所有入口交给少数大厂 Bot，而是走一条中间路径：<strong>开源个人助手 + 端侧隐私网关 + 云侧智能体 + 服务方自发布能力清单 + 联邦式中性登记与发现。</strong>服务方自己发布签名能力清单，登记平台只记录与中性检索，个人助手按用户策略发现候选并回源验证后调用。</p>
+          </article>
+        </div>
+
+        <div style="margin-top: var(--space-12);">
+          <p class="eyebrow">四条不可妥协的原则</p>
+          <div class="grid-two principles">
+            <article class="principle">
+              <h3>服务方自发布，平台只记录</h3>
+              <p>平台不是裁判，不决定谁好谁坏，不排序、不卖默认调用位、不做黑箱封禁。排序交给 AI 端和用户策略。</p>
+            </article>
+            <article class="principle">
+              <h3>用户数据不落登记平台</h3>
+              <p>平台不记录用户原始语音、精确位置、联系人、社交图谱、聊天内容、观看历史、支付凭证明文和交易全文。</p>
+            </article>
+            <article class="principle">
+              <h3>高风险动作必须人工确认</h3>
+              <p>查询可以自动，锁座需要确认，支付需要生物识别；发消息给谁、是否代发、是否控制设备、是否使用社交关系，都要可确认、可撤回、可审计。</p>
+            </article>
+            <article class="principle">
+              <h3>可联邦、可镜像、用户可迁移</h3>
+              <p>开源解决“代码不黑箱”，不自动解决“运营不黑箱”。多实例、索引镜像、透明日志、用户切换默认索引、偏好导出必须从第一天就是原则。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="grid-two" style="margin-top: var(--space-12);">
+          <article class="card">
+            <h3>助手不是所有者</h3>
+            <ul class="list-plain">
+              <li>聊天场景：助手是通信编排者，不是聊天内容所有者。</li>
+              <li>内容场景：推荐权属于内容服务方和用户策略，过滤必须透明、可调、可关闭。</li>
+              <li>交易场景：云侧不持有支付私钥，平台不碰资金。</li>
+              <li>设备控制：物理安全动作必须二次确认，离线可降级。</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>我们不是什么</h3>
+            <ul class="list-plain">
+              <li>不是做一个“万能助手”产品。</li>
+              <li>不是做一个中心化备案系统。</li>
+              <li>不是做一个竞价排名平台。</li>
+              <li>不是让 AI 自动注册账号、自动同意条款、自动支付。</li>
+              <li>不是替服务方背书，也不是替用户做决定。</li>
+              <li>不是只做低决策交易，票务只是第一个测试床。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals" aria-labelledby="goals-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">02 / 目标</p>
+          <h2 id="goals-title">四层目标与一块试金石</h2>
+          <p>建设一套开放、可审计、可替换的 Agent 服务基础设施；让数字交互的入口从“逐个打开 App”迁移到“个人助手统一发起”，同时不让这个入口落入少数厂商的闭源控制。</p>
+        </div>
+
+        <div class="grid-two">
+          <article class="card">
+            <h3>理念目标</h3>
+            <p>入口迁移到个人助手统一发起，同时不让入口落入少数厂商的闭源控制。</p>
+          </article>
+          <article class="card">
+            <h3>系统目标</h3>
+            <p>服务方自发布能力清单；平台只记录和中性检索；助手按用户策略发现并回源调用；端侧持有密钥和审批；云侧负责智能；支付、审计、争议独立处理；开源、可联邦、可镜像、用户可迁移。</p>
+          </article>
+          <article class="card">
+            <h3>治理目标</h3>
+            <p>不做主观排序、不卖默认调用位、不做黑箱封禁；风险处置以公开标记、申诉、镜像可不采纳为原则；平台规则公开、治理可审计；用户可切换默认索引，偏好可迁移。</p>
+          </article>
+          <article class="card">
+            <h3>生态目标</h3>
+            <p>服务方低成本发布能力清单；第三方可自部署与镜像索引；助手可替换模型、云服务、可自装；硬件入口不锁死助手和云服务；开源社区可监督、可分叉、可改进。</p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <h3>第一块试金石（供给侧）</h3>
+          <p>先验证的不是“用户是否愿意说一句话买票”，而是：<strong>服务方是否愿意在无平台强制的情况下发布签名能力清单。</strong>这是供给侧的硬约束。登记平台可以让发现更中立，但不能单独创造供给。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="domains" aria-labelledby="domains-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">03 / 八域</p>
+          <h2 id="domains-title">两个主线产品，两个支撑规范/套件，四个内部与后置模块</h2>
+          <p>保留稳定职责代号，统称「八域」；枢 Axis 是治理轴心，不做平台实现。以下为各域目标、核心功能与大体规划，具体实现均标注「待具体实现」。</p>
+        </div>
+
+        <div class="acronym-bar" aria-label="RENFU 五词含义">
+          <div class="acronym-item"><strong>R</strong><span>Responsible · 责任可追责</span></div>
+          <div class="acronym-item"><strong>E</strong><span>Ethical · 伦理有边界</span></div>
+          <div class="acronym-item"><strong>N</strong><span>Neutral · 登记平台中性</span></div>
+          <div class="acronym-item"><strong>F</strong><span>Federated · 生态可联邦</span></div>
+          <div class="acronym-item"><strong>U</strong><span>User-first · 用户优先、可迁移</span></div>
+        </div>
+
+        <div class="grid-two">
+          <article class="card domain-card" id="p0-axis">
+            <div class="domain-head">
+              <h3 class="domain-title">枢·协议治理 <span class="domain-id">Axis</span></h3>
+              <span class="badge">待具体实现</span>
+            </div>
+            <p class="domain-meta">P0 · Axis Protocol Governance · 独立规范层</p>
+            <div class="domain-row"><strong>目标</strong><p>让规则独立于平台实现，定规则但不做平台，避免规则制定者与平台运营者混为一体。</p></div>
+            <div class="domain-row"><strong>核心功能</strong><p>定义能力清单、签名、版本、透明日志、争议流程和平台「不做清单」；提供合规校验器与 conformance 套件。</p></div>
+            <div class="domain-row"><strong>边界</strong><p>平台是规范的第一个实现，但不能拥有规范；规范变更走 RFC 与独立评审。</p></div>
+            <div class="domain-row"><strong>大体规划</strong><p>S1 先行：发布 RENFU-01 规范与合规套件，打 `spec-X.Y.Z` 标签，所有实现包 pin 规范版本。</p></div>
+          </article>
+
+          <article class="card domain-card" id="p1-sol">
+            <div class="domain-head">
+              <h3 class="domain-title">明·中性登记台 <span class="domain-id">Sol</span></h3>
+              <span class="badge">待具体实现</span>
+            </div>
+            <p class="domain-meta">P1 · Sol Neutral Registry · 主线产品：登记平台</p>
+            <div class="domain-row"><strong>目标</strong><p>服务方能力清单的详细记录与中性检索平台；公开、透明、可检索，只记录和指示，不替人排序。</p></div>
+            <div class="domain-row"><strong>核心功能</strong><p>详细记录、签名验证、确定性中性检索、公开透明日志、风险标记与公开申诉。</p></div>
+            <div class="domain-row"><strong>边界</strong><p>不排序、不竞价、不卖默认调用位、不做黑箱封禁、不代理交易、不落用户数据。</p></div>
+            <div class="domain-row"><strong>大体规划</strong><p>S3 建设：依 RENFU-03 实现自部署与导出，CI 跑中立性与隐私零落库套件，仅预留 Saturn 镜像接口。</p></div>
+          </article>
+
+          <article class="card domain-card" id="p2-mercury">
+            <div class="domain-head">
+              <h3 class="domain-title">桥·服务接入套件 <span class="domain-id">Mercury</span></h3>
+              <span class="badge">待具体实现</span>
+            </div>
+            <p class="domain-meta">P2 · Mercury Service Access Kit · 支撑套件</p>
+            <div class="domain-row"><strong>目标</strong><p>让服务方低成本发布签名能力清单，连接、适配、传递，成为服务接入与回执的桥梁。</p></div>
+            <div class="domain-row"><strong>核心功能</strong><p>一键生成与签名能力清单、接入调用协议、回源验证握手、生成可核验调用回执。</p></div>
+            <div class="domain-row"><strong>边界</strong><p>服务方不应依赖登记平台运行时才能发布服务；不预设写死特定调用协议。</p></div>
+            <div class="domain-row"><strong>大体规划</strong><p>S2 供给侧试金石：依 RENFU-02 落地 SDK/CLI 并对接首家自愿发布清单的真实票务服务方（M2 硬门）。</p></div>
+          </article>
+
+          <article class="card domain-card" id="p3-luna">
+            <div class="domain-head">
+              <h3 class="domain-title">守·端侧网关 <span class="domain-id">Luna</span></h3>
+              <span class="badge">待具体实现</span>
+            </div>
+            <p class="domain-meta">P3 · Luna Edge Gateway · 个人助手模块</p>
+            <div class="domain-row"><strong>目标</strong><p>端侧守门，只反射最小必要信息；持有密钥、敏感数据、社交关系、内容偏好与审批权。</p></div>
+            <div class="domain-row"><strong>核心功能</strong><p>脱敏、密钥保管、联系人/关系解析、内容偏好、审批卡、令牌释放、本地审计、断网降级。</p></div>
+            <div class="domain-row"><strong>边界</strong><p>最小化向云侧与登记平台回传信息；高风险动作无端侧确认不得执行。</p></div>
+            <div class="domain-row"><strong>大体规划</strong><p>S4 与 Venus 同步落地：依 RENFU-04 建立审批与令牌释放契约、本地审计与离线降级测试。</p></div>
+          </article>
+
+          <article class="card domain-card" id="p4-mars">
+            <div class="domain-head">
+              <h3 class="domain-title">思·云侧运行时 <span class="domain-id">Mars</span></h3>
+              <span class="badge">待具体实现</span>
+            </div>
+            <p class="domain-meta">P4 · Mars Cloud Runtime · 个人助手模块</p>
+            <div class="domain-row"><strong>目标</strong><p>云侧规划与行动，负责智能与编排，但支付权力仍在端侧。</p></div>
+            <div class="domain-row"><strong>核心功能</strong><p>规划、记忆、多步任务、工具调用、模型替换、提示注入防护、失败回退。</p></div>
+            <div class="domain-row"><strong>边界</strong><p>不持有支付私钥；工具调用与审批分离；不得被提示注入诱导越权。</p></div>
+            <div class="domain-row"><strong>大体规划</strong><p>S5 落地并跑通票务端到端闭环：依 RENFU-05 实现可替换模型与注入防护测试。</p></div>
+          </article>
+
+          <article class="card domain-card" id="p5-venus">
+            <div class="domain-head">
+              <h3 class="domain-title">契·身份支付审计 <span class="domain-id">Venus</span></h3>
+              <span class="badge">待具体实现</span>
+            </div>
+            <p class="domain-meta">P5 · Venus Identity Payment Audit · 个人助手横切模块</p>
+            <div class="domain-row"><strong>目标</strong><p>价值与契约：身份、支付、审计独立处理，不做中心化资金池。</p></div>
+            <div class="domain-row"><strong>核心功能</strong><p>身份绑定、一次性授权令牌、限额、生物识别确认、调用回执、争议记录。</p></div>
+            <div class="domain-row"><strong>边界</strong><p>支付需生物识别；令牌一次性且可撤销；平台不碰资金，每次调用有回执。</p></div>
+            <div class="domain-row"><strong>大体规划</strong><p>S4 与 Luna 同步落地：依 RENFU-04 定义身份、限额与争议记录协议，S5 接入票务闭环。</p></div>
+          </article>
+
+          <article class="card domain-card" id="p6-jupiter">
+            <div class="domain-head">
+              <h3 class="domain-title">形·硬件参考入口 <span class="domain-id">Jupiter</span></h3>
+              <span class="badge">待具体实现</span>
+            </div>
+            <p class="domain-meta">P6 · Jupiter Hardware Reference Entry · 个人助手文档 + 模拟器</p>
+            <div class="domain-row"><strong>目标</strong><p>硬件形态与入口参考，告诉别人怎么把助手做进眼镜、耳机、手机伴侣，强调承载和扩展，不强调锁定。</p></div>
+            <div class="domain-row"><strong>核心功能</strong><p>开放助手槽位、物理静音、隐私指示、显示确认、断连降级；参考模拟器。</p></div>
+            <div class="domain-row"><strong>边界</strong><p>不绑定特定助手或云服务；必须提供配置让最终用户把助手云端接入自己选择的云服务。</p></div>
+            <div class="domain-row"><strong>大体规划</strong><p>S6 落地：依 RENFU-06 发布集成文档与模拟器，并加入「用户自设云端点」契约测试。</p></div>
+          </article>
+
+          <article class="card domain-card" id="p7-saturn">
+            <div class="domain-head">
+              <h3 class="domain-title">联·联邦镜像 <span class="domain-id">Saturn</span></h3>
+              <span class="badge">待具体实现</span>
+            </div>
+            <p class="domain-meta">P7 · Saturn Federation Mirror · 登记平台后置模块</p>
+            <div class="domain-row"><strong>目标</strong><p>联邦、镜像、迁移，多实例围绕同一根信任运行，防止登记平台变成新的垄断入口。</p></div>
+            <div class="domain-row"><strong>核心功能</strong><p>多实例、索引镜像、透明日志同步、用户切换默认索引、偏好与授权迁移。</p></div>
+            <div class="domain-row"><strong>边界</strong><p>镜像实例可选择不采纳某风险标记；用户偏好与授权可导出导入。</p></div>
+            <div class="domain-row"><strong>大体规划</strong><p>S7 后置落地：初期只在 Axis/Sol 预留原则与接口，待 Sol 稳定后实现同步与迁移。</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">04 / 大体规划</p>
+          <h2 id="roadmap-title">分阶段路线图</h2>
+          <p>规范先行，供给侧验证优先于登记台完整功能，端侧隐私与审批作为端到端闭环的底座。所有子项目细节规划将由后续模型按各域规范逐步展开。</p>
+        </div>
+
+        <ol class="roadmap-list">
+          <li><span class="stage">S0 · 当前</span><span>冻结 RENFU-00 v1.0、建立项目级规则与治理文件、静态官网上线 GitHub Pages。<span class="stage-note">已完成基础骨架。</span></span></li>
+          <li><span class="stage">S1 · P0</span><span>枢 Axis 规范先行：能力清单、签名、版本、透明日志、争议流程与 conformance 套件。</span></li>
+          <li><span class="stage">S2 · P2</span><span>桥 Mercury 供给侧试金石：首家真实票务服务方自愿发布签名能力清单。<span class="stage-note">M2 为项目成立硬门。</span></span></li>
+          <li><span class="stage">S3 · P1</span><span>明 Sol 中性登记台：记录、验证、确定性检索、公开日志、风险标记与申诉、自部署。</span></li>
+          <li><span class="stage">S4 · P3 + P5</span><span>守 Luna 与契 Venus：端侧密钥、脱敏、审批卡、一次性令牌、生物识别、本地审计、离线降级。</span></li>
+          <li><span class="stage">S5 · P4</span><span>思 Mars 与票务端到端闭环：查询自动、锁座确认、支付生物识别，可替换模型与注入防护。</span></li>
+          <li><span class="stage">S6 · P6</span><span>形 Jupiter 硬件参考入口与模拟器：开放槽位、物理静音、隐私指示、用户自设云端点。</span></li>
+          <li><span class="stage">S7 · P7</span><span>联 Saturn 联邦镜像：多实例、索引镜像、透明日志同步、切换索引与偏好迁移。</span></li>
+          <li><span class="stage">可选 S8</span><span>Web3 可选信任增强层：不上链用户数据、不引入排序、不要求大众管理钱包私钥。</span></li>
+        </ol>
+
+        <div class="milestone">
+          <h3>关键门 M2</h3>
+          <p>至少 1 家真实服务方在无平台强制下发布签名能力清单，才进入大规模登记台建设。登记平台可以让发现更中立，但不能单独创造供给。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contribute" aria-labelledby="contribute-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">05 / 参与与署名</p>
+          <h2 id="contribute-title">人人可以提建议，也可以在已有基础上继续写</h2>
+          <p>所有人无需 CLA、无需成为维护者，即可在本仓库开 Issue、提 RFC PR 或改进 PR；仅要求 DCO（<code>git commit -s</code>）。</p>
+        </div>
+
+        <div class="grid-two">
+          <article class="card">
+            <h3>署名与许可</h3>
+            <p><strong>人福·仁福 RENFU 理念由惠子鑫（huizixin）提出。</strong>文档适用 <a href="LICENSE-DOCS">CC BY-SA 4.0</a>（署名 + 相同方式共享，防止理念被私有化）；代码适用 <a href="LICENSE">BSL 1.1</a>（允许所有人复制、修改与继续开发，个人自部署、硬件嵌入且用户可配自有云放行，公司商业化受限，每个版本 4 年后转 Apache-2.0）。详见 <a href="NOTICE">NOTICE</a>。</p>
+          </article>
+          <article class="card">
+            <h3>规则与接手</h3>
+            <p>项目级规则全部在本仓库：<a href="AGENTS.md">AGENTS.md</a>、<a href="GOVERNANCE.md">GOVERNANCE.md</a>、<a href="docs/INDEX.md">文档索引</a> 与 <a href="docs/IMPLEMENTATION-PLAN.md">实施计划</a>。维护权按角色组交接，任何智能体与贡献者仅读仓库文件即可继续推进，不依赖全局配置或私有记忆。</p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <h3>「开源」在此处的含义</h3>
+          <p>源码开放、可自部署、可审计、可分叉继续开发、可镜像、用户可迁移；商业生产使用受 BSL 1.1 约束，Change Date 后按 Apache-2.0 完全开放。RENFU-00 v1.0 权威正文冻结，修订须走 RFC 形成新版本，不得篡改冒充官方。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>人福·仁福 RENFU · 理念由惠子鑫（huizixin）提出</div>
+      <div class="footer-links">
+        <a href="https://github.com/huizixin/renfu">GitHub 仓库</a>
+        <a href="docs/RENFU-00-vision-naming-v1.0.md">RENFU-00 v1.0</a>
+        <a href="README.md">README</a>
+        <a href="NOTICE">NOTICE</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

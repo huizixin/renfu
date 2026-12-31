@@ -1,0 +1,32 @@
+name: 功能请求
+description: 为官网或后续模块提出具体功能需求
+title: "[功能] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 需求描述与使用场景
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: 所属模块
+      options:
+        - 官网 index.html
+        - P0 枢 Axis
+        - P1 明 Sol
+        - P2 桥 Mercury
+        - P3 守 Luna
+        - P4 思 Mars
+        - P5 契 Venus
+        - P6 形 Jupiter
+        - P7 联 Saturn
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: 原则与边界约束
+      description: 说明如何满足四条不可妥协原则

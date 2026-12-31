@@ -1,0 +1,27 @@
+# 角色组所有权：规范与实现分权，避免「规则制定者 = 平台运营者」
+# 所有人可在 /docs/rfcs/** 提提案，无需 CODEOWNERS 预批准即可提交 PR 供公开评议。
+
+/docs/RENFU-00*                 @renfu/spec-stewards
+/specs/axis/**                  @renfu/spec-stewards
+/docs/rfcs/**                   @renfu/spec-stewards @renfu/maintainers
+
+/packages/axis/**               @renfu/spec-stewards
+/packages/sol/**                @renfu/maintainers
+/packages/mercury/**            @renfu/maintainers
+/packages/luna/**               @renfu/maintainers
+/packages/mars/**               @renfu/maintainers
+/packages/venus/**              @renfu/maintainers
+/packages/jupiter/**            @renfu/maintainers
+/packages/saturn/**             @renfu/maintainers
+/examples/**                    @renfu/maintainers
+
+/index.html                     @renfu/maintainers
+/assets/**                      @renfu/maintainers
+/scripts/**                     @renfu/maintainers
+/.github/**                     @renfu/maintainers
+/AGENTS.md                      @renfu/spec-stewards
+/GOVERNANCE.md                  @renfu/spec-stewards
+/MAINTAINERS.md                 @renfu/spec-stewards
+/NOTICE                         @renfu/spec-stewards
+/LICENSE                        @renfu/spec-stewards
+/LICENSE-DOCS                   @renfu/spec-stewards
