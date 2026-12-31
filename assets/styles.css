@@ -793,13 +793,23 @@ html[lang="en"] .hero-line { font-family: var(--font-display); }
 }
 
 @media (max-width: 760px) {
-  :root { --header-h: 72px; }
+  :root { --header-h: 90px; }
   .container { padding: 0 20px; }
-  .header-inner { flex-wrap: wrap; row-gap: 2px; padding-top: 8px; min-height: 0; height: auto; }
-  .header-tools { margin-left: auto; }
-  .doc-tabs { order: 3; flex: 1 0 100%; height: 40px; gap: 0; }
-  .doc-tab { padding: 6px 9px; font-size: 0.86rem; }
+  .header-inner { flex-wrap: wrap; row-gap: 0; padding-top: 0; min-height: 0; height: auto; gap: 0 8px; }
+  .brand { font-size: 1.12rem; gap: 6px; height: 48px; }
+  .brand-en { height: 19px; padding: 0 6px; font-size: 0.62rem; letter-spacing: 0.16em; }
+  .header-tools { height: 48px; gap: 4px; margin-left: auto; }
+  .lang-btn { padding: 3px 8px; font-size: 0.68rem; }
+  .header-ext { padding: 4px 6px; font-size: 0.68rem; }
+  .doc-tabs { order: 3; flex: 1 0 100%; height: 40px; gap: 0; border-top: 1px solid var(--line); }
+  .doc-tab { padding: 6px 10px; font-size: 0.86rem; }
   .doc-tab-idx { display: none; }
+  .hero-copy .eyebrow { font-size: 0.64rem; letter-spacing: 0.06em; gap: 8px; }
+  .eyebrow-rule { width: 16px; }
+  .doc-overlay { padding: 8px; }
+  .doc-bar { flex-wrap: wrap; padding: 12px 14px; }
+  .doc-body { padding: 16px 16px 24px; font-size: 0.92rem; max-height: calc(100vh - 150px); }
+  .doc-body table { display: block; overflow-x: auto; white-space: nowrap; }
   .hero-inner { min-height: calc(100svh - var(--header-h) - 56px); }
   .sec-head { grid-template-columns: 1fr; gap: var(--space-2); }
   .sec-no { padding-top: 0; }
