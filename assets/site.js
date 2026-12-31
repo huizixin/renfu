@@ -4,6 +4,18 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var A = window.anime || null;
   var canAnim = !!A && !reduceMotion;
+  var I18N = window.RENFU_I18N || { zh: {}, en: {} };
+  var lang = 'zh';
+  try {
+    var saved = window.localStorage.getItem('renfu-lang');
+    if (saved === 'en' || saved === 'zh') lang = saved;
+  } catch (err) { /* ignore */ }
+
+  function t(key) {
+    if (I18N[lang] && I18N[lang][key]) return I18N[lang][key];
+    if (I18N.zh && I18N.zh[key]) return I18N.zh[key];
+    return '';
+  }
 
   /* ---------- 移动导航 ---------- */
 
@@ -58,29 +70,34 @@
     sections.forEach(function (section) { spy.observe(section); });
   }
 
-  /* ---------- 顶栏：向上滚动出现玻璃态背景 + 顶部进度线 ---------- */
+  /* ---------- 顶栏：滚动即出现玻璃态背景 + 顶部进度线 + 背景视差 ---------- */
 
   var header = document.querySelector('.site-header');
   var progress = document.querySelector('.scroll-line');
-  var lastY = window.scrollY || window.pageYOffset || 0;
+  var sceneSky = document.querySelector('.bg-scene .nightsky');
+  var sceneStars = document.querySelector('.bg-scene .stars');
+  var sceneSun = document.querySelector('.bg-scene .sun-scene');
+  var sceneDevices = document.querySelector('.bg-scene .devices-wrap');
   var ticking = false;
 
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     if (header) {
-      if (y <= 24) {
-        header.classList.remove('is-scrolled');
-      } else if (y < lastY - 2) {
-        header.classList.add('is-scrolled');
-      } else if (y > lastY + 2) {
-        header.classList.remove('is-scrolled');
-      }
+      /* 只要不是贴着顶部，顶栏都保持半透明玻璃态，避免内容从透明顶栏下面穿过 */
+      header.classList.toggle('is-scrolled', y > 20);
     }
-    lastY = y;
     if (progress) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+    if (canAnim) {
+      var skyY = (y * 0.08).toFixed(1);
+      var sunY = (-y * 0.085).toFixed(1);
+      if (sceneSky) sceneSky.style.transform = 'translate3d(0,' + skyY + 'px,0)';
+      if (sceneStars) sceneStars.style.transform = 'translate3d(0,' + skyY + 'px,0)';
+      if (sceneSun) sceneSun.style.transform = 'translate3d(0,' + sunY + 'px,0)';
+      if (sceneDevices) sceneDevices.style.transform = 'translate3d(' + (-y * 0.018).toFixed(1) + 'px,' + (-y * 0.04).toFixed(1) + 'px,0)';
     }
     ticking = false;
   }
@@ -93,7 +110,7 @@
   }, { passive: true });
   onScroll();
 
-  /* ---------- 滚动渐显（anime.js：淡入上移 + 兄弟元素错开） ---------- */
+  /* ---------- 滚动渐显（anime.js：淡入上浮 + 兄弟元素错开） ---------- */
 
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
 
@@ -111,9 +128,9 @@
     }
     A.animate(el, {
       opacity: [0, 1],
-      translateY: [18, 0],
-      duration: 720,
-      delay: Math.min(idx, 5) * 70,
+      translateY: [26, 0],
+      duration: 780,
+      delay: Math.min(idx, 6) * 80,
       ease: 'out(3)'
     });
   }
@@ -133,16 +150,24 @@
 
   /* ---------- 标题逐字渐显（anime.js Text split + stagger） ---------- */
 
+  var seenHeads = [];
+
   function splitHeading(h2) {
-    if (!canAnim || h2.getAttribute('data-split') === '1') return;
-    h2.setAttribute('data-split', '1');
+    if (!canAnim || !h2) return;
+    if (h2.__splitter) {
+      try { h2.__splitter.revert(); } catch (e) {}
+      h2.__splitter = null;
+    }
     try {
       var split = A.splitText(h2, { chars: true });
+      h2.__splitter = split;
+      h2.setAttribute('data-split', '1');
+      if (seenHeads.indexOf(h2) < 0) seenHeads.push(h2);
       A.animate(split.chars, {
         opacity: [0, 1],
-        translateY: ['0.6em', '0em'],
-        duration: 760,
-        delay: A.stagger(16),
+        translateY: ['0.7em', '0em'],
+        duration: 820,
+        delay: A.stagger(22),
         ease: 'out(3)'
       });
     } catch (err) {
@@ -159,7 +184,7 @@
           headObs.unobserve(entry.target);
           splitHeading(entry.target);
         });
-      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.2 });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
       Array.prototype.forEach.call(heads, function (h) { headObs.observe(h); });
     }
   }
@@ -167,7 +192,7 @@
   /* ---------- 小节编号乱码落定（anime.js Text scramble） ---------- */
 
   function scrambleNo(el) {
-    if (!canAnim || el.getAttribute('data-scrambled') === '1') return;
+    if (!canAnim || !el || el.getAttribute('data-scrambled') === '1') return;
     el.setAttribute('data-scrambled', '1');
     try {
       A.animate(el, {
@@ -236,76 +261,119 @@
     } catch (err) { /* 保持静态设备 */ }
   }
 
-  /* ---------- 首屏大字符轮播（两个核心观念） ---------- */
-
-  var slides = [
-    {
-      l1: '能力服务端',
-      l2: '来登记备案',
-      sub: '所有能力服务端把能力提交到能力登记台：签名能力清单 · 注册与备案 · 可回源验证<br>登记台只记录、验证与中性检索，不排序'
-    },
-    {
-      l1: '个人终端',
-      l2: '自有云助手',
-      sub: '个人终端 + 自己部署的云服务（开源 harness）＝ 自己的个人助手<br>不依赖大厂的助手 · 可使用登记台里的全部能力'
-    }
-  ];
+  /* ---------- 首屏大字符轮播（两个核心理念） ---------- */
 
   var heroL1 = document.getElementById('hero-l1');
   var heroL2 = document.getElementById('hero-l2');
   var heroSub = document.getElementById('hero-sub');
+  var heroConcept = document.getElementById('hero-concept');
   var heroCopy = document.querySelector('.hero-copy');
   var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
   var current = 0;
   var timer = null;
   var switching = false;
 
-  function renderSlide(index) {
-    var slide = slides[index];
-    if (!slide || !heroL1) return;
-    heroL1.textContent = slide.l1;
-    heroL2.textContent = slide.l2;
-    heroSub.innerHTML = slide.sub;
+  function slideData(index) {
+    var p = 'hero.s' + index + '.';
+    return { tag: t(p + 'tag'), l1: t(p + 'l1'), l2: t(p + 'l2'), sub: t(p + 'sub') };
+  }
+
+  function revertHeroSplit() {
+    [heroL1, heroL2].forEach(function (el) {
+      if (el && el.__splitter) {
+        try { el.__splitter.revert(); } catch (e) {}
+        el.__splitter = null;
+      }
+      if (el) el.__chars = null;
+    });
+  }
+
+  function splitHeroLine(el) {
+    if (!canAnim || !el) return [el];
+    try {
+      var sp = A.splitText(el, { chars: true });
+      el.__splitter = sp;
+      return sp.chars;
+    } catch (e) {
+      return [el];
+    }
+  }
+
+  function renderSlide(index, withSplit) {
+    var d = slideData(index);
+    if (!d.l1) return;
+    revertHeroSplit();
+    if (heroConcept) heroConcept.textContent = d.tag;
+    heroL1.textContent = d.l1;
+    heroL2.textContent = d.l2;
+    heroSub.innerHTML = d.sub;
+    if (withSplit) {
+      heroL1.__chars = splitHeroLine(heroL1);
+      heroL2.__chars = splitHeroLine(heroL2);
+    }
     dots.forEach(function (dot, i) {
       dot.classList.toggle('is-active', i === index);
       dot.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      dot.setAttribute('aria-label', t('hero.s' + i + '.aria'));
     });
   }
 
   function animateHeroIn() {
     if (!canAnim) return;
-    A.animate([heroL1, heroL2], {
+    var c1 = heroL1.__chars || [heroL1];
+    var c2 = heroL2.__chars || [heroL2];
+    A.set(c1.concat(c2), { opacity: 0 });
+    A.set(heroSub, { opacity: 0 });
+    A.animate(c1, {
       opacity: [0, 1],
-      translateY: [24, 0],
-      filter: ['blur(8px)', 'blur(0px)'],
-      duration: 720,
-      delay: A.stagger(80),
+      translateY: ['0.55em', '0em'],
+      duration: 640,
+      delay: A.stagger(26),
+      ease: 'out(3)'
+    });
+    A.animate(c2, {
+      opacity: [0, 1],
+      translateY: ['0.55em', '0em'],
+      duration: 640,
+      delay: A.stagger(26, { start: 220 }),
       ease: 'out(3)'
     });
     A.animate(heroSub, {
       opacity: [0, 1],
       translateY: [10, 0],
-      duration: 620,
-      delay: 140,
+      duration: 560,
+      delay: 420,
       ease: 'out(3)'
     });
+    if (heroConcept) {
+      A.animate(heroConcept, {
+        opacity: [0, 1],
+        translateY: [6, 0],
+        duration: 480,
+        ease: 'out(2)'
+      });
+    }
   }
 
   function goSlide(index) {
-    if (!heroL1 || !heroL2 || !heroSub || index === current) return;
-    if (!canAnim || switching) {
-      if (!canAnim) { current = index; renderSlide(current); }
+    if (!heroL1 || index === current) return;
+    if (!canAnim) {
+      current = index;
+      renderSlide(index, false);
       return;
     }
+    if (switching) return;
     switching = true;
-    A.animate([heroL1, heroL2, heroSub], {
+    var c1 = heroL1.__chars || [heroL1];
+    var c2 = heroL2.__chars || [heroL2];
+    A.animate([].concat(c1, c2, [heroSub], heroConcept ? [heroConcept] : []), {
       opacity: [1, 0],
-      translateY: [0, -12],
-      duration: 230,
+      translateY: [0, -10],
+      duration: 200,
       ease: 'in(2)',
       onComplete: function () {
         current = index;
-        renderSlide(current);
+        renderSlide(current, true);
         animateHeroIn();
         switching = false;
       }
@@ -314,24 +382,90 @@
 
   function playHeroIntro() {
     if (!canAnim || !heroL1) return;
-    var eyebrow = document.querySelector('.hero-copy .eyebrow');
-    var cue = document.querySelector('.scroll-cue');
-    var tl = A.createTimeline();
-    if (eyebrow) tl.add(eyebrow, { opacity: [0, 1], translateY: [10, 0], duration: 600, ease: 'out(3)' });
-    tl.add(heroL1, { opacity: [0, 1], translateY: [26, 0], filter: ['blur(8px)', 'blur(0px)'], duration: 760, ease: 'out(3)' }, '-=340');
-    tl.add(heroL2, { opacity: [0, 1], translateY: [26, 0], filter: ['blur(8px)', 'blur(0px)'], duration: 760, ease: 'out(3)' }, '-=580');
-    tl.add(heroSub, { opacity: [0, 1], translateY: [10, 0], duration: 600, ease: 'out(3)' }, '-=500');
-    if (dots.length) tl.add(dots, { opacity: [0, 1], translateY: [8, 0], duration: 420, delay: A.stagger(60), ease: 'out(2)' }, '-=420');
-    if (cue) tl.add(cue, { opacity: [0, 1], translateY: [8, 0], duration: 440, ease: 'out(2)' }, '-=300');
+    try {
+      var c1 = heroL1.__chars || [heroL1];
+      var c2 = heroL2.__chars || [heroL2];
+      var eyebrow = document.querySelector('.hero-copy .eyebrow');
+      A.set(c1.concat(c2), { opacity: 0 });
+      A.set(heroSub, { opacity: 0 });
+      if (heroConcept) A.set(heroConcept, { opacity: 0 });
+      if (dots.length) A.set(dots, { opacity: 0 });
+      var tl = A.createTimeline();
+      if (eyebrow) tl.add(eyebrow, { opacity: [0, 1], translateY: [10, 0], duration: 520, ease: 'out(3)' });
+      if (heroConcept) tl.add(heroConcept, { opacity: [0, 1], translateY: [8, 0], duration: 480, ease: 'out(3)' }, '-=320');
+      tl.add(c1, { opacity: [0, 1], translateY: ['0.55em', '0em'], duration: 680, delay: A.stagger(26), ease: 'out(3)' }, '-=260');
+      tl.add(c2, { opacity: [0, 1], translateY: ['0.55em', '0em'], duration: 680, delay: A.stagger(26), ease: 'out(3)' }, '-=520');
+      tl.add(heroSub, { opacity: [0, 1], translateY: [10, 0], duration: 560, ease: 'out(3)' }, '-=440');
+      if (dots.length) tl.add(dots, { opacity: [0, 1], translateY: [8, 0], duration: 400, delay: A.stagger(50), ease: 'out(2)' }, '-=360');
+    } catch (err) {
+      A.set([heroL1, heroL2, heroSub, heroConcept].filter(Boolean), { opacity: 1 });
+      if (dots.length) A.set(dots, { opacity: 1 });
+    }
   }
 
   function startSlides() {
-    if (!canAnim || timer || slides.length < 2) return;
-    timer = window.setInterval(function () { goSlide((current + 1) % slides.length); }, 5200);
+    if (!canAnim || timer) return;
+    timer = window.setInterval(function () { goSlide((current + 1) % 2); }, 5200);
   }
 
   function stopSlides() {
     if (timer) { window.clearInterval(timer); timer = null; }
+  }
+
+  /* ---------- 国际化（中 / EN 切换） ---------- */
+
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('.lang-btn'));
+
+  function applyLang(next, initial) {
+    lang = next === 'en' ? 'en' : 'zh';
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    if (!initial) {
+      try { window.localStorage.setItem('renfu-lang', lang); } catch (e) {}
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var key = el.getAttribute('data-i18n');
+      var val = t(key);
+      if (!val) return;
+      if (el.tagName === 'META') el.setAttribute('content', val);
+      else el.innerHTML = val;
+    });
+
+    /* 标题曾被拆字：先还原，换语言后再重新拆分并播放动画 */
+    var toResplit = [];
+    seenHeads.forEach(function (h) {
+      if (h.__splitter) {
+        try { h.__splitter.revert(); } catch (e) {}
+        h.__splitter = null;
+      }
+      h.removeAttribute('data-split');
+      toResplit.push(h);
+    });
+
+    langBtns.forEach(function (btn) {
+      var on = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    if (heroL1) {
+      renderSlide(current, canAnim);
+      if (canAnim && !initial) animateHeroIn();
+    }
+
+    toResplit.forEach(function (h) { splitHeading(h); });
+  }
+
+  if (langBtns.length) {
+    langBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.getAttribute('data-lang');
+        if (next === lang) return;
+        applyLang(next, false);
+        stopSlides();
+        startSlides();
+      });
+    });
   }
 
   if (heroL1 && heroL2 && heroSub && dots.length) {
@@ -352,7 +486,10 @@
 
   /* ---------- 启动 ---------- */
 
-  initSceneAnim();
-  playHeroIntro();
+  if (lang !== 'zh') applyLang(lang, true);
+  else renderSlide(0, canAnim);
+
+  try { initSceneAnim(); } catch (e) {}
+  try { playHeroIntro(); } catch (e) {}
   startSlides();
 })();
