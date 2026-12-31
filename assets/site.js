@@ -106,4 +106,79 @@
   } else {
     Array.prototype.forEach.call(targets, function (el) { el.classList.add('is-visible'); });
   }
+
+  /* ---------- 首屏大字符轮播 ---------- */
+
+  var slides = [
+    { l1: '所有终端', l2: '都是入口', sub: '手机 · PC · 眼镜 · 耳机 · 手链 · 手表 · 车机 · 音箱……<br>n 多用户端 → 服务端 → n 个 MCP 能力' },
+    { l1: '个人助手', l2: '是核心', sub: '连接所有设备入口 · 端侧守门 · 密钥与审批留在用户端<br>服务端运行开源可审计、可替换的 harness' },
+    { l1: '能力登记台', l2: '只记录不排序', sub: '独立主线产品，不是个人助手的延伸<br>服务方自发布签名能力清单 · 不竞价、不落用户数据' }
+  ];
+
+  var heroL1 = document.getElementById('hero-l1');
+  var heroL2 = document.getElementById('hero-l2');
+  var heroSub = document.getElementById('hero-sub');
+  var heroTitle = document.getElementById('hero-title');
+  var heroCopy = document.querySelector('.hero-copy');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
+  var current = 0;
+  var timer = null;
+  var switching = false;
+
+  function renderSlide(index) {
+    var slide = slides[index];
+    if (!slide) return;
+    heroL1.textContent = slide.l1;
+    heroL2.textContent = slide.l2;
+    heroSub.innerHTML = slide.sub;
+    dots.forEach(function (dot, i) {
+      dot.classList.toggle('is-active', i === index);
+      dot.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+    });
+  }
+
+  function goSlide(index) {
+    if (!heroL1 || !heroL2 || !heroSub) return;
+    if (index === current) return;
+    if (reduceMotion || switching) {
+      if (reduceMotion) { current = index; renderSlide(current); }
+      return;
+    }
+    switching = true;
+    heroTitle.classList.add('is-switching');
+    heroSub.classList.add('is-switching');
+    window.setTimeout(function () {
+      current = index;
+      renderSlide(current);
+      heroTitle.classList.remove('is-switching');
+      heroSub.classList.remove('is-switching');
+      switching = false;
+    }, 260);
+  }
+
+  function startSlides() {
+    if (reduceMotion || timer) return;
+    timer = window.setInterval(function () { goSlide((current + 1) % slides.length); }, 4600);
+  }
+
+  function stopSlides() {
+    if (timer) { window.clearInterval(timer); timer = null; }
+  }
+
+  if (heroL1 && heroL2 && heroSub && dots.length) {
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        goSlide(Number(dot.getAttribute('data-slide')));
+        stopSlides();
+        startSlides();
+      });
+    });
+    if (heroCopy) {
+      heroCopy.addEventListener('mouseenter', stopSlides);
+      heroCopy.addEventListener('mouseleave', startSlides);
+      heroCopy.addEventListener('focusin', stopSlides);
+      heroCopy.addEventListener('focusout', startSlides);
+    }
+    startSlides();
+  }
 })();

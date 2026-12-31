@@ -13,9 +13,11 @@
   <a class="skip-link" href="#main">跳到正文</a>
 
   <div class="bg" aria-hidden="true">
+    <div class="sun"><span></span></div>
     <span class="wash wash-a"></span>
     <span class="wash wash-b"></span>
     <span class="wash wash-c"></span>
+    <span class="stars"></span>
     <span class="grain"></span>
   </div>
 
@@ -39,13 +41,20 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container hero-inner">
-        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>人福·仁福 RENFU · OPEN AGENT SERVICE NETWORK</p>
-        <h1 id="hero-title" class="hero-big">
-          <span class="hero-line">所有终端</span>
-          <span class="hero-line hero-line-accent">都是入口</span>
-        </h1>
-        <p class="hero-sub">核心是个人助手 · 服务端 · n 个 MCP 能力 · 独立的登记台</p>
-        <a class="scroll-cue" href="#architecture"><span>向下滚动，看整体架构</span><i aria-hidden="true"></i></a>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>人福·仁福 RENFU · OPEN AGENT SERVICE NETWORK</p>
+          <h1 id="hero-title" class="hero-big" aria-live="polite">
+            <span class="hero-line" id="hero-l1">所有终端</span>
+            <span class="hero-line hero-line-accent" id="hero-l2">都是入口</span>
+          </h1>
+          <p class="hero-sub" id="hero-sub">手机 · PC · 眼镜 · 耳机 · 手链 · 手表 · 车机 · 音箱……<br>n 多用户端 → 服务端 → n 个 MCP 能力</p>
+          <div class="hero-dots" role="tablist" aria-label="首屏主题轮播">
+            <button type="button" class="hero-dot is-active" data-slide="0" aria-label="所有终端都是入口" aria-pressed="true"></button>
+            <button type="button" class="hero-dot" data-slide="1" aria-label="个人助手是核心" aria-pressed="false"></button>
+            <button type="button" class="hero-dot" data-slide="2" aria-label="能力登记台只记录" aria-pressed="false"></button>
+          </div>
+          <a class="scroll-cue" href="#architecture"><span>向下滚动，看整体架构</span><i aria-hidden="true"></i></a>
+        </div>
       </div>
     </section>
 
@@ -63,7 +72,8 @@
           <div class="sec-head-body">
             <p class="eyebrow">架构全景</p>
             <h2 id="arch-title">n 多用户端 → 服务端 →<br>n MCP 能力</h2>
-            <p class="lead">个人助手的整体架构：所有设备用户端都是入口，服务端统一编排，下游接入 n 个 MCP 能力。能力登记台是<strong>单独的一条主线产品，不是个人助手的延伸</strong>——它与个人助手独立建设、独立部署、独立版本，只记录、验证与中性检索，不排序。</p>
+            <p class="sec-key">一句话：<strong>所有终端都是入口，个人助手是核心</strong>，向下串起服务端与 n 个 MCP 能力。</p>
+            <p class="lead">个人助手的整体架构：多用户端（手机、PC、眼镜、耳机、手链、手表、车机、音箱及其他硬件）→ 服务端（云端运行开源可审计、可替换的 harness 与模型）→ n 个 MCP 能力（服务方能力端点）。能力登记台是<strong>单独的一条主线产品，不是个人助手的延伸</strong>——独立建设、独立部署、独立版本，只记录、验证与中性检索，不排序。</p>
           </div>
         </header>
 
@@ -71,7 +81,7 @@
           <article class="flow-node">
             <span class="flow-num" aria-hidden="true">n</span>
             <h3>多用户端</h3>
-            <p>所有设备用户端都是入口：手机 App · PC 客户端 · 网页 · 平板 · 手表 · 眼镜 · 耳机 · 车机 · 音箱及其他硬件；其他硬件按接入实现规范接入。</p>
+            <p>所有设备用户端都是入口：手机 · PC · 平板 · 手表 · 眼镜 · 耳机 · 手链 · 车机 · 音箱及其他硬件；其他硬件按接入实现规范接入。</p>
             <p class="flow-meta">P3 守 Luna · P6 形 Jupiter</p>
           </article>
           <div class="flow-arrow" aria-hidden="true"></div>
@@ -111,7 +121,8 @@
           <div class="sec-head-body">
             <p class="eyebrow">理念</p>
             <h2 id="vision-title">入口可以更短，<br>权力不能更集中</h2>
-            <p class="lead">以下是对数字交互入口演变的观察与工作假设，属于提出者的个人想法与对未来的想象，不是确定性预言；项目由提出者以参考实现逐步验证，欢迎任何人基于它继续修正、补充与实现。未来不是“只有订票、打车这类低决策服务交给助手”，而是所有数字交互的入口都可能从 App 迁移到个人助手。助手是意图到能力端点的编排层，不是内容所有者、社交图谱所有者或支付权力所有者。</p>
+            <p class="sec-key">所有数字交互都可以从个人助手发起，但<strong>「所有」是发起范围，不是自动执行范围</strong>。</p>
+            <p class="lead">以下是对数字交互入口演变的观察与工作假设，属于提出者的个人想法与对未来的想象，不是确定性预言；项目由提出者以参考实现逐步验证。未来不是“只有订票、打车这类低决策服务交给助手”，而是所有数字交互的入口都可能从 App 迁移到个人助手。助手是意图到能力端点的编排层，不是内容所有者、社交图谱所有者或支付权力所有者。</p>
           </div>
         </header>
 
@@ -192,7 +203,8 @@
           <div class="sec-head-body">
             <p class="eyebrow">目标</p>
             <h2 id="goals-title">四层目标</h2>
-            <p class="lead">建设一套开放、可审计、可替换的 Agent 服务基础设施；让数字交互的入口从“逐个打开 App”迁移到“个人助手统一发起”，同时不让这个入口落入少数厂商的闭源控制。</p>
+            <p class="sec-key">入口从 App 迁移到个人助手，但<strong>绝不能落入少数厂商的闭源控制</strong>。</p>
+            <p class="lead">建设一套开放、可审计、可替换的 Agent 服务基础设施；让数字交互的入口从“逐个打开 App”迁移到“个人助手统一发起”。</p>
           </div>
         </header>
 
@@ -233,6 +245,7 @@
           <div class="sec-head-body">
             <p class="eyebrow">八域</p>
             <h2 id="domains-title">两个主线产品，两个支撑规范/套件，<br>四个内部与后置模块</h2>
+            <p class="sec-key">两条主线产品相互独立：<strong>个人助手是核心，能力登记台只记录、不排序</strong>。</p>
             <p class="lead">保留稳定职责代号，统称「八域」；枢 Axis 是治理轴心，不做平台实现。每个子项目都有对应的负责智能体；以下为各域目标、核心功能与大体规划，具体实现均标注「待具体实现」。</p>
           </div>
         </header>
@@ -376,7 +389,8 @@
           <div class="sec-head-body">
             <p class="eyebrow">大体规划</p>
             <h2 id="roadmap-title">分阶段路线图</h2>
-            <p class="lead">规范先行，先完成自发布签名能力清单与端侧隐私底座，再跑通自有票务示例闭环。所有子项目细节规划将由后续模型按各域规范逐步展开；项目由提出者自行推进，不以外部服务方接入或用户量作为前提。</p>
+            <p class="sec-key">先规范，再参考实现，再端到端闭环；<strong>由提出者自行推进，不以外部接入或用户量作为前提</strong>。</p>
+            <p class="lead">规范先行，先完成自发布签名能力清单与端侧隐私底座，再跑通自有票务示例闭环。所有子项目细节规划将由后续模型按各域规范逐步展开。</p>
           </div>
         </header>
 
@@ -403,6 +417,7 @@
           <div class="sec-head-body">
             <p class="eyebrow">参与与署名</p>
             <h2 id="contribute-title">人人可以提建议，<br>也可以在已有基础上继续写</h2>
+            <p class="sec-key">规则只在本仓库，<strong>八域各有负责智能体、各自改动各自提交</strong>。</p>
             <p class="lead">所有人无需 CLA、无需成为维护者，即可在本仓库开 Issue、提 RFC PR 或改进 PR；仅要求 DCO（<code>git commit -s</code>）。</p>
           </div>
         </header>
