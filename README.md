@@ -6,13 +6,15 @@
 
 **「所有」是发起范围，不是自动执行范围。**
 
-🌐 官网：[https://huizixin.github.io/renfu/](https://huizixin.github.io/renfu/) · 权威文档：[RENFU-00 v1.0](docs/RENFU-00-vision-naming-v1.0.md)
+🌐 官网：[https://huizixin.github.io/renfu/](https://huizixin.github.io/renfu/) · 权威文档：[RENFU-00 v1.1](docs/RENFU-00-vision-naming-v1.1.md)（[v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md)）
 
 ---
 
 ## 一、理念
 
-### 核心判断
+### 观察与前提
+
+以下是我们对数字交互入口演变的观察与工作假设，不是确定性预言；项目主张以可验证的供给侧试金石逐步检验。
 
 未来不是“只有订票、打车这类低决策服务交给助手”，而是**所有数字交互的入口都可能从 App 迁移到个人助手**。聊天、内容、社交、信息、工具、交易、设备控制、助手间协作，都可以通过一句话发起。服务方不再主要靠完整 App 争夺用户，而是以**能力端点**的方式存在，被个人助手发现、编排和调用。
 
@@ -128,7 +130,7 @@ S0 官网与治理（当前）→ S1 Axis 规范 → S2 Mercury 供给侧试金�
 
 ## 四、文档与参与
 
-- [RENFU-00 理念、目标、建设内容与命名 v1.0（冻结权威版）](docs/RENFU-00-vision-naming-v1.0.md)
+- [RENFU-00 理念、目标、建设内容与命名 v1.1（当前权威版）](docs/RENFU-00-vision-naming-v1.1.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md) · [RFC 0002 措辞修订说明](docs/rfcs/0002-soften-core-judgment-wording.md)
 - [文档索引与编号体系](docs/INDEX.md) · [实施计划与路线图](docs/IMPLEMENTATION-PLAN.md)
 - [许可、署名与 Git 管理标准](docs/GIT-AND-LICENSE-STANDARD.md) · [官网设计与上线说明](docs/WEBSITE-PLAN.md) · [RFC 提案索引](docs/rfcs/README.md)
 - [AGENTS.md 项目级智能体规则](AGENTS.md) · [GOVERNANCE.md 治理规则](GOVERNANCE.md) · [CONTRIBUTING.md 贡献指南](CONTRIBUTING.md)

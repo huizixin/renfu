@@ -84,6 +84,7 @@ jobs:
           if grep -rniE '七曜周行|HEPTAD|heptad-|@heptad/|Genesis|SevenDays' \
               --exclude-dir=.git --exclude=LICENSE-DOCS --exclude=LICENSE \
               --exclude=AGENTS.md --exclude=RENFU-00-vision-naming-v1.0.md \
+              --exclude=RENFU-00-vision-naming-v1.1.md \
               --exclude=WEBSITE-PLAN.md --exclude=pr-checks.yml . ; then
             echo "发现禁用旧命名或宗教叙事用词"
             exit 1

@@ -47,7 +47,7 @@
 ## 5. 开工必读顺序
 
 1. 本文件 `AGENTS.md`
-2. `docs/RENFU-00-vision-naming-v1.0.md`（冻结权威理念与命名）
+2. `docs/RENFU-00-vision-naming-v1.1.md`（当前权威理念与命名；`v1.0` 为留档冻结正文，修订走 RFC）
 3. `docs/INDEX.md`（文档编号与八域状态）
 4. 按任务阅读：`docs/GIT-AND-LICENSE-STANDARD.md`、`docs/IMPLEMENTATION-PLAN.md`、`docs/WEBSITE-PLAN.md`、对应 `specs/**` 与 `docs/rfcs/**`
 
