@@ -137,30 +137,14 @@ code {
 .wash-b { width: 62vw; height: 62vw; right: -24vw; top: 4vh; background: radial-gradient(circle, rgba(60, 100, 136, 0.14) 0%, rgba(60, 100, 136, 0) 62%); }
 .wash-c { width: 60vw; height: 60vw; left: 26vw; bottom: -30vw; background: radial-gradient(circle, rgba(46, 107, 88, 0.13) 0%, rgba(46, 107, 88, 0) 62%); }
 
-/* 太阳：只作为背景氛围，不画清晰图标，边缘柔化融入底色 */
-.sun { position: absolute; right: -8vw; top: -4vh; width: min(62vw, 860px); aspect-ratio: 1; }
-.sun::before {
-  content: "";
-  position: absolute;
-  inset: 16%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 46% 44%, rgba(255, 246, 214, 0.85) 0%, rgba(240, 201, 94, 0.55) 32%, rgba(226, 179, 60, 0.22) 55%, rgba(226, 179, 60, 0) 71%);
-  filter: blur(18px);
-}
-.sun::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(143, 98, 16, 0.10);
-}
-.sun span {
-  position: absolute;
-  inset: 9%;
-  border-radius: 50%;
-  border: 1px dashed rgba(143, 98, 16, 0.13);
-  filter: blur(0.4px);
-}
+/* 背景场景：左下角电子设备群 · 中间眩晕太阳 · 右上角星空（内联 SVG） */
+.bg-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bg-scene .spin, .bg-scene .spin-rev { transform-box: view-box; transform-origin: 720px 470px; }
+.bg-scene .spin { animation: scene-spin 180s linear infinite; }
+.bg-scene .spin-rev { animation: scene-spin 260s linear infinite reverse; }
+@keyframes scene-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .bg-scene .spin, .bg-scene .spin-rev { animation: none; } }
+
 .grain {
   position: absolute;
   inset: 0;
@@ -168,21 +152,6 @@ code {
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 200px 200px;
-}
-
-.stars {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(1.4px 1.4px at 120px 140px, rgba(143, 98, 16, 0.42) 50%, transparent 51%),
-    radial-gradient(1px 1px at 320px 60px, rgba(60, 100, 136, 0.45) 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 560px 220px, rgba(46, 107, 88, 0.4) 50%, transparent 51%),
-    radial-gradient(1px 1px at 800px 90px, rgba(107, 76, 118, 0.38) 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 980px 300px, rgba(201, 154, 46, 0.5) 50%, transparent 51%),
-    radial-gradient(1px 1px at 200px 420px, rgba(158, 70, 48, 0.35) 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 700px 520px, rgba(60, 100, 136, 0.4) 50%, transparent 51%);
-  background-size: 1100px 720px;
-  opacity: 0.8;
 }
 
 /* ---------- 顶栏：静止透明；向上滚动时出现玻璃态背景 ---------- */
