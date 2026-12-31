@@ -2,6 +2,15 @@
 
 本项目遵循语义化版本与 Conventional Commits；此处记录对外可见的里程碑。
 
+## 2026-12-31 — 首屏精简为两个核心观念轮播；接入 anime.js 动效
+
+- 首屏大字符轮播只保留**两个核心观念**：① **能力服务端 / 来登记备案**——所有能力服务端把能力提交到能力登记台（签名能力清单、注册与备案、可回源验证），登记台只记录、验证与中性检索、不排序；② **个人终端 / 自有云助手**——个人终端 + 自己部署的云服务（开源 harness）＝ 自己的个人助手，不依赖大厂的助手，可使用登记台里的全部能力。
+- 本地内置 **anime.js v5.1.0**（MIT，`assets/vendor/anime.umd.min.js` + `LICENSE-animejs.txt`，不走外部 CDN），按 animejs.com 的能力实现对应动效：
+  - Timeline 入场序列；轮播切换淡出/上浮/去模糊；
+  - Text split 逐字上浮（区块 h2）；Text scramble 编号乱码落定（00–05）；
+  - SVG draw 绘制太阳 24 道光线；星点错峰闪烁循环；设备群轻微漂浮；`.reveal` 卡片错开渐显。
+- `prefers-reduced-motion` 或无 IntersectionObserver 时全部跳过，内容静态可见；新增 `<noscript>` 兜底。同步 `docs/plans/WEBSITE-PLAN.md`。
+
 ## 2026-12-31 — 亮色配色 v4（白灰 + 土黄金黄强调 + 多色点缀）与署名统一为「人福」
 
 - 主色改为白与灰（页面底 `#F7F7F8`、卡片 `#FFFFFF`、墨色文字）；强调色改为土黄 `#8F6210` 与金黄 `#C99A2E` / `#E2B33C`；绿、蓝、砖红、紫作小面积点缀。
