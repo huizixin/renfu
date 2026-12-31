@@ -50,16 +50,37 @@
 **命名规范**：大项目 `RENFU` / 中文「人福·仁福」；仓库前缀 `renfu-`；文档前缀 `RENFU-`；包命名空间 `@renfu/*`。
 **禁用**：「七曜周行」「HEPTAD」、`Genesis`、`SevenDays`、`God`、五行元素直译代号、`Registry` 或 `Bot` 单独作大项目名。
 
+### 4.1 子项目对应智能体（跨平台必须记住）
+
+**八域每一个子项目都有对应的智能体负责；不论换到哪个平台、哪个会话、哪个模型，进入本仓库的智能体都按本表认领身份，各自改动、各自提交。** 完整规则见 [`docs/AGENT-OWNERSHIP.md`](docs/AGENT-OWNERSHIP.md)。
+
+| 子项目 | 负责智能体 | 智能体标识 | 负责路径 |
+|---|---|---|---|
+| P0 枢·协议治理 Axis | 枢 Axis 智能体 | `agent:axis` | `specs/axis/**`、`packages/axis/**` |
+| P1 明·中性登记台 Sol（独立主线产品） | 明 Sol 智能体 | `agent:sol` | `packages/sol/**` |
+| P2 桥·服务接入套件 Mercury | 桥 Mercury 智能体 | `agent:mercury` | `packages/mercury/**` |
+| P3 守·端侧网关 Luna | 守 Luna 智能体 | `agent:luna` | `packages/luna/**` |
+| P4 思·云侧运行时 Mars | 思 Mars 智能体 | `agent:mars` | `packages/mars/**` |
+| P5 契·身份支付审计 Venus | 契 Venus 智能体 | `agent:venus` | `packages/venus/**` |
+| P6 形·硬件参考入口 Jupiter | 形 Jupiter 智能体 | `agent:jupiter` | `packages/jupiter/**` |
+| P7 联·联邦镜像 Saturn | 联 Saturn 智能体 | `agent:saturn` | `packages/saturn/**` |
+| 治理、文档与官网（横切） | 治理协调智能体 | `agent:governance` | `docs/**`、`index.html`、`assets/**`、`scripts/**`、`.github/**`、根目录治理文件 |
+
+- 身份属于仓库（`agent:<domain>`），不属于平台或会话；换平台后接手的智能体沿用同一身份与规则。
+- 每个智能体只改自己负责的路径，并以自己的标识单独提交（`Agent: agent:<domain>` trailer + scope 对齐）；不混改、不夹带其他子项目改动。
+- 跨域需求开 Issue / RFC 并标注目标智能体（如 `agent:mars`），由对应智能体实施，不越界改对方文件。
+
 ## 5. 开工必读顺序
 
 1. 本文件 `AGENTS.md`
 2. `docs/RENFU-00-vision-naming-v1.4.md`（当前权威理念与命名；`v1.3`～`v1.0` 留档，v1.0 冻结正文不可改写，修订走 RFC）
-3. `docs/INDEX.md`（文档编号与八域状态）
+3. `docs/INDEX.md`（文档编号与八域状态）与 `docs/AGENT-OWNERSHIP.md`（子项目智能体分工与各自提交规则）
 4. 按任务阅读：`docs/GIT-AND-LICENSE-STANDARD.md`、`docs/IMPLEMENTATION-PLAN.md`、`docs/WEBSITE-PLAN.md`、对应 `specs/**` 与 `docs/rfcs/**`
 
 ## 6. 工作约定
 
 - **唯一仓库**：`huizixin/renfu`（单仓 Monorepo）。规范目录 `specs/axis/**` 与实现目录 `packages/**` 禁止同一 PR 混改；先规范 PR 定稿打标签，再实现 PR pin 版本跟进。
+- **各自改动、各自提交**：每个子项目由对应智能体（`agent:<domain>`）负责；只改自己的路径，单独提交（带 `Agent: agent:<domain>`）；不把多个子项目的改动混在一个提交或 PR 中，不直接修改其他智能体负责的目录；跨域需求走 Issue / RFC 并标注目标智能体。
 - **提交身份（所有提交含代码）**：作者统一为 `惠子鑫 <zixin_hui@163.com>`；仅 DCO，使用 `git commit -s` 生成 `Signed-off-by: 惠子鑫 <zixin_hui@163.com>`；不强制 GPG/SSH 签名（`-S` 可选）。智能体不得以自身名称作为 author，可用 `Co-Authored-By` 辅助标注但不改 author。先运行 `scripts/setup-git-identity.sh`，它只写本仓库本地 `.git/config`（`--local`），**绝不写 `--global`**，也绝不修改任何全局配置。
 - **提交信息**：Conventional Commits（`type(scope): subject`），涉及规范/平台行为时附 `Principle: 1|2|3|4|none`、`Spec-Version`、`Refs`。
 - **开放贡献**：人人可提 Issue / RFC / PR，无 CLA、仅 DCO；小 PR、分支短生命周期，`main` 受保护。

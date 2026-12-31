@@ -160,7 +160,9 @@ S0 官网与治理（当前）→ S1 Axis 规范 → S2 Mercury 供给侧试金�
 - [RENFU-00 理念、目标、建设内容与命名 v1.4（当前权威版）](docs/RENFU-00-vision-naming-v1.4.md) · [v1.3](docs/RENFU-00-vision-naming-v1.3.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md) · [RFC 0002](docs/rfcs/0002-soften-core-judgment-wording.md) · [RFC 0003](docs/rfcs/0003-personal-vision-framing.md) · [RFC 0004](docs/rfcs/0004-open-source-as-privacy-precondition.md) · [RFC 0005](docs/rfcs/0005-registry-independent-product.md)
 - [文档索引与编号体系](docs/INDEX.md) · [实施计划与路线图](docs/IMPLEMENTATION-PLAN.md)
 - [许可、署名与 Git 管理标准](docs/GIT-AND-LICENSE-STANDARD.md) · [官网设计与上线说明](docs/WEBSITE-PLAN.md) · [RFC 提案索引](docs/rfcs/README.md)
-- [AGENTS.md 项目级智能体规则](AGENTS.md) · [GOVERNANCE.md 治理规则](GOVERNANCE.md) · [CONTRIBUTING.md 贡献指南](CONTRIBUTING.md)
+- [AGENTS.md 项目级智能体规则](AGENTS.md) · [GOVERNANCE.md 治理规则](GOVERNANCE.md) · [CONTRIBUTING.md 贡献指南](CONTRIBUTING.md) · [子项目智能体分工](docs/AGENT-OWNERSHIP.md)
+
+**子项目智能体分工**：八域每一个子项目都有对应的负责智能体（`agent:axis` / `agent:sol` / `agent:mercury` / `agent:luna` / `agent:mars` / `agent:venus` / `agent:jupiter` / `agent:saturn`，治理与官网由 `agent:governance` 负责）。身份属于仓库、不属于平台或会话——不论换到哪个平台，接手的智能体都按 `AGENTS.md` 与 [`docs/AGENT-OWNERSHIP.md`](docs/AGENT-OWNERSHIP.md) 认领身份，**各自改动自己负责的路径、各自用 `Agent: agent:<domain>` 单独提交**；跨域需求走 Issue / RFC，由对应智能体实施。
 
 **任何人都可以提建议**：开 Issue、提交 RFC PR 或改进 PR；无 CLA、仅 DCO（`git commit -s`）。所有提交作者统一为惠子鑫（本机运行 `sh scripts/setup-git-identity.sh` 仅设置本仓库本地 git 配置，不改全局）。任何智能体进入本仓库请先通读 `AGENTS.md`。
 

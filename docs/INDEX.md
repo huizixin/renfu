@@ -31,7 +31,8 @@
 | [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) | 阶段路线图 S0～S8、依赖、里程碑与风险 |
 | [GIT-AND-LICENSE-STANDARD.md](GIT-AND-LICENSE-STANDARD.md) | 许可署名、单仓 Git 管理、CI 门禁与维护权交接 |
 | [WEBSITE-PLAN.md](WEBSITE-PLAN.md) | 官网设计、内容结构与 GitHub Pages 上线说明 |
-| [`../GOVERNANCE.md`](../GOVERNANCE.md) | RFC、分权、争议与维护权移交 |
+| [AGENT-OWNERSHIP.md](AGENT-OWNERSHIP.md) | 子项目对应智能体分工：八域各自负责智能体、跨平台身份与各自改动各自提交规则 |
+| [`../GOVERNANCE.md`](../GOVERNANCE.md) | RFC、分权、争议、维护权移交与子项目智能体分工 |
 | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | 贡献方式、提交身份、DCO 与 PR 自查 |
 | [rfcs/README.md](rfcs/README.md) | RFC 提案索引与模板 |
 

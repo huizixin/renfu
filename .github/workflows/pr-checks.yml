@@ -64,6 +64,32 @@ jobs:
           fi
           echo "路径边界校验通过"
 
+      - name: 子项目智能体各自提交校验
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, sys
+          base = "origin/${{ github.base_ref }}"
+          out = subprocess.check_output(["git", "log", f"{base}..HEAD", "--format=%H%x1f%B%x00"], text=True)
+          bad = []
+          for entry in [c for c in out.split("\x00") if c.strip()]:
+              sha, body = entry.strip().split("\x1f", 1)
+              files = subprocess.check_output(["git", "show", "--pretty=format:", "--name-only", sha], text=True).split()
+              domains = {m.group(1) for f in files for m in [re.match(r"packages/([a-z]+)/", f)] if m}
+              if not domains:
+                  continue
+              if len(domains) > 1:
+                  bad.append(f"{sha[:8]} 同一提交混改多个子项目：{sorted(domains)}")
+                  continue
+              domain = domains.pop()
+              if f"Agent: agent:{domain}" not in body:
+                  bad.append(f"{sha[:8]} 修改 packages/{domain}/ 但缺少 trailer：Agent: agent:{domain}")
+          if bad:
+              print("\n".join(bad))
+              sys.exit(1)
+          print("子项目智能体各自提交校验通过")
+          PY
+
   standards:
     name: 命名、署名、冻结正文与官网静态检查
     runs-on: ubuntu-latest
@@ -72,7 +98,7 @@ jobs:
       - name: 必备文件与冻结正文哈希
         shell: bash
         run: |
-          for f in AGENTS.md README.md LICENSE LICENSE-DOCS NOTICE index.html .nojekyll scripts/setup-git-identity.sh docs/INDEX.md docs/RENFU-00-vision-naming-v1.0.md docs/RENFU-00-vision-naming-v1.4.md docs/IMPLEMENTATION-PLAN.md docs/GIT-AND-LICENSE-STANDARD.md docs/WEBSITE-PLAN.md; do
+          for f in AGENTS.md README.md LICENSE LICENSE-DOCS NOTICE index.html .nojekyll scripts/setup-git-identity.sh docs/INDEX.md docs/AGENT-OWNERSHIP.md docs/RENFU-00-vision-naming-v1.0.md docs/RENFU-00-vision-naming-v1.4.md docs/IMPLEMENTATION-PLAN.md docs/GIT-AND-LICENSE-STANDARD.md docs/WEBSITE-PLAN.md; do
             test -f "$f" || { echo "缺少必备文件：$f"; exit 1; }
           done
           HASH="$(head -c 11958 docs/RENFU-00-vision-naming-v1.0.md | shasum -a 256 | awk '{print $1}')"

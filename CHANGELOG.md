@@ -2,6 +2,12 @@
 
 本项目遵循语义化版本与 Conventional Commits；此处记录对外可见的里程碑。
 
+## 2026-12-31 — 子项目智能体分工：每个子项目一个负责智能体，各自改动各自提交
+
+- 新增 `docs/AGENT-OWNERSHIP.md`：八域（P0～P7）各对应一个负责智能体（`agent:axis` / `agent:sol` / `agent:mercury` / `agent:luna` / `agent:mars` / `agent:venus` / `agent:jupiter` / `agent:saturn`），治理、文档与官网由 `agent:governance` 负责。
+- 规则写入 `AGENTS.md`：身份属于仓库、不属于平台或会话，换平台后沿用同一分工；每个智能体只改自己负责的路径，以 `Agent: agent:<domain>` trailer 单独提交；跨域需求走 Issue/RFC。
+- 同步 README、GOVERNANCE.md、docs/INDEX.md、docs/IMPLEMENTATION-PLAN.md、官网「规则与接手」卡片；CI 增加子项目智能体各自提交校验与 `docs/AGENT-OWNERSHIP.md` 必备文件检查。
+
 ## 2026-12-31 — 官网极简大字符首屏与架构全景；RENFU-00 v1.4（登记台独立）
 
 - 官网首屏改为极简大字符场景「所有终端 / 都是入口」，其余内容随滚动渐显；新增「00 / 架构全景」区块：所有设备端入口 → 个人助手核心 → 云端 harness；**能力登记台为独立主线产品，不是个人助手的延伸**；服务方能力端点自发布签名清单。

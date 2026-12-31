@@ -46,3 +46,10 @@
 ## 7. 规则变更
 
 本文件、`AGENTS.md` 与 `docs/*` 的规则变更必须走 RFC PR 并同步更新，不写入全局智能体配置、对话记忆或工具私有目录。
+
+## 8. 子项目智能体分工
+
+- 八域（P0～P7）每个子项目都有对应的负责智能体（`agent:axis`、`agent:sol`、`agent:mercury`、`agent:luna`、`agent:mars`、`agent:venus`、`agent:jupiter`、`agent:saturn`），治理、文档与官网由 `agent:governance` 负责；详见 [`docs/AGENT-OWNERSHIP.md`](docs/AGENT-OWNERSHIP.md)。
+- 智能体身份属于仓库、不属于平台、会话或模型：无论换到哪个平台，接手的智能体按同一分工表认领身份并沿用同一规则。
+- 各智能体只修改自己负责的路径，各自单独提交（`Agent: agent:<domain>` trailer + scope 对齐）；不混改、不夹带其他子项目改动。
+- 跨域需求通过 Issue / RFC 标注目标智能体，由对应智能体实施；出现争议时由 `@renfu/spec-stewards` 公开裁定并留痕。
