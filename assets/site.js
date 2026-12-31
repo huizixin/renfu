@@ -78,7 +78,7 @@
 
   /* ---------- 滚动渐显（仅由脚本添加类名，无脚本或无观察器时全部可见） ---------- */
 
-  var targets = document.querySelectorAll('.card, .principle, .goal, .callout, .acronym-item, .roadmap');
+  var targets = document.querySelectorAll('.card, .principle, .goal, .callout, .acronym-item, .roadmap, .arch-layer');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var reveal = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

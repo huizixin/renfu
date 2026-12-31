@@ -18,3 +18,4 @@
 | [0002](0002-soften-core-judgment-wording.md) | 将「核心判断」调整为「观察与前提」 | accepted | 全部（措辞） |
 | [0003](0003-personal-vision-framing.md) | 明确整套理念的个人构想定位 | accepted | 全部（定位） |
 | [0004](0004-open-source-as-privacy-precondition.md) | 把「开源是数据隐私的前提」写入理念 | accepted | 全部 |
+| [0005](0005-registry-independent-product.md) | 明确能力登记台是独立主线产品，不是个人助手的延伸 | accepted | 原则 1 / 4 |

@@ -72,7 +72,7 @@ jobs:
       - name: 必备文件与冻结正文哈希
         shell: bash
         run: |
-          for f in AGENTS.md README.md LICENSE LICENSE-DOCS NOTICE index.html .nojekyll scripts/setup-git-identity.sh docs/INDEX.md docs/RENFU-00-vision-naming-v1.0.md docs/RENFU-00-vision-naming-v1.3.md docs/IMPLEMENTATION-PLAN.md docs/GIT-AND-LICENSE-STANDARD.md docs/WEBSITE-PLAN.md; do
+          for f in AGENTS.md README.md LICENSE LICENSE-DOCS NOTICE index.html .nojekyll scripts/setup-git-identity.sh docs/INDEX.md docs/RENFU-00-vision-naming-v1.0.md docs/RENFU-00-vision-naming-v1.4.md docs/IMPLEMENTATION-PLAN.md docs/GIT-AND-LICENSE-STANDARD.md docs/WEBSITE-PLAN.md; do
             test -f "$f" || { echo "缺少必备文件：$f"; exit 1; }
           done
           HASH="$(head -c 11958 docs/RENFU-00-vision-naming-v1.0.md | shasum -a 256 | awk '{print $1}')"
@@ -87,6 +87,7 @@ jobs:
               --exclude=RENFU-00-vision-naming-v1.1.md \
               --exclude=RENFU-00-vision-naming-v1.2.md \
               --exclude=RENFU-00-vision-naming-v1.3.md \
+              --exclude=RENFU-00-vision-naming-v1.4.md \
               --exclude=WEBSITE-PLAN.md --exclude=pr-checks.yml . ; then
             echo "发现禁用旧命名或宗教叙事用词"
             exit 1
@@ -117,7 +118,7 @@ jobs:
           html = open("index.html", encoding="utf-8").read()
           p = Check()
           p.feed(html)
-          required_ids = {"vision", "goals", "domains", "roadmap", "contribute", "p0-axis", "p7-saturn"}
+          required_ids = {"architecture", "vision", "goals", "domains", "roadmap", "contribute", "p0-axis", "p7-saturn"}
           missing = required_ids - p.ids
           if missing:
               sys.exit(f"官网缺少区块锚点：{sorted(missing)}")

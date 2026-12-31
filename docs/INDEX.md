@@ -6,7 +6,8 @@
 
 | 编号 | 文档 | 归属 | 状态 |
 |---|---|---|---|
-| RENFU-00 | [理念、目标、建设内容与命名 v1.3](RENFU-00-vision-naming-v1.3.md)（当前权威版） | 全项目 | **ratified** |
+| RENFU-00 | [理念、目标、建设内容与命名 v1.4](RENFU-00-vision-naming-v1.4.md)（当前权威版） | 全项目 | **ratified** |
+| RENFU-00 | [理念、目标、建设内容与命名 v1.3](RENFU-00-vision-naming-v1.3.md)（留档） | 全项目 | archived（见 [RFC 0004](rfcs/0004-open-source-as-privacy-precondition.md)） |
 | RENFU-00 | [理念、目标、建设内容与命名 v1.2](RENFU-00-vision-naming-v1.2.md)（留档） | 全项目 | archived（见 [RFC 0003](rfcs/0003-personal-vision-framing.md)） |
 | RENFU-00 | [理念、目标、建设内容与命名 v1.1](RENFU-00-vision-naming-v1.1.md)（留档） | 全项目 | archived（见 [RFC 0002](rfcs/0002-soften-core-judgment-wording.md)） |
 | RENFU-00 | [理念、目标、建设内容与命名 v1.0](RENFU-00-vision-naming-v1.0.md)（原版留档） | 全项目 | frozen（哈希见 [NOTICE](../NOTICE)） |

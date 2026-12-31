@@ -8,7 +8,21 @@
 
 > **定位说明**：本项目是提出者惠子鑫（huizixin）的**个人想法与对未来的想象**，不是确定性预言、行业结论或对所有人的约束。项目以「第一块试金石」等可检验方式逐步验证；任何人都可以基于这些想法与已有代码继续修正、补充与实现，只需保留署名与许可。
 
-🌐 官网：[https://huizixin.github.io/renfu/](https://huizixin.github.io/renfu/) · 权威文档：[RENFU-00 v1.3](docs/RENFU-00-vision-naming-v1.3.md)（[v1.2](docs/RENFU-00-vision-naming-v1.2.md) · [v1.1](docs/RENFU-00-vision-naming-v1.1.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md)）
+🌐 官网：[https://huizixin.github.io/renfu/](https://huizixin.github.io/renfu/) · 权威文档：[RENFU-00 v1.4](docs/RENFU-00-vision-naming-v1.4.md)（[v1.3](docs/RENFU-00-vision-naming-v1.3.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md)）
+
+---
+
+## 架构全景：入口 → 个人助手 → 云端 harness ｜ 能力登记台（独立主线产品）
+
+**两条主线产品相互独立**：个人助手（Luna / Mars / Venus / Jupiter）与能力登记台（Sol / Axis）独立建设、独立部署、独立版本。**能力登记台单独作为一个项目，不是个人助手的延伸或附属模块**；个人助手只在用户策略下查询登记台，并回源调用服务方能力端点。
+
+| 层次 / 产品 | 说明 | 对应八域 |
+|---|---|---|
+| **所有设备端 · 都是入口** | 手机 App、PC 客户端、网页、平板、手表、眼镜、耳机、车机、音箱及其他硬件，都是用户发起意图的入口。 | —（P6 为硬件参考入口） |
+| **个人助手 · 核心** | App、PC 端等入口的统一核心，其他硬件按接入实现规范接入；端侧网关负责脱敏、密钥保管、审批卡、本地审计与断网降级，高风险动作必须显式确认。 | P3 守 Luna · P6 形 Jupiter |
+| **云端 harness · 可审计、可替换** | 负责规划、记忆、多步工具调用、模型替换与提示注入防护；不持有支付私钥。开源是数据隐私的前提：例如运行开源的 opencode harness 与开源的 DeepSeek 模型，仅为示例、可替换。 | P4 思 Mars · P5 契 Venus |
+| **能力登记台 · 独立主线产品，只记录，不排序** | 服务方能力清单的详细记录、验证与中性检索；公开透明日志、风险标记与申诉；不排序、不竞价、不卖默认调用位、不落用户数据，可自部署、可镜像。**不是个人助手的延伸，不参与助手内部运行，也不依赖助手存在。** | P1 明 Sol · P0 枢 Axis |
+| **服务方能力端点** | 票务、内容、设备、交易等服务方自发布签名能力清单；助手按用户意图与用户策略发现候选，回源验证后调用并生成回执。 | P2 桥 Mercury · 服务方 |
 
 ---
 
@@ -87,8 +101,9 @@
 - **大体规划（S1）**：发布 `RENFU-01` 规范并打 `spec-X.Y.Z` 标签；实现包精确 pin 规范版本，规范目录与实现目录分权隔离。
 - **状态**：待具体实现。
 
-### P1 · 明·中性登记台 Sol（主线产品：登记平台）
+### P1 · 明·中性登记台 Sol（独立主线产品：登记平台）
 
+- **定位**：**单独的一个主线产品，不是个人助手的延伸、附属模块或内部组件**；独立建设、独立部署、独立版本，不参与个人助手内部运行，也不依赖助手存在。
 - **目标**：公开、透明、可检索的能力清单详细记录与中性检索平台；只记录和指示，不替人排序。
 - **核心功能**：详细记录、签名与溯源验证、确定性中性检索、公开透明日志、风险标记与公开申诉。
 - **边界与规划（S3）**：不排序、不竞价、不卖默认调用位、不做黑箱封禁、不代理交易、不落用户数据；依 `RENFU-03` 实现自部署与导出，仅预留 Saturn 镜像接口。
@@ -142,7 +157,7 @@ S0 官网与治理（当前）→ S1 Axis 规范 → S2 Mercury 供给侧试金�
 
 ## 四、文档与参与
 
-- [RENFU-00 理念、目标、建设内容与命名 v1.3（当前权威版）](docs/RENFU-00-vision-naming-v1.3.md) · [v1.2](docs/RENFU-00-vision-naming-v1.2.md) · [v1.1](docs/RENFU-00-vision-naming-v1.1.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md) · [RFC 0002](docs/rfcs/0002-soften-core-judgment-wording.md) · [RFC 0003](docs/rfcs/0003-personal-vision-framing.md) · [RFC 0004](docs/rfcs/0004-open-source-as-privacy-precondition.md)
+- [RENFU-00 理念、目标、建设内容与命名 v1.4（当前权威版）](docs/RENFU-00-vision-naming-v1.4.md) · [v1.3](docs/RENFU-00-vision-naming-v1.3.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md) · [RFC 0002](docs/rfcs/0002-soften-core-judgment-wording.md) · [RFC 0003](docs/rfcs/0003-personal-vision-framing.md) · [RFC 0004](docs/rfcs/0004-open-source-as-privacy-precondition.md) · [RFC 0005](docs/rfcs/0005-registry-independent-product.md)
 - [文档索引与编号体系](docs/INDEX.md) · [实施计划与路线图](docs/IMPLEMENTATION-PLAN.md)
 - [许可、署名与 Git 管理标准](docs/GIT-AND-LICENSE-STANDARD.md) · [官网设计与上线说明](docs/WEBSITE-PLAN.md) · [RFC 提案索引](docs/rfcs/README.md)
 - [AGENTS.md 项目级智能体规则](AGENTS.md) · [GOVERNANCE.md 治理规则](GOVERNANCE.md) · [CONTRIBUTING.md 贡献指南](CONTRIBUTING.md)
