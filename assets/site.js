@@ -17,87 +17,26 @@
     return '';
   }
 
-  /* ---------- 移动导航 ---------- */
-
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.getElementById('site-nav');
-  var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
-
-  function closeNav() {
-    if (!nav || !toggle) return;
-    nav.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }
-
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-
-    links.forEach(function (link) {
-      link.addEventListener('click', closeNav);
-    });
-
-    document.addEventListener('click', function (event) {
-      if (nav.classList.contains('is-open') && !nav.contains(event.target) && !toggle.contains(event.target)) closeNav();
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeNav();
-    });
-  }
-
-  /* ---------- 当前锚点高亮 ---------- */
-
-  var sections = links
-    .map(function (link) { return document.getElementById(link.getAttribute('href').slice(1)); })
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && sections.length) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        links.forEach(function (link) {
-          if (link.getAttribute('href') === '#' + entry.target.id) {
-            link.setAttribute('aria-current', 'true');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
-      });
-    }, { rootMargin: '-25% 0px -65% 0px' });
-    sections.forEach(function (section) { spy.observe(section); });
-  }
-
-  /* ---------- 顶栏：滚动即出现玻璃态背景 + 顶部进度线 + 背景视差 ---------- */
+  /* ---------- 顶栏：滚动实底 + 进度线 + 背景整体轻视差 ---------- */
 
   var header = document.querySelector('.site-header');
   var progress = document.querySelector('.scroll-line');
-  var sceneSky = document.querySelector('.bg-scene .nightsky');
-  var sceneStars = document.querySelector('.bg-scene .stars');
-  var sceneSun = document.querySelector('.bg-scene .sun-scene');
-  var sceneDevices = document.querySelector('.bg-scene .devices-wrap');
+  var bg = document.querySelector('.bg');
   var ticking = false;
 
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     if (header) {
-      /* 只要不是贴着顶部，顶栏都保持半透明玻璃态，避免内容从透明顶栏下面穿过 */
-      header.classList.toggle('is-scrolled', y > 20);
+      var scrolled = y > 20;
+      if (scrolled !== header.classList.contains('is-scrolled')) header.classList.toggle('is-scrolled', scrolled);
     }
     if (progress) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
     }
-    if (canAnim) {
-      var skyY = (y * 0.08).toFixed(1);
-      var sunY = (-y * 0.085).toFixed(1);
-      if (sceneSky) sceneSky.style.transform = 'translate3d(0,' + skyY + 'px,0)';
-      if (sceneStars) sceneStars.style.transform = 'translate3d(0,' + skyY + 'px,0)';
-      if (sceneSun) sceneSun.style.transform = 'translate3d(0,' + sunY + 'px,0)';
-      if (sceneDevices) sceneDevices.style.transform = 'translate3d(' + (-y * 0.018).toFixed(1) + 'px,' + (-y * 0.04).toFixed(1) + 'px,0)';
+    if (bg && canAnim) {
+      bg.style.transform = 'translate3d(0,' + (-Math.min(y, 3000) * 0.035).toFixed(1) + 'px,0)';
     }
     ticking = false;
   }
@@ -223,11 +162,10 @@
     }
   }
 
-  /* ---------- 背景场景：太阳光线绘制、星点闪烁、设备漂浮 ---------- */
+  /* ---------- 背景：太阳光线一次性绘制（星点闪烁交给 CSS） ---------- */
 
   function initSceneAnim() {
     if (!canAnim) return;
-
     try {
       if (document.querySelector('.bg-scene .rays line')) {
         A.animate(A.createDrawable('.bg-scene .rays line'), {
@@ -238,27 +176,6 @@
         });
       }
     } catch (err) { /* 保持静态光线 */ }
-
-    try {
-      A.animate('.bg-scene .stars circle', {
-        opacity: [0.3, 0.95],
-        duration: function (el, i) { return 1500 + (i % 6) * 380; },
-        delay: function (el, i) { return (i % 10) * 180; },
-        loop: true,
-        alternate: true,
-        ease: 'inOutSine'
-      });
-    } catch (err) { /* 保持静态星空 */ }
-
-    try {
-      A.animate('.bg-scene .devices', {
-        translateY: [0, -7],
-        duration: 5200,
-        loop: true,
-        alternate: true,
-        ease: 'inOutSine'
-      });
-    } catch (err) { /* 保持静态设备 */ }
   }
 
   /* ---------- 首屏大字符轮播（两个核心理念） ---------- */
@@ -266,7 +183,6 @@
   var heroL1 = document.getElementById('hero-l1');
   var heroL2 = document.getElementById('hero-l2');
   var heroSub = document.getElementById('hero-sub');
-  var heroConcept = document.getElementById('hero-concept');
   var heroCopy = document.querySelector('.hero-copy');
   var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
   var current = 0;
@@ -275,7 +191,7 @@
 
   function slideData(index) {
     var p = 'hero.s' + index + '.';
-    return { tag: t(p + 'tag'), l1: t(p + 'l1'), l2: t(p + 'l2'), sub: t(p + 'sub') };
+    return { l1: t(p + 'l1'), l2: t(p + 'l2'), sub: t(p + 'sub') };
   }
 
   function revertHeroSplit() {
@@ -303,7 +219,6 @@
     var d = slideData(index);
     if (!d.l1) return;
     revertHeroSplit();
-    if (heroConcept) heroConcept.textContent = d.tag;
     heroL1.textContent = d.l1;
     heroL2.textContent = d.l2;
     heroSub.innerHTML = d.sub;
@@ -345,14 +260,6 @@
       delay: 420,
       ease: 'out(3)'
     });
-    if (heroConcept) {
-      A.animate(heroConcept, {
-        opacity: [0, 1],
-        translateY: [6, 0],
-        duration: 480,
-        ease: 'out(2)'
-      });
-    }
   }
 
   function goSlide(index) {
@@ -366,7 +273,7 @@
     switching = true;
     var c1 = heroL1.__chars || [heroL1];
     var c2 = heroL2.__chars || [heroL2];
-    A.animate([].concat(c1, c2, [heroSub], heroConcept ? [heroConcept] : []), {
+    A.animate([].concat(c1, c2, [heroSub]), {
       opacity: [1, 0],
       translateY: [0, -10],
       duration: 200,
@@ -388,17 +295,15 @@
       var eyebrow = document.querySelector('.hero-copy .eyebrow');
       A.set(c1.concat(c2), { opacity: 0 });
       A.set(heroSub, { opacity: 0 });
-      if (heroConcept) A.set(heroConcept, { opacity: 0 });
       if (dots.length) A.set(dots, { opacity: 0 });
       var tl = A.createTimeline();
       if (eyebrow) tl.add(eyebrow, { opacity: [0, 1], translateY: [10, 0], duration: 520, ease: 'out(3)' });
-      if (heroConcept) tl.add(heroConcept, { opacity: [0, 1], translateY: [8, 0], duration: 480, ease: 'out(3)' }, '-=320');
       tl.add(c1, { opacity: [0, 1], translateY: ['0.55em', '0em'], duration: 680, delay: A.stagger(26), ease: 'out(3)' }, '-=260');
       tl.add(c2, { opacity: [0, 1], translateY: ['0.55em', '0em'], duration: 680, delay: A.stagger(26), ease: 'out(3)' }, '-=520');
       tl.add(heroSub, { opacity: [0, 1], translateY: [10, 0], duration: 560, ease: 'out(3)' }, '-=440');
       if (dots.length) tl.add(dots, { opacity: [0, 1], translateY: [8, 0], duration: 400, delay: A.stagger(50), ease: 'out(2)' }, '-=360');
     } catch (err) {
-      A.set([heroL1, heroL2, heroSub, heroConcept].filter(Boolean), { opacity: 1 });
+      A.set([heroL1, heroL2, heroSub].filter(Boolean), { opacity: 1 });
       if (dots.length) A.set(dots, { opacity: 1 });
     }
   }
@@ -410,6 +315,234 @@
 
   function stopSlides() {
     if (timer) { window.clearInterval(timer); timer = null; }
+  }
+
+  /* ---------- Header 文档标签：点击打开对应仓库文档 ---------- */
+
+  var DOCS = {
+    architecture: { file: 'docs/ARCHITECTURE.md', nav: 'nav.arch' },
+    vision: { file: 'docs/vision/RENFU-00-vision-naming-v1.5.md', nav: 'nav.vision', section: ['## 一、理念', '## 二、目标'] },
+    goals: { file: 'docs/vision/RENFU-00-vision-naming-v1.5.md', nav: 'nav.goals', section: ['## 二、目标', '## 三、要做的东西'] },
+    domains: { file: 'docs/INDEX.md', nav: 'nav.domains' },
+    roadmap: { file: 'docs/plans/IMPLEMENTATION-PLAN.md', nav: 'nav.roadmap' },
+    contribute: { file: 'docs/governance/AGENT-OWNERSHIP.md', nav: 'nav.contribute' }
+  };
+  var docCache = {};
+  var currentDoc = null;
+
+  var docTabs = Array.prototype.slice.call(document.querySelectorAll('.doc-tab'));
+  var docOverlay = document.getElementById('doc-overlay');
+  var docTitle = document.getElementById('doc-title');
+  var docSource = document.getElementById('doc-source');
+  var docRaw = document.getElementById('doc-raw');
+  var docBody = document.getElementById('doc-body');
+  var docClose = document.getElementById('doc-close');
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function inlineMd(str) {
+    var s = escapeHtml(str);
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return s;
+  }
+
+  function slugHeading(text) {
+    return inlineMd(text);
+  }
+
+  function renderMarkdown(md) {
+    var lines = String(md).replace(/\r\n/g, '\n').split('\n');
+    var html = '';
+    var i = 0;
+    var listType = null;
+    var inFence = false;
+    var fenceBuf = [];
+
+    function closeList() {
+      if (listType) { html += '</' + listType + '>'; listType = null; }
+    }
+
+    while (i < lines.length) {
+      var line = lines[i];
+
+      if (/^```/.test(line)) {
+        if (!inFence) {
+          closeList();
+          inFence = true;
+          fenceBuf = [];
+        } else {
+          html += '<pre><code>' + escapeHtml(fenceBuf.join('\n')) + '</code></pre>';
+          inFence = false;
+        }
+        i++;
+        continue;
+      }
+      if (inFence) { fenceBuf.push(line); i++; continue; }
+
+      if (/^\s*$/.test(line)) { closeList(); i++; continue; }
+      if (/^\s*---+\s*$/.test(line)) { closeList(); html += '<hr>'; i++; continue; }
+
+      var h = line.match(/^(#{1,4})\s+(.*)$/);
+      if (h) {
+        closeList();
+        var lvl = Math.min(h[1].length, 3);
+        html += '<h' + lvl + '>' + slugHeading(h[2]) + '</h' + lvl + '>';
+        i++;
+        continue;
+      }
+
+      if (/^>\s?/.test(line)) {
+        closeList();
+        var quote = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])) {
+          quote.push(lines[i].replace(/^>\s?/, ''));
+          i++;
+        }
+        html += '<blockquote><p>' + inlineMd(quote.join(' ')) + '</p></blockquote>';
+        continue;
+      }
+
+      if (line.indexOf('|') >= 0 && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+        closeList();
+        var headerCells = line.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|');
+        var tb = '<table><thead><tr>';
+        headerCells.forEach(function (c) { tb += '<th>' + inlineMd(c.trim()) + '</th>'; });
+        tb += '</tr></thead><tbody>';
+        i += 2;
+        while (i < lines.length && lines[i].indexOf('|') >= 0 && !/^\s*$/.test(lines[i])) {
+          var cells = lines[i].replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|');
+          tb += '<tr>';
+          cells.forEach(function (c) { tb += '<td>' + inlineMd(c.trim()) + '</td>'; });
+          tb += '</tr>';
+          i++;
+        }
+        tb += '</tbody></table>';
+        html += tb;
+        continue;
+      }
+
+      var ul = line.match(/^\s*[-*]\s+(.*)$/);
+      var ol = line.match(/^\s*\d+\.\s+(.*)$/);
+      if (ul || ol) {
+        var want = ul ? 'ul' : 'ol';
+        if (listType && listType !== want) closeList();
+        if (!listType) { listType = want; html += '<' + want + '>'; }
+        html += '<li>' + inlineMd((ul || ol)[1]) + '</li>';
+        i++;
+        continue;
+      }
+
+      closeList();
+      var para = [];
+      while (i < lines.length && !/^\s*$/.test(lines[i]) &&
+             !/^(#{1,4})\s+/.test(lines[i]) && !/^>\s?/.test(lines[i]) &&
+             !/^```/.test(lines[i]) && !/^\s*[-*]\s+/.test(lines[i]) &&
+             !/^\s*\d+\.\s+/.test(lines[i]) && !/^\s*---+\s*$/.test(lines[i])) {
+        para.push(lines[i]);
+        i++;
+      }
+      html += '<p>' + inlineMd(para.join(' ')) + '</p>';
+    }
+    closeList();
+    if (inFence) html += '<pre><code>' + escapeHtml(fenceBuf.join('\n')) + '</code></pre>';
+    return html;
+  }
+
+  function extractSection(md, section) {
+    if (!section) return md;
+    var lines = md.replace(/\r\n/g, '\n').split('\n');
+    var start = -1, end = lines.length;
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].trim() === section[0].trim()) { start = i; break; }
+    }
+    if (start < 0) return md;
+    for (var j = start + 1; j < lines.length; j++) {
+      if (lines[j].trim() === section[1].trim()) { end = j; break; }
+    }
+    return lines.slice(start + 1, end).join('\n');
+  }
+
+  function docTitleFor(key) {
+    var doc = DOCS[key];
+    return doc ? t(doc.nav) : '';
+  }
+
+  function updateDocHeader(key) {
+    var doc = DOCS[key];
+    if (!doc) return;
+    if (docTitle) docTitle.textContent = docTitleFor(key) + (lang === 'en' ? ' · Document' : ' · 文档');
+    if (docSource) docSource.textContent = doc.file + (doc.section ? ' › ' + doc.section[0].replace(/^##\s*/, '') : '');
+    if (docRaw) docRaw.setAttribute('href', doc.file);
+    if (docClose) docClose.setAttribute('aria-label', t('doc.close'));
+  }
+
+  function markActiveTab(key) {
+    docTabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-doc') === key;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function closeDoc() {
+    if (!docOverlay || docOverlay.hidden) return;
+    docOverlay.hidden = true;
+    document.documentElement.classList.remove('doc-open');
+    markActiveTab(null);
+    currentDoc = null;
+  }
+
+  function openDoc(key) {
+    var doc = DOCS[key];
+    if (!doc || !docOverlay || !docBody) return;
+    currentDoc = key;
+    markActiveTab(key);
+    docOverlay.hidden = false;
+    document.documentElement.classList.add('doc-open');
+    updateDocHeader(key);
+    docBody.innerHTML = '<p class="doc-missing">' + escapeHtml(t('doc.loading')) + '</p>';
+    if (docClose) docClose.focus();
+
+    var render = function (md) {
+      docBody.innerHTML = renderMarkdown(extractSection(md, doc.section));
+      docBody.scrollTop = 0;
+    };
+
+    if (docCache[doc.file]) {
+      render(docCache[doc.file]);
+      return;
+    }
+    fetch(doc.file).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (md) {
+      docCache[doc.file] = md;
+      if (currentDoc === key) render(md);
+    }).catch(function () {
+      if (currentDoc === key) {
+        docBody.innerHTML = '<p class="doc-missing">' + escapeHtml(t('doc.error')) +
+          ' <a href="' + doc.file + '" target="_blank" rel="noopener">' + escapeHtml(t('doc.raw')) + '</a></p>';
+      }
+    });
+  }
+
+  if (docTabs.length && docOverlay) {
+    docTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        openDoc(tab.getAttribute('data-doc'));
+      });
+    });
+    if (docClose) docClose.addEventListener('click', closeDoc);
+    docOverlay.addEventListener('click', function (event) {
+      if (event.target === docOverlay) closeDoc();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeDoc();
+    });
   }
 
   /* ---------- 国际化（中 / EN 切换） ---------- */
@@ -431,7 +564,6 @@
       else el.innerHTML = val;
     });
 
-    /* 标题曾被拆字：先还原，换语言后再重新拆分并播放动画 */
     var toResplit = [];
     seenHeads.forEach(function (h) {
       if (h.__splitter) {
@@ -452,6 +584,8 @@
       renderSlide(current, canAnim);
       if (canAnim && !initial) animateHeroIn();
     }
+
+    if (currentDoc) updateDocHeader(currentDoc);
 
     toResplit.forEach(function (h) { splitHeading(h); });
   }

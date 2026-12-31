@@ -19,6 +19,7 @@ renfu/
 ├── assets/vendor/anime.umd.min.js      # anime.js v5.1.0（MIT，本地内置，无外部 CDN）
 ├── assets/vendor/LICENSE-animejs.txt   # anime.js MIT 许可
 ├── .nojekyll
+├── docs/ARCHITECTURE.md / docs/INDEX.md / docs/plans/ / docs/governance/ / docs/vision/
 └── docs/vision/RENFU-00-vision-naming-v1.5.md
 ```
 
@@ -36,6 +37,28 @@ renfu/
 7. 参与与署名：人人可提 Issue / RFC / PR、无 CLA、仅 DCO、子项目智能体分工、署名与许可说明。
 8. 页脚：仓库、RENFU-00、文档索引、README、NOTICE 链接。
 
+## Header 规划与文档映射
+
+Header 重做为两行：
+
+| 行 | 内容 |
+|---|---|
+| 第一行（60px） | 品牌「人福·仁福 RENFU」＋ 副标「开放 Agent 服务网络 · 万端归己 · 万源归录」＋ 右侧 `中 / EN` 语言切换与 GitHub 链接 |
+| 第二行（46px） | 文档标签栏 `01 架构`、`02 理念`、`03 目标`、`04 八域`、`05 路线图`、`06 参与`（移动端横向可滚动） |
+
+点击任一标签，在页面上打开**文档阅读面板**（半透明遮罩 + 920px 宽白色文档纸），实时 `fetch` 仓库里的 Markdown 文档并用内置轻量 Markdown 渲染器显示（标题、段落、列表、引用、表格、代码块）；面板头部显示文档路径、标题、「打开原文」链接与关闭按钮；支持 `Esc` 或点击遮罩关闭。
+
+| 标签 | 文档来源 | 说明 |
+|---|---|---|
+| 01 架构 | `docs/ARCHITECTURE.md` | 两条核心理念、个人助手三段架构、登记台独立、边界与八域映射 |
+| 02 理念 | `docs/vision/RENFU-00-vision-naming-v1.5.md` §一、理念 | 按标题切片只显示理念章节 |
+| 03 目标 | 同上 §二、目标 | 按标题切片只显示目标章节 |
+| 04 八域 | `docs/INDEX.md` | 文档编号体系、目录结构、八域映射 |
+| 05 路线图 | `docs/plans/IMPLEMENTATION-PLAN.md` | S0～S8 路线图、里程碑、风险 |
+| 06 参与 | `docs/governance/AGENT-OWNERSHIP.md` | 子项目智能体分工与各自提交规则 |
+
+> 文档面板内的标题随中/EN 切换更新（`nav.*` 标签 + `doc.*` 文案）。
+
 ## 视觉设计方向（v4：亮色编辑风 · 白灰为主 + 土黄金黄强调 + 多色点缀）
 
 - 主色：**白色与灰色**——页面底 `#F7F7F8`、纸面深一阶 `#EFEFF2`、卡片 `#FFFFFF`，墨色文字 `#1E2023` / `#4A4E55` / `#646970`。
@@ -46,21 +69,25 @@ renfu/
 - 背景：`#F7F7F8` 白灰底上叠加极淡的金黄 / 蓝 / 绿径向色晕、细碎星点与 3.5% 轻颗粒，亮而不刺眼。
 - 意象：**只从背景体现、低对比、略柔焦**——内联 SVG 背景场景（`.bg-scene`，固定铺满视口）分三处：**左下角**一堆电子设备（PC 显示器、智能手表、眼镜、智能方块、戒指、手机、耳机，低透明度约 0.42 并轻微模糊）、**中间**一轮带晕眩感的太阳（柔焦金色核心 + 大光晕 + 缓慢旋转的虚线光环与 24 道柔光）、**右上角**一片**深蓝色夜空**（深蓝渐变夜空区 `#0D2142 → #14305C → #274C82` 柔焦晕开 + 星云，内嵌约 86 颗白色 / 暖金 / 淡蓝星点、7 枚星芒与极淡星座连线）；全页叠加 3.5% 轻颗粒，夜空区域避让顶栏导航保证可读。首屏之外每个区块以 `.sec-key` 大字重点句开头（如「所有终端都是入口，个人助手是核心」），强调每个部分的要点。
 - 版式：编辑式大留白 + 细分割线；区块头左侧大号编号（00～05）；卡片圆角 18px、1px 发丝描边与低透明度投影；「为什么开源是必须的」使用一块墨色反白卡片（金黄高亮）作为视觉停顿。
-- 顶栏：静止在页顶时透明；**只要向下滚过 20px，无论上滚还是下滚都保持玻璃态背景**（半透明白色 + `backdrop-filter` 模糊 + 1px 底边），回到顶部才恢复透明；底部一条土黄进度线。
+- 顶栏：两行结构（品牌行 + 文档标签栏）；静止在页顶时透明，**向下滚过 20px 后保持实底半透明**（`rgba(255,255,255,0.94)` + 1px 底边 + 极轻投影，**不使用 `backdrop-filter`** 以免滚动卡顿），回到顶部才恢复透明；底部一条土黄进度线。
 - 动效：由 **anime.js v5.1.0**（MIT，本地内置 `assets/vendor/anime.umd.min.js`，不走外部 CDN）编排，见下节；`prefers-reduced-motion` 或脚本不可用时全部跳过，内容静态可见（另有 `noscript` 兜底）。
 
-## anime.js 动效清单（对应 animejs.com 能力）
+## 动效与性能（对应 animejs.com 能力 + 滚动流畅）
 
-- **首屏逐字入场**：两行大字符用 `splitText(el, { chars: true })` 拆成单字，`stagger(26)` 逐字从 `translateY(0.55em)` + 透明度 0 上浮入场；第二行每个字各自应用土黄→金黄渐变（`[data-char]` 上 `background-clip: text`）。
-- **Timeline 入场序列**：eyebrow → 两行单字 → 副题 → 圆点，用 `createTimeline()` 串联（带负偏移重叠）。
-- **切换过渡**：轮播切换时单字与副题整体淡出上移（200ms），换字后重新逐字上浮。
-- **Text split + Stagger**：各区块 `h2` 标题进入视口时按字拆分，逐字 `translateY(0.7em→0)` + 淡入（`stagger(22)`，时长 820ms）。
-- **Text scramble**：小节编号 `00`～`05` 进入视口时以 `scrambleText` 做数字乱码落定。
-- **SVG draw**：太阳 24 道光线用 `createDrawable()` 逐条绘制（`draw: ['0 0', '0 1']`，`stagger(34)`）。
-- **循环环境动效**：右上角 86 颗星点错峰闪烁；左下角设备群整体轻微漂浮。
-- **滚动视差**：向下滚动时深蓝夜空与星群缓慢下移（×0.08）、太阳微微上移（×-0.085）、左下设备群斜向漂移（×-0.018 / ×-0.04），背景随滚动产生层次移动。
-- **滚动渐显（Stagger）**：`.reveal` 卡片/面板（含 `.sec-key` 与 `.lead`）进入视口时按同级顺序错开 80ms 淡入上浮 26px（IntersectionObserver 触发，anime 执行）。
-- `prefers-reduced-motion` 或 `IntersectionObserver` 不可用时全部跳过，内容静态可见。
+- **首屏逐字入场**：两行大字符 `splitText(el, { chars: true })` 拆单字，`stagger(26)` 上浮入场；第二行每字独立土黄→金黄渐变（`[data-char]` 上 `background-clip: text`）；Timeline 串联 eyebrow → 两行 → 副题 → 圆点；切换时单字淡出再逐字重播。
+- **Text split + Stagger**：各区块 `h2` 进入视口时逐字 `translateY(0.7em→0)` + 淡入（`stagger(22)`，820ms）。
+- **Text scramble**：小节编号 `00`～`05` 以 `scrambleText` 做数字乱码落定。
+- **SVG draw**：太阳 24 道光线用 `createDrawable()` 一次性逐条绘制。
+- **滚动渐显**：`.reveal` 卡片/面板进入视口时同级错开 80ms 淡入上浮 26px。
+- **背景氛围**：星点闪烁改为纯 CSS 的 `.sparkles`（7 枚星芒）缓慢明暗；太阳光环 / 星空 / 设备群保持静态，不再做逐帧 SVG 动画。
+- **滚动性能优化（解决卡顿）**：
+  - 移除全部 SVG `feGaussianBlur` 滤镜（夜空、太阳、设备群改用径向渐变软边，零滤镜开销）。
+  - 移除 Header `backdrop-filter`（改为实底半透明 + 极轻投影）。
+  - 移除连续 SVG 动画（虚线光环旋转、86 颗星点 opacity 循环、设备群上下漂浮）。
+  - 移除全屏 `mix-blend-mode` 颗粒层。
+  - 背景视差改为只对 `.bg` 单个合成层做 `translate3d(0, -scrollY×0.035)`（`will-change: transform`），不再逐帧修改 4 个 SVG 分组的 transform。
+  - 滚动回调仍由 `requestAnimationFrame` 节流，且只在状态变化时切换 Header 类名。
+- `prefers-reduced-motion` 下全部跳过动画，内容静态可见。
 
 ## 国际化（中 / EN）
 
