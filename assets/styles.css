@@ -318,19 +318,6 @@ code {
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
-.hero-concept {
-  margin: 0 0 var(--space-3);
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 14px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  color: var(--accent-dark);
-  background: var(--accent-tint);
-  border: 1px solid rgba(201, 154, 46, 0.38);
-}
 html[lang="en"] .hero-big { font-size: clamp(2.4rem, 7.4vw, 6.2rem); letter-spacing: -0.02em; line-height: 1.04; }
 html[lang="en"] .hero-line { font-family: var(--font-display); }
 
