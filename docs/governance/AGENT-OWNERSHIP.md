@@ -9,7 +9,7 @@
 2. **身份属于仓库，不属于平台**：智能体身份用仓库内固定标识 `agent:<domain>` 表示，不依赖某个平台、会话、模型或本地记忆。换平台后接手的智能体沿用同一标识与同一规则。
 3. **各自改动各自提交**：每个智能体只修改自己负责的路径，并以自己的标识单独提交（独立 commit / PR）；不把多个子项目的改动混在同一提交或 PR 里。
 4. **跨域走提案，不动别人的文件**：需要其他子项目配合时，在对应仓库开 Issue / RFC，标注目标智能体（如 `agent:mars`），由该子项目的负责智能体实施；不直接改对方目录。
-5. **公共规则优先**：所有智能体仍须遵守 [`../AGENTS.md`](../AGENTS.md)、[`../GOVERNANCE.md`](../GOVERNANCE.md)、[`GIT-AND-LICENSE-STANDARD.md`](GIT-AND-LICENSE-STANDARD.md) 与 `RENFU-00` 权威文档。
+5. **公共规则优先**：所有智能体仍须遵守 [`../AGENTS.md`](../../AGENTS.md)、[`../GOVERNANCE.md`](../../GOVERNANCE.md)、[`GIT-AND-LICENSE-STANDARD.md`](../plans/GIT-AND-LICENSE-STANDARD.md) 与 `RENFU-00` 权威文档。
 
 ## 2. 八域对应智能体
 
@@ -29,7 +29,7 @@
 
 ## 3. 提交规范（各自提交）
 
-每个智能体的提交在 Conventional Commits 基础上附加 `Agent:` trailer，作者仍统一为 `惠子鑫 <zixin_hui@163.com>` 并使用 `git commit -s`（DCO）：
+每个智能体的提交在 Conventional Commits 基础上附加 `Agent:` trailer，作者仍统一为 `人福 <zixin_hui@163.com>` 并使用 `git commit -s`（DCO）：
 
 ```
 feat(sol): add deterministic capability query without ranking
@@ -43,7 +43,7 @@ Refs: RENFU-03
 - **一个提交只属于一个智能体/一个子项目**；需要同时改两个子项目时，拆成两个提交或两个 PR，按依赖顺序合入。
 - 提交 scope 必须与负责路径一致（见上表）；禁止同一提交混改多个子项目路径。
 - 跨域协作：在 Issue/PR 中 `@agent:<domain>` 或写 `Requested-Agent: agent:<domain>`，由对应智能体回复与实施。
-- 提交身份、签名、DCO 与分支保护仍按 [`GIT-AND-LICENSE-STANDARD.md`](GIT-AND-LICENSE-STANDARD.md) 执行（只修改本仓库本地 git 配置，不写全局）。
+- 提交身份、签名、DCO 与分支保护仍按 [`GIT-AND-LICENSE-STANDARD.md`](../plans/GIT-AND-LICENSE-STANDARD.md) 执行（只修改本仓库本地 git 配置，不写全局）。
 
 ## 4. 智能体职责边界速查
 

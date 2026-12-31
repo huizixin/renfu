@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#05080F">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F2EA">
   <meta name="description" content="人福·仁福 RENFU — 开源个人助手与中性服务登记网络：开放、可审计、可替换的 Agent 服务基础设施。">
   <title>人福·仁福 RENFU — Open Agent Service Network</title>
   <link rel="stylesheet" href="assets/styles.css">
@@ -12,18 +12,17 @@
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
 
-  <!-- 背景层：冷色极光 + 细网格 + 节点网络 + 噪点，纯装饰，不承载内容 -->
   <div class="bg" aria-hidden="true">
-    <div class="bg-aurora"><span></span><span></span><span></span></div>
-    <div class="bg-grid"></div>
-    <canvas class="bg-net" id="bg-net"></canvas>
-    <div class="bg-noise"></div>
+    <span class="wash wash-a"></span>
+    <span class="wash wash-b"></span>
+    <span class="wash wash-c"></span>
+    <span class="grain"></span>
   </div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top"><i class="brand-mark" aria-hidden="true"></i>人福·仁福 <span class="brand-en">RENFU</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">导航</button>
+      <a class="brand" href="#top">人福·仁福 <span class="brand-en">RENFU</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
       <nav class="site-nav" id="site-nav" aria-label="主导航">
         <a href="#architecture">架构</a>
         <a href="#vision">理念</a>
@@ -31,25 +30,22 @@
         <a href="#domains">八域</a>
         <a href="#roadmap">路线图</a>
         <a href="#contribute">参与</a>
-        <a class="nav-external" href="https://github.com/huizixin/renfu">GitHub ↗</a>
+        <a class="nav-ext" href="https://github.com/huizixin/renfu">GitHub ↗</a>
       </nav>
     </div>
-    <div class="progress" aria-hidden="true"></div>
+    <div class="scroll-line" aria-hidden="true"></div>
   </header>
 
   <main id="main">
-    <section class="hero hero-min" id="top" aria-labelledby="hero-title">
-      <div class="container hero-min-inner">
-        <p class="eyebrow"><i class="eyebrow-dot" aria-hidden="true"></i>人福·仁福 RENFU · OPEN AGENT SERVICE NETWORK</p>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>人福·仁福 RENFU · OPEN AGENT SERVICE NETWORK</p>
         <h1 id="hero-title" class="hero-big">
           <span class="hero-line">所有终端</span>
           <span class="hero-line hero-line-accent">都是入口</span>
         </h1>
-        <p class="hero-sub">核心是个人助手 · 云端 harness · 能力登记台</p>
-        <a class="scroll-cue" href="#architecture">
-          <span>向下滚动 · 看四层架构</span>
-          <i aria-hidden="true"></i>
-        </a>
+        <p class="hero-sub">核心是个人助手 · 服务端 · n 个 MCP 能力 · 独立的登记台</p>
+        <a class="scroll-cue" href="#architecture"><span>向下滚动，看整体架构</span><i aria-hidden="true"></i></a>
       </div>
     </section>
 
@@ -60,106 +56,112 @@
       </div>
     </div>
 
-    <section id="architecture" aria-labelledby="arch-title">
+    <section id="architecture" class="section" aria-labelledby="arch-title">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">00 / 架构全景</p>
-          <h2 id="arch-title">n 多用户端 → 服务端 →<br>n MCP 能力</h2>
-          <p>个人助手的整体架构：所有设备用户端都是入口，服务端统一编排，下游接入 n 个 MCP 能力。能力登记台是<strong>单独的一条主线产品，不是个人助手的延伸</strong>——它与个人助手独立建设、独立部署、独立版本，只记录、验证与中性检索，不排序。</p>
-        </div>
+        <header class="sec-head">
+          <span class="sec-no" aria-hidden="true">00</span>
+          <div class="sec-head-body">
+            <p class="eyebrow">架构全景</p>
+            <h2 id="arch-title">n 多用户端 → 服务端 →<br>n MCP 能力</h2>
+            <p class="lead">个人助手的整体架构：所有设备用户端都是入口，服务端统一编排，下游接入 n 个 MCP 能力。能力登记台是<strong>单独的一条主线产品，不是个人助手的延伸</strong>——它与个人助手独立建设、独立部署、独立版本，只记录、验证与中性检索，不排序。</p>
+          </div>
+        </header>
 
-        <div class="arch-flow glass reveal" aria-label="个人助手整体架构：n 多用户端 → 服务端 → n MCP 能力">
-          <div class="arch-node">
-            <span class="arch-node-n" aria-hidden="true">n</span>
+        <div class="flow reveal" aria-label="个人助手整体架构：n 多用户端 → 服务端 → n MCP 能力">
+          <article class="flow-node">
+            <span class="flow-num" aria-hidden="true">n</span>
             <h3>多用户端</h3>
             <p>所有设备用户端都是入口：手机 App · PC 客户端 · 网页 · 平板 · 手表 · 眼镜 · 耳机 · 车机 · 音箱及其他硬件；其他硬件按接入实现规范接入。</p>
-            <span class="arch-node-meta">P3 守 Luna · P6 形 Jupiter</span>
-          </div>
-          <div class="arch-flow-arrow" aria-hidden="true"></div>
-          <div class="arch-node arch-node-core">
-            <span class="arch-node-n" aria-hidden="true">1</span>
+            <p class="flow-meta">P3 守 Luna · P6 形 Jupiter</p>
+          </article>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <article class="flow-node flow-node-core">
+            <span class="flow-num" aria-hidden="true">1</span>
             <h3>服务端</h3>
             <p>云端运行开源可审计、可替换的 harness 与模型（示例：opencode harness + DeepSeek），负责规划、记忆、多步工具调用、模型替换与提示注入防护；不持有支付私钥，高风险动作由端侧确认。</p>
-            <span class="arch-node-meta">P4 思 Mars · P5 契 Venus</span>
-          </div>
-          <div class="arch-flow-arrow" aria-hidden="true"></div>
-          <div class="arch-node">
-            <span class="arch-node-n" aria-hidden="true">n</span>
+            <p class="flow-meta">P4 思 Mars · P5 契 Venus</p>
+          </article>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <article class="flow-node">
+            <span class="flow-num" aria-hidden="true">n</span>
             <h3>MCP 能力</h3>
             <p>服务方以 MCP 能力端点接入：自发布签名能力清单，个人助手按用户意图与用户策略发现候选，回源验证后调用并生成可核验回执。</p>
-            <span class="arch-node-meta">P2 桥 Mercury · 服务方能力端点</span>
-          </div>
+            <p class="flow-meta">P2 桥 Mercury · 服务方能力端点</p>
+          </article>
         </div>
 
-        <div class="arch-independent glass reveal">
-          <p class="arch-split-label"><span>独立主线产品 · 不是个人助手的延伸</span></p>
-          <div class="arch-independent-body">
-            <span class="arch-no" aria-hidden="true">P1</span>
-            <div class="arch-body">
-              <h3 class="arch-name">能力登记台 <span>只记录，不排序</span></h3>
+        <div class="registry reveal">
+          <p class="registry-label"><span>独立主线产品 · 不是个人助手的延伸</span></p>
+          <div class="registry-body">
+            <span class="registry-code" aria-hidden="true">P1</span>
+            <div>
+              <h3>能力登记台 <span class="registry-sub">只记录，不排序</span></h3>
               <p>单独的一个主线产品，不是个人助手的延伸、附属模块或内部组件：独立建设、独立部署、独立版本。服务方能力清单的详细记录、验证与中性检索；公开透明日志、风险标记与公开申诉。不排序、不竞价、不卖默认调用位、不落用户数据，可自部署与被镜像。个人助手只在用户策略下查询登记台，并回源调用 MCP 能力。</p>
             </div>
-            <span class="arch-tag">P1 明 Sol · P0 枢 Axis</span>
+            <span class="tag">P1 明 Sol · P0 枢 Axis</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="vision" aria-labelledby="vision-title">
+    <section id="vision" class="section" aria-labelledby="vision-title">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">01 / 理念</p>
-          <h2 id="vision-title">入口可以更短，<br>权力不能更集中</h2>
-          <p>以下是对数字交互入口演变的观察与工作假设，属于提出者的个人想法与对未来的想象，不是确定性预言；项目主张以可验证的供给侧试金石逐步检验，欢迎任何人基于它继续修正、补充与实现。未来不是“只有订票、打车这类低决策服务交给助手”，而是所有数字交互的入口都可能从 App 迁移到个人助手。助手是意图到能力端点的编排层，不是内容所有者、社交图谱所有者或支付权力所有者。</p>
-        </div>
+        <header class="sec-head">
+          <span class="sec-no" aria-hidden="true">01</span>
+          <div class="sec-head-body">
+            <p class="eyebrow">理念</p>
+            <h2 id="vision-title">入口可以更短，<br>权力不能更集中</h2>
+            <p class="lead">以下是对数字交互入口演变的观察与工作假设，属于提出者的个人想法与对未来的想象，不是确定性预言；项目由提出者以参考实现逐步验证，欢迎任何人基于它继续修正、补充与实现。未来不是“只有订票、打车这类低决策服务交给助手”，而是所有数字交互的入口都可能从 App 迁移到个人助手。助手是意图到能力端点的编排层，不是内容所有者、社交图谱所有者或支付权力所有者。</p>
+          </div>
+        </header>
 
         <div class="grid-two">
-          <article class="card glass">
-            <span class="card-index" aria-hidden="true">A</span>
+          <article class="card reveal">
+            <p class="card-label">A</p>
             <h3>我们关注的风险</h3>
             <p>如果这个入口由少数厂商的闭源 Bot 控制，用户的意图、位置、联系人、社交关系、内容偏好、支付和长期记忆会向少数节点集中。入口越短，用户比价越少，默认调用权越值钱；最后不是“用户选择服务”，而是“少数平台决定用户看见谁、默认调用谁”。这会形成比 App Store 更集中的新入口。</p>
           </article>
-          <article class="card glass">
-            <span class="card-index" aria-hidden="true">B</span>
+          <article class="card reveal">
+            <p class="card-label">B</p>
             <h3>我们的主张</h3>
             <p>不是回到碎片化 App，也不是把所有入口交给少数大厂 Bot，而是走一条中间路径：<strong>开源个人助手 + 端侧隐私网关 + 云侧智能体 + 服务方自发布能力清单 + 联邦式中性登记与发现。</strong>服务方自己发布签名能力清单，登记平台只记录与中性检索，个人助手按用户策略发现候选并回源验证后调用。</p>
           </article>
         </div>
 
-        <div class="callout beam-indigo" id="open-source">
+        <article class="feature reveal" id="open-source">
           <p class="eyebrow">为什么开源是必须的 · 数据隐私前提</p>
           <h3>闭源云端看不见，隐私就无从验证：云端运行的编排框架与模型都应<strong>开源可审计、可自部署、可替换</strong>。</h3>
           <p>个人助手要接触的是用户最敏感、最完整的数据——意图、位置、联系人、社交关系、长期记忆与支付。只要这些处理发生在看不见源码的闭源云端，用户就无法确认数据如何被存储、如何使用、是否被用于训练或影响选择。一条可参考的路径是：云端运行开源的 <strong>opencode harness</strong> 与开源的 <strong>DeepSeek</strong> 模型，任何人都能检查、复现与替换；这只是示例而非绑定，模型、harness、云服务与调用协议始终可替换。开源不自动等于可信，但闭源一定无法验证。</p>
-        </div>
+        </article>
 
         <div class="sub-head">
           <p class="eyebrow">四条不可妥协的原则 · 本项目采纳的设计约束</p>
         </div>
         <div class="principles">
-          <article class="principle glass">
-            <span class="big-no" aria-hidden="true">01</span>
+          <article class="principle reveal">
+            <span class="principle-no" aria-hidden="true">01</span>
             <h3>服务方自发布，平台只记录</h3>
             <p>平台不是裁判，不决定谁好谁坏，不排序、不卖默认调用位、不做黑箱封禁。排序交给 AI 端和用户策略。</p>
           </article>
-          <article class="principle glass">
-            <span class="big-no" aria-hidden="true">02</span>
+          <article class="principle reveal">
+            <span class="principle-no" aria-hidden="true">02</span>
             <h3>用户数据不落登记平台</h3>
             <p>平台不记录用户原始语音、精确位置、联系人、社交图谱、聊天内容、观看历史、支付凭证明文和交易全文。</p>
           </article>
-          <article class="principle glass">
-            <span class="big-no" aria-hidden="true">03</span>
+          <article class="principle reveal">
+            <span class="principle-no" aria-hidden="true">03</span>
             <h3>高风险动作必须人工确认</h3>
             <p>查询可以自动，锁座需要确认，支付需要生物识别；发消息给谁、是否代发、是否控制设备、是否使用社交关系，都要可确认、可撤回、可审计。</p>
           </article>
-          <article class="principle glass">
-            <span class="big-no" aria-hidden="true">04</span>
+          <article class="principle reveal">
+            <span class="principle-no" aria-hidden="true">04</span>
             <h3>可联邦、可镜像、用户可迁移</h3>
             <p>开源解决“代码不黑箱”，不自动解决“运营不黑箱”。多实例、索引镜像、透明日志、用户切换默认索引、偏好导出必须从第一天就是原则。</p>
           </article>
         </div>
 
-        <div class="grid-two">
-          <article class="card glass">
+        <div class="grid-two gap-top">
+          <article class="card reveal">
             <h3>助手不是所有者</h3>
             <ul class="list-plain">
               <li>聊天场景：助手是通信编排者，不是聊天内容所有者。</li>
@@ -168,7 +170,7 @@
               <li>设备控制：物理安全动作必须二次确认，离线可降级。</li>
             </ul>
           </article>
-          <article class="card glass">
+          <article class="card reveal">
             <h3>我们不是什么</h3>
             <ul class="list-plain">
               <li>不是做一个“万能助手”产品。</li>
@@ -183,65 +185,70 @@
       </div>
     </section>
 
-    <section id="goals" aria-labelledby="goals-title">
+    <section id="goals" class="section" aria-labelledby="goals-title">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">02 / 目标</p>
-          <h2 id="goals-title">四层目标，<br>一块试金石</h2>
-          <p>建设一套开放、可审计、可替换的 Agent 服务基础设施；让数字交互的入口从“逐个打开 App”迁移到“个人助手统一发起”，同时不让这个入口落入少数厂商的闭源控制。</p>
-        </div>
+        <header class="sec-head">
+          <span class="sec-no" aria-hidden="true">02</span>
+          <div class="sec-head-body">
+            <p class="eyebrow">目标</p>
+            <h2 id="goals-title">四层目标</h2>
+            <p class="lead">建设一套开放、可审计、可替换的 Agent 服务基础设施；让数字交互的入口从“逐个打开 App”迁移到“个人助手统一发起”，同时不让这个入口落入少数厂商的闭源控制。</p>
+          </div>
+        </header>
 
         <div class="goals">
-          <article class="card glass goal">
+          <article class="goal reveal">
             <span class="goal-no" aria-hidden="true">01</span>
             <h3>理念目标</h3>
             <p>入口迁移到个人助手统一发起，同时不让入口落入少数厂商的闭源控制。</p>
           </article>
-          <article class="card glass goal">
+          <article class="goal reveal">
             <span class="goal-no" aria-hidden="true">02</span>
             <h3>系统目标</h3>
             <p>服务方自发布能力清单；平台只记录和中性检索；助手按用户策略发现并回源调用；端侧持有密钥和审批；云侧负责智能；支付、审计、争议独立处理；开源、可联邦、可镜像、用户可迁移。</p>
           </article>
-          <article class="card glass goal">
+          <article class="goal reveal">
             <span class="goal-no" aria-hidden="true">03</span>
             <h3>治理目标</h3>
             <p>不做主观排序、不卖默认调用位、不做黑箱封禁；风险处置以公开标记、申诉、镜像可不采纳为原则；平台规则公开、治理可审计；用户可切换默认索引，偏好可迁移。</p>
           </article>
-          <article class="card glass goal">
+          <article class="goal reveal">
             <span class="goal-no" aria-hidden="true">04</span>
             <h3>生态目标</h3>
             <p>服务方低成本发布能力清单；第三方可自部署与镜像索引；助手可替换模型、云服务、可自装；硬件入口不锁死助手和云服务；开源社区可监督、可分叉、可改进。</p>
           </article>
         </div>
 
-        <div class="callout beam">
-          <p class="eyebrow">第一块试金石 · 供给侧</p>
-          <h3>先验证的不是“用户是否愿意说一句话买票”，而是：<strong>服务方是否愿意在无平台强制的情况下发布签名能力清单。</strong></h3>
-          <p>这是供给侧的硬约束。登记平台可以让发现更中立，但不能单独创造供给。</p>
+        <div class="note reveal">
+          <p class="eyebrow">推进方式</p>
+          <p>项目由提出者亲自负责实现这些想法：先完成参考实现与自发布的签名能力清单示例。不依赖任何真实票务服务方或外部服务方接入，也不以是否有人使用、是否有人采纳作为前提——<strong>没有人用也没有关系</strong>。</p>
         </div>
       </div>
     </section>
 
-    <section id="domains" aria-labelledby="domains-title">
+    <section id="domains" class="section" aria-labelledby="domains-title">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">03 / 八域</p>
-          <h2 id="domains-title">两个主线产品，两个支撑规范/套件，<br>四个内部与后置模块</h2>
-          <p>保留稳定职责代号，统称「八域」；枢 Axis 是治理轴心，不做平台实现。以下为各域目标、核心功能与大体规划，具体实现均标注「待具体实现」。</p>
-        </div>
+        <header class="sec-head">
+          <span class="sec-no" aria-hidden="true">03</span>
+          <div class="sec-head-body">
+            <p class="eyebrow">八域</p>
+            <h2 id="domains-title">两个主线产品，两个支撑规范/套件，<br>四个内部与后置模块</h2>
+            <p class="lead">保留稳定职责代号，统称「八域」；枢 Axis 是治理轴心，不做平台实现。每个子项目都有对应的负责智能体；以下为各域目标、核心功能与大体规划，具体实现均标注「待具体实现」。</p>
+          </div>
+        </header>
 
         <div class="acronym-bar" aria-label="RENFU 五词含义">
-          <div class="acronym-item glass"><strong>R</strong><span>Responsible · 责任可追责</span></div>
-          <div class="acronym-item glass"><strong>E</strong><span>Ethical · 伦理有边界</span></div>
-          <div class="acronym-item glass"><strong>N</strong><span>Neutral · 登记平台中性</span></div>
-          <div class="acronym-item glass"><strong>F</strong><span>Federated · 生态可联邦</span></div>
-          <div class="acronym-item glass"><strong>U</strong><span>User-first · 用户优先、可迁移</span></div>
+          <div class="acronym-item reveal"><strong>R</strong><span>Responsible · 责任可追责</span></div>
+          <div class="acronym-item reveal"><strong>E</strong><span>Ethical · 伦理有边界</span></div>
+          <div class="acronym-item reveal"><strong>N</strong><span>Neutral · 登记平台中性</span></div>
+          <div class="acronym-item reveal"><strong>F</strong><span>Federated · 生态可联邦</span></div>
+          <div class="acronym-item reveal"><strong>U</strong><span>User-first · 用户优先、可迁移</span></div>
         </div>
 
-        <div class="grid-two domains">
-          <article class="card glass domain-card" id="p0-axis">
+        <div class="domains">
+          <article class="domain reveal" id="p0-axis">
             <div class="domain-head">
-              <span class="domain-code" aria-hidden="true">P0</span>
+              <span class="domain-code">P0</span>
               <span class="badge">待具体实现</span>
             </div>
             <h3 class="domain-title">枢·协议治理 <span class="domain-id">Axis</span></h3>
@@ -250,13 +257,13 @@
               <div class="domain-row"><dt>目标</dt><dd>让规则独立于平台实现，定规则但不做平台，避免规则制定者与平台运营者混为一体。</dd></div>
               <div class="domain-row"><dt>核心功能</dt><dd>定义能力清单、签名、版本、透明日志、争议流程和平台「不做清单」；提供合规校验器与 conformance 套件。</dd></div>
               <div class="domain-row"><dt>边界</dt><dd>平台是规范的第一个实现，但不能拥有规范；规范变更走 RFC 与独立评审。</dd></div>
-              <div class="domain-row"><dt>大体规划</dt><dd>S1 先行：发布 RENFU-01 规范与合规套件，打 `spec-X.Y.Z` 标签，所有实现包 pin 规范版本。</dd></div>
+              <div class="domain-row"><dt>大体规划</dt><dd>S1 先行：发布 RENFU-01 规范与合规套件，打 <code>spec-X.Y.Z</code> 标签，所有实现包 pin 规范版本。</dd></div>
             </dl>
           </article>
 
-          <article class="card glass domain-card" id="p1-sol">
+          <article class="domain reveal" id="p1-sol">
             <div class="domain-head">
-              <span class="domain-code" aria-hidden="true">P1</span>
+              <span class="domain-code">P1</span>
               <span class="badge">待具体实现</span>
             </div>
             <h3 class="domain-title">明·中性登记台 <span class="domain-id">Sol</span></h3>
@@ -269,9 +276,9 @@
             </dl>
           </article>
 
-          <article class="card glass domain-card" id="p2-mercury">
+          <article class="domain reveal" id="p2-mercury">
             <div class="domain-head">
-              <span class="domain-code" aria-hidden="true">P2</span>
+              <span class="domain-code">P2</span>
               <span class="badge">待具体实现</span>
             </div>
             <h3 class="domain-title">桥·服务接入套件 <span class="domain-id">Mercury</span></h3>
@@ -280,13 +287,13 @@
               <div class="domain-row"><dt>目标</dt><dd>让服务方低成本发布签名能力清单，连接、适配、传递，成为服务接入与回执的桥梁。</dd></div>
               <div class="domain-row"><dt>核心功能</dt><dd>一键生成与签名能力清单、接入调用协议、回源验证握手、生成可核验调用回执。</dd></div>
               <div class="domain-row"><dt>边界</dt><dd>服务方不应依赖登记平台运行时才能发布服务；不预设写死特定调用协议。</dd></div>
-              <div class="domain-row"><dt>大体规划</dt><dd>S2 供给侧试金石：依 RENFU-02 落地 SDK/CLI 并对接首家自愿发布清单的真实票务服务方（M2 硬门）。</dd></div>
+              <div class="domain-row"><dt>大体规划</dt><dd>S2 参考实现：依 RENFU-02 落地 SDK/CLI 与自发布的签名能力清单示例；由提出者自行实现，不依赖外部服务方接入。</dd></div>
             </dl>
           </article>
 
-          <article class="card glass domain-card" id="p3-luna">
+          <article class="domain reveal" id="p3-luna">
             <div class="domain-head">
-              <span class="domain-code" aria-hidden="true">P3</span>
+              <span class="domain-code">P3</span>
               <span class="badge">待具体实现</span>
             </div>
             <h3 class="domain-title">守·端侧网关 <span class="domain-id">Luna</span></h3>
@@ -299,9 +306,9 @@
             </dl>
           </article>
 
-          <article class="card glass domain-card" id="p4-mars">
+          <article class="domain reveal" id="p4-mars">
             <div class="domain-head">
-              <span class="domain-code" aria-hidden="true">P4</span>
+              <span class="domain-code">P4</span>
               <span class="badge">待具体实现</span>
             </div>
             <h3 class="domain-title">思·云侧运行时 <span class="domain-id">Mars</span></h3>
@@ -310,13 +317,13 @@
               <div class="domain-row"><dt>目标</dt><dd>云侧规划与行动，负责智能与编排，但支付权力仍在端侧。</dd></div>
               <div class="domain-row"><dt>核心功能</dt><dd>规划、记忆、多步任务、工具调用、模型替换、提示注入防护、失败回退。</dd></div>
               <div class="domain-row"><dt>边界</dt><dd>不持有支付私钥；工具调用与审批分离；不得被提示注入诱导越权。</dd></div>
-              <div class="domain-row"><dt>大体规划</dt><dd>S5 落地并跑通票务端到端闭环：依 RENFU-05 实现可替换模型与注入防护测试。</dd></div>
+              <div class="domain-row"><dt>大体规划</dt><dd>S5 落地并跑通自有票务示例闭环：依 RENFU-05 实现可替换模型与注入防护测试。</dd></div>
             </dl>
           </article>
 
-          <article class="card glass domain-card" id="p5-venus">
+          <article class="domain reveal" id="p5-venus">
             <div class="domain-head">
-              <span class="domain-code" aria-hidden="true">P5</span>
+              <span class="domain-code">P5</span>
               <span class="badge">待具体实现</span>
             </div>
             <h3 class="domain-title">契·身份支付审计 <span class="domain-id">Venus</span></h3>
@@ -325,13 +332,13 @@
               <div class="domain-row"><dt>目标</dt><dd>价值与契约：身份、支付、审计独立处理，不做中心化资金池。</dd></div>
               <div class="domain-row"><dt>核心功能</dt><dd>身份绑定、一次性授权令牌、限额、生物识别确认、调用回执、争议记录。</dd></div>
               <div class="domain-row"><dt>边界</dt><dd>支付需生物识别；令牌一次性且可撤销；平台不碰资金，每次调用有回执。</dd></div>
-              <div class="domain-row"><dt>大体规划</dt><dd>S4 与 Luna 同步落地：依 RENFU-04 定义身份、限额与争议记录协议，S5 接入票务闭环。</dd></div>
+              <div class="domain-row"><dt>大体规划</dt><dd>S4 与 Luna 同步落地：依 RENFU-04 定义身份、限额与争议记录协议，S5 接入票务示例闭环。</dd></div>
             </dl>
           </article>
 
-          <article class="card glass domain-card" id="p6-jupiter">
+          <article class="domain reveal" id="p6-jupiter">
             <div class="domain-head">
-              <span class="domain-code" aria-hidden="true">P6</span>
+              <span class="domain-code">P6</span>
               <span class="badge">待具体实现</span>
             </div>
             <h3 class="domain-title">形·硬件参考入口 <span class="domain-id">Jupiter</span></h3>
@@ -344,9 +351,9 @@
             </dl>
           </article>
 
-          <article class="card glass domain-card" id="p7-saturn">
+          <article class="domain reveal" id="p7-saturn">
             <div class="domain-head">
-              <span class="domain-code" aria-hidden="true">P7</span>
+              <span class="domain-code">P7</span>
               <span class="badge">待具体实现</span>
             </div>
             <h3 class="domain-title">联·联邦镜像 <span class="domain-id">Saturn</span></h3>
@@ -362,57 +369,57 @@
       </div>
     </section>
 
-    <section id="roadmap" aria-labelledby="roadmap-title">
+    <section id="roadmap" class="section" aria-labelledby="roadmap-title">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">04 / 大体规划</p>
-          <h2 id="roadmap-title">分阶段路线图</h2>
-          <p>规范先行，供给侧验证优先于登记台完整功能，端侧隐私与审批作为端到端闭环的底座。所有子项目细节规划将由后续模型按各域规范逐步展开。</p>
-        </div>
+        <header class="sec-head">
+          <span class="sec-no" aria-hidden="true">04</span>
+          <div class="sec-head-body">
+            <p class="eyebrow">大体规划</p>
+            <h2 id="roadmap-title">分阶段路线图</h2>
+            <p class="lead">规范先行，先完成自发布签名能力清单与端侧隐私底座，再跑通自有票务示例闭环。所有子项目细节规划将由后续模型按各域规范逐步展开；项目由提出者自行推进，不以外部服务方接入或用户量作为前提。</p>
+          </div>
+        </header>
 
-        <div class="roadmap glass">
+        <div class="roadmap reveal">
           <ol class="roadmap-list">
-            <li class="is-done"><span class="stage">S0 · 当前</span><span>冻结 RENFU-00 v1.0、建立项目级规则与治理文件、静态官网上线 GitHub Pages。<span class="stage-note">已完成基础骨架。</span></span></li>
+            <li class="is-done"><span class="stage">S0</span><span>冻结 RENFU-00 v1.0、建立项目级规则与治理文件、静态官网上线 GitHub Pages。<span class="stage-note">当前</span></span></li>
             <li><span class="stage">S1 · P0</span><span>枢 Axis 规范先行：能力清单、签名、版本、透明日志、争议流程与 conformance 套件。</span></li>
-            <li class="is-gate"><span class="stage">S2 · P2</span><span>桥 Mercury 供给侧试金石：首家真实票务服务方自愿发布签名能力清单。<span class="stage-note">M2 为项目成立硬门。</span></span></li>
+            <li><span class="stage">S2 · P2</span><span>桥 Mercury 参考实现：自发布签名能力清单、回源验证与回执示例；不依赖外部服务方接入。</span></li>
             <li><span class="stage">S3 · P1</span><span>明 Sol 中性登记台：记录、验证、确定性检索、公开日志、风险标记与申诉、自部署。</span></li>
             <li><span class="stage">S4 · P3 + P5</span><span>守 Luna 与契 Venus：端侧密钥、脱敏、审批卡、一次性令牌、生物识别、本地审计、离线降级。</span></li>
-            <li><span class="stage">S5 · P4</span><span>思 Mars 与票务端到端闭环：查询自动、锁座确认、支付生物识别，可替换模型与注入防护。</span></li>
+            <li><span class="stage">S5 · P4</span><span>思 Mars 与自有票务示例闭环：查询自动、锁座确认、支付生物识别，可替换模型与注入防护。</span></li>
             <li><span class="stage">S6 · P6</span><span>形 Jupiter 硬件参考入口与模拟器：开放槽位、物理静音、隐私指示、用户自设云端点。</span></li>
             <li><span class="stage">S7 · P7</span><span>联 Saturn 联邦镜像：多实例、索引镜像、透明日志同步、切换索引与偏好迁移。</span></li>
             <li><span class="stage">可选 S8</span><span>Web3 可选信任增强层：不上链用户数据、不引入排序、不要求大众管理钱包私钥。</span></li>
           </ol>
         </div>
-
-        <div class="callout beam-indigo">
-          <p class="eyebrow">关键门 M2</p>
-          <h3>至少 1 家真实服务方在无平台强制下发布签名能力清单，才进入大规模登记台建设。</h3>
-          <p>登记平台可以让发现更中立，但不能单独创造供给。</p>
-        </div>
       </div>
     </section>
 
-    <section id="contribute" aria-labelledby="contribute-title">
+    <section id="contribute" class="section" aria-labelledby="contribute-title">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">05 / 参与与署名</p>
-          <h2 id="contribute-title">人人可以提建议，<br>也可以在已有基础上继续写</h2>
-          <p>所有人无需 CLA、无需成为维护者，即可在本仓库开 Issue、提 RFC PR 或改进 PR；仅要求 DCO（<code>git commit -s</code>）。</p>
-        </div>
+        <header class="sec-head">
+          <span class="sec-no" aria-hidden="true">05</span>
+          <div class="sec-head-body">
+            <p class="eyebrow">参与与署名</p>
+            <h2 id="contribute-title">人人可以提建议，<br>也可以在已有基础上继续写</h2>
+            <p class="lead">所有人无需 CLA、无需成为维护者，即可在本仓库开 Issue、提 RFC PR 或改进 PR；仅要求 DCO（<code>git commit -s</code>）。</p>
+          </div>
+        </header>
 
         <div class="grid-two">
-          <article class="card glass">
+          <article class="card reveal">
             <h3>署名与许可</h3>
-            <p><strong>人福·仁福 RENFU 理念由惠子鑫（huizixin）提出。</strong>文档适用 <a href="LICENSE-DOCS">CC BY-SA 4.0</a>（署名 + 相同方式共享，防止理念被私有化）；代码适用 <a href="LICENSE">BSL 1.1</a>（允许所有人复制、修改与继续开发，个人自部署、硬件嵌入且用户可配自有云放行，公司商业化受限，每个版本 4 年后转 Apache-2.0）。详见 <a href="NOTICE">NOTICE</a>。</p>
+            <p><strong>人福·仁福 RENFU 理念由人福（huizixin）提出。</strong>文档适用 <a href="LICENSE-DOCS">CC BY-SA 4.0</a>（署名 + 相同方式共享，防止理念被私有化）；代码适用 <a href="LICENSE">BSL 1.1</a>（允许所有人复制、修改与继续开发，个人自部署、硬件嵌入且用户可配自有云放行，公司商业化受限，每个版本 4 年后转 Apache-2.0）。详见 <a href="NOTICE">NOTICE</a>。</p>
           </article>
-          <article class="card glass">
+          <article class="card reveal">
             <h3>规则与接手</h3>
-            <p>项目级规则全部在本仓库：<a href="AGENTS.md">AGENTS.md</a>、<a href="GOVERNANCE.md">GOVERNANCE.md</a>、<a href="docs/INDEX.md">文档索引</a>、<a href="docs/IMPLEMENTATION-PLAN.md">实施计划</a> 与 <a href="docs/AGENT-OWNERSHIP.md">子项目智能体分工</a>。八域每个子项目都有对应的负责智能体（身份属于仓库、不属于平台），各自改动各自提交；维护权按角色组交接，任何智能体与贡献者仅读仓库文件即可继续推进，不依赖全局配置或私有记忆。</p>
+            <p>项目级规则全部在本仓库：<a href="AGENTS.md">AGENTS.md</a>、<a href="GOVERNANCE.md">GOVERNANCE.md</a>、<a href="docs/INDEX.md">文档索引</a>、<a href="docs/plans/IMPLEMENTATION-PLAN.md">实施计划</a> 与 <a href="docs/governance/AGENT-OWNERSHIP.md">子项目智能体分工</a>。八域每个子项目都有对应的负责智能体（身份属于仓库、不属于平台），各自改动各自提交；维护权按角色组交接，任何智能体与贡献者仅读仓库文件即可继续推进，不依赖全局配置或私有记忆。</p>
           </article>
         </div>
 
-        <div class="callout beam">
-          <h3>「开源」在此处的含义</h3>
+        <div class="note reveal">
+          <p class="eyebrow">「开源」在此处的含义</p>
           <p>源码开放、可自部署、可审计、可分叉继续开发、可镜像、用户可迁移；开源是数据隐私的前提，云端可运行开源的 opencode harness 与 DeepSeek 等开源模型（示例、可替换）。商业生产使用受 BSL 1.1 约束，Change Date 后按 Apache-2.0 完全开放。RENFU-00 v1.0 正文冻结，后续版本经 RFC 发布，不得篡改冒充官方。</p>
         </div>
       </div>
@@ -422,13 +429,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <div>人福·仁福 RENFU · 理念由惠子鑫（huizixin）提出</div>
+        <div>人福·仁福 RENFU · 理念由人福（huizixin）提出</div>
         <div class="footer-mono">CODE BSL 1.1 · DOCS CC BY-SA 4.0 · OPEN AGENT SERVICE NETWORK</div>
       </div>
       <div class="footer-links">
         <a href="https://github.com/huizixin/renfu">GitHub 仓库</a>
-        <a href="docs/RENFU-00-vision-naming-v1.4.md">RENFU-00 v1.4</a>
-        <a href="docs/RENFU-00-vision-naming-v1.0.md">v1.0 留档</a>
+        <a href="docs/vision/RENFU-00-vision-naming-v1.5.md">RENFU-00 v1.5</a>
+        <a href="docs/INDEX.md">文档索引</a>
         <a href="README.md">README</a>
         <a href="NOTICE">NOTICE</a>
       </div>

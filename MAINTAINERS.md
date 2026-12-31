@@ -4,8 +4,8 @@
 
 | 角色组 | 职责范围 | 当前成员 |
 |---|---|---|
-| `@renfu/spec-stewards` | `docs/RENFU-00*`、`specs/axis/**` 的规范与权威版本把关；RFC 共识结论 | 惠子鑫（huizixin） |
-| `@renfu/maintainers` | `packages/**`、`index.html`、`assets/**`、CI 与治理文件维护 | 惠子鑫（huizixin） |
+| `@renfu/spec-stewards` | `docs/RENFU-00*`、`specs/axis/**` 的规范与权威版本把关；RFC 共识结论 | 人福（huizixin） |
+| `@renfu/maintainers` | `packages/**`、`index.html`、`assets/**`、CI 与治理文件维护 | 人福（huizixin） |
 
 ## 分权边界
 

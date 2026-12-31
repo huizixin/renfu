@@ -19,3 +19,4 @@
 | [0003](0003-personal-vision-framing.md) | 明确整套理念的个人构想定位 | accepted | 全部（定位） |
 | [0004](0004-open-source-as-privacy-precondition.md) | 把「开源是数据隐私的前提」写入理念 | accepted | 全部 |
 | [0005](0005-registry-independent-product.md) | 明确能力登记台是独立主线产品，不是个人助手的延伸 | accepted | 原则 1 / 4 |
+| [0006](0006-self-implementation-no-gate.md) | 取消外部服务方前置门槛：由提出者自行实现参考实现 | accepted | 推进方式 |

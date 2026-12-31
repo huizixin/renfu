@@ -21,7 +21,7 @@
 
 ## 3. 权威版本与防篡改
 
-- `docs/RENFU-00-vision-naming-v1.0.md` 第一节至第五节为冻结权威正文，SHA-256 见 [NOTICE](NOTICE)。
+- `docs/vision/versions/RENFU-00-vision-naming-v1.0.md` 第一节至第五节为冻结权威正文，SHA-256 见 [NOTICE](NOTICE)。
 - 任何增补或修订必须新建版本文件（如 `RENFU-00-vision-naming-v1.1.md`），经 RFC 共识发布；禁止改写 v1.0 或分发修改后的 v1.0 冒充官方。
 - 翻译、注释与改编版须标明「非权威改编」及是否修改，并遵守 `CC BY-SA 4.0` 署名与相同方式共享。
 
@@ -49,7 +49,7 @@
 
 ## 8. 子项目智能体分工
 
-- 八域（P0～P7）每个子项目都有对应的负责智能体（`agent:axis`、`agent:sol`、`agent:mercury`、`agent:luna`、`agent:mars`、`agent:venus`、`agent:jupiter`、`agent:saturn`），治理、文档与官网由 `agent:governance` 负责；详见 [`docs/AGENT-OWNERSHIP.md`](docs/AGENT-OWNERSHIP.md)。
+- 八域（P0～P7）每个子项目都有对应的负责智能体（`agent:axis`、`agent:sol`、`agent:mercury`、`agent:luna`、`agent:mars`、`agent:venus`、`agent:jupiter`、`agent:saturn`），治理、文档与官网由 `agent:governance` 负责；详见 [`docs/governance/AGENT-OWNERSHIP.md`](docs/governance/AGENT-OWNERSHIP.md)。
 - 智能体身份属于仓库、不属于平台、会话或模型：无论换到哪个平台，接手的智能体按同一分工表认领身份并沿用同一规则。
 - 各智能体只修改自己负责的路径，各自单独提交（`Agent: agent:<domain>` trailer + scope 对齐）；不混改、不夹带其他子项目改动。
 - 跨域需求通过 Issue / RFC 标注目标智能体，由对应智能体实施；出现争议时由 `@renfu/spec-stewards` 公开裁定并留痕。

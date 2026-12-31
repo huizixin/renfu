@@ -1,7 +1,7 @@
 # RFC 0002 — 将「核心判断」调整为「观察与前提」
 
 > 状态：accepted（措辞修订）
-> 提案人：惠子鑫（huizixin）
+> 提案人：人福（huizixin）
 > 创建日期：2026-12-31
 
 ## 摘要
@@ -15,7 +15,7 @@ RENFU-00 v1.0 第一节第 1 小节标题「核心判断」语气过于武断，
 ## 版本与兼容性
 
 - 遵循 `GOVERNANCE.md` 第 3 节：v1.0 冻结正文不改写、不删除，SHA-256 `aa5b1d4e1e49aa2797b4fb01ee71b9148891760597f2c00cc9a5ac42bfd6f684` 继续留档并受 CI 校验。
-- 新建 `docs/RENFU-00-vision-naming-v1.1.md` 作为当前措辞版本；README、官网与文档索同步指向 v1.1。
+- 新建 `docs/vision/versions/RENFU-00-vision-naming-v1.1.md` 作为当前措辞版本；README、官网与文档索同步指向 v1.1。
 - 正文「未来不是……而是所有数字交互的入口都可能……」保留原有的「可能」限定，不作改动。
 
 ## 替代方案
@@ -24,4 +24,4 @@ RENFU-00 v1.0 第一节第 1 小节标题「核心判断」语气过于武断，
 
 ## 署名与许可
 
-本 RFC 及 v1.1 按 `CC BY-SA 4.0` 共享，署名惠子鑫（huizixin）。
+本 RFC 及 v1.1 按 `CC BY-SA 4.0` 共享，署名人福（huizixin）。

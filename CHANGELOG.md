@@ -2,30 +2,37 @@
 
 本项目遵循语义化版本与 Conventional Commits；此处记录对外可见的里程碑。
 
+## 2026-12-31 — 亮色官网 v3、取消外部服务方门槛（RENFU-00 v1.5）、目录结构化
+
+- 官网重做为**亮色编辑风**（`assets/styles.css` v3）：暖纸底、墨色衬线大标题、单一朱红强调色、纸面卡片与低透明度投影；顶栏静止透明、向上滚动出现玻璃态背景。
+- 路线图与目标区移除「首家真实票务服务方 / M2 关键门」；改为「推进方式：由提出者自行实现参考实现，不依赖外部服务方接入，不以是否有人使用为前提」。
+- 新增 `docs/vision/RENFU-00-vision-naming-v1.5.md` 与 `docs/rfcs/0006-self-implementation-no-gate.md`：试金石保留为生态长期观察，不再是门禁；同步 README、AGENTS.md、IMPLEMENTATION-PLAN。
+- 目录结构化：`docs/` 拆分为 `vision/`（当前版）与 `vision/versions/`（v1.0～v1.4 归档）、`plans/`、`governance/`、`rfcs/`；预留 `specs/`、`packages/`、`examples/` 说明文件；全仓库链接与 CI 检查同步更新。
+
 ## 2026-12-31 — 官网：整体提亮、上滚玻璃顶栏、架构改为 n 多用户端 → 服务端 → n MCP 能力
 
 - 配色整体提亮：深空底 `#0C1528` / `#142240`、顶部辉光 `#2A4270`、正文 `#F5F9FF`、次要文字 `#C8D4E8`，极光透明度增强。
 - 顶栏静止透明；向上滚动时出现玻璃态背景，回到顶部或向下滚动时恢复透明。
 - 架构全景改为「n 多用户端 → 服务端 → n MCP 能力」三段流程图；能力登记台保留为独立的「不是个人助手的延伸」卡片。
-- 同步 README、AGENTS.md、docs/WEBSITE-PLAN.md。
+- 同步 README、AGENTS.md、docs/plans/WEBSITE-PLAN.md。
 
 ## 2026-12-31 — 子项目智能体分工：每个子项目一个负责智能体，各自改动各自提交
 
-- 新增 `docs/AGENT-OWNERSHIP.md`：八域（P0～P7）各对应一个负责智能体（`agent:axis` / `agent:sol` / `agent:mercury` / `agent:luna` / `agent:mars` / `agent:venus` / `agent:jupiter` / `agent:saturn`），治理、文档与官网由 `agent:governance` 负责。
+- 新增 `docs/governance/AGENT-OWNERSHIP.md`：八域（P0～P7）各对应一个负责智能体（`agent:axis` / `agent:sol` / `agent:mercury` / `agent:luna` / `agent:mars` / `agent:venus` / `agent:jupiter` / `agent:saturn`），治理、文档与官网由 `agent:governance` 负责。
 - 规则写入 `AGENTS.md`：身份属于仓库、不属于平台或会话，换平台后沿用同一分工；每个智能体只改自己负责的路径，以 `Agent: agent:<domain>` trailer 单独提交；跨域需求走 Issue/RFC。
-- 同步 README、GOVERNANCE.md、docs/INDEX.md、docs/IMPLEMENTATION-PLAN.md、官网「规则与接手」卡片；CI 增加子项目智能体各自提交校验与 `docs/AGENT-OWNERSHIP.md` 必备文件检查。
+- 同步 README、GOVERNANCE.md、docs/INDEX.md、docs/plans/IMPLEMENTATION-PLAN.md、官网「规则与接手」卡片；CI 增加子项目智能体各自提交校验与 `docs/governance/AGENT-OWNERSHIP.md` 必备文件检查。
 
 ## 2026-12-31 — 官网极简大字符首屏与架构全景；RENFU-00 v1.4（登记台独立）
 
 - 官网首屏改为极简大字符场景「所有终端 / 都是入口」，其余内容随滚动渐显；新增「00 / 架构全景」区块：所有设备端入口 → 个人助手核心 → 云端 harness；**能力登记台为独立主线产品，不是个人助手的延伸**；服务方能力端点自发布签名清单。
 - 顶栏改为完全透明、与页面背景一致，不再有单独的黑色背景层。
-- 新增 `docs/RENFU-00-vision-naming-v1.4.md` 与 `docs/rfcs/0005-registry-independent-product.md`：明确中性登记台是独立主线产品，非个人助手延伸或附属模块；同步 README、AGENTS.md、INDEX、WEBSITE-PLAN。
+- 新增 `docs/vision/versions/RENFU-00-vision-naming-v1.4.md` 与 `docs/rfcs/0005-registry-independent-product.md`：明确中性登记台是独立主线产品，非个人助手延伸或附属模块；同步 README、AGENTS.md、INDEX、WEBSITE-PLAN。
 - v1.0 冻结正文与 SHA-256 保持不变，v1.1～v1.3 留档。
 
 ## 2026-12-31 — RENFU-00 v1.3：开源作为数据隐私前提
 
-- 新增 `docs/RENFU-00-vision-naming-v1.3.md`：一、理念增加「4. 为什么开源是必须的」——助手处理最敏感完整数据，闭源云端无法验证；云端编排框架与模型应开源可审计、可自部署、可替换，示例为 opencode harness + DeepSeek（示例而非绑定）。
-- 同步 README、官网（新增「为什么开源是必须的」区块）、`AGENTS.md`、`docs/INDEX.md`、`docs/IMPLEMENTATION-PLAN.md`、`docs/WEBSITE-PLAN.md`；新增 `docs/rfcs/0004-open-source-as-privacy-precondition.md`。
+- 新增 `docs/vision/versions/RENFU-00-vision-naming-v1.3.md`：一、理念增加「4. 为什么开源是必须的」——助手处理最敏感完整数据，闭源云端无法验证；云端编排框架与模型应开源可审计、可自部署、可替换，示例为 opencode harness + DeepSeek（示例而非绑定）。
+- 同步 README、官网（新增「为什么开源是必须的」区块）、`AGENTS.md`、`docs/INDEX.md`、`docs/plans/IMPLEMENTATION-PLAN.md`、`docs/plans/WEBSITE-PLAN.md`；新增 `docs/rfcs/0004-open-source-as-privacy-precondition.md`。
 - v1.0 冻结正文与 SHA-256 保持不变，v1.1、v1.2 留档。
 
 ## 2026-12-31 — 官网视觉升级：深空玻璃态
@@ -33,12 +40,12 @@
 - 官网改为未来感视觉：深空底色、冷色极光与中性节点网络背景、大字符排版、玻璃态面板；保持纯静态、零构建、零外部字体与 CDN。
 - 内容不变：仍覆盖理念、四条原则、四层目标与试金石、八域（统一标注「待具体实现」）、S0～S7 路线图、参与与署名；锚点、署名与许可链接保持一致。
 - 无障碍：WCAG AA 对比度、键盘可达、移动端单列；`prefers-reduced-motion` 下关闭全部动效。
-- `docs/WEBSITE-PLAN.md` 同步更新视觉设计方向。
+- `docs/plans/WEBSITE-PLAN.md` 同步更新视觉设计方向。
 
 ## 2026-12-31 — S0 文档治理与官网基线
 
-- 落盘冻结权威文档 `docs/RENFU-00-vision-naming-v1.0.md`（人福·仁福 RENFU v1.0，SHA-256 `aa5b1d4e1e49aa2797b4fb01ee71b9148891760597f2c00cc9a5ac42bfd6f684`）。
-- 建立项目级智能体规则 `AGENTS.md` 与文档体系 `docs/INDEX.md`、`docs/IMPLEMENTATION-PLAN.md`、`docs/GIT-AND-LICENSE-STANDARD.md`、`docs/WEBSITE-PLAN.md`、`docs/rfcs/`。
-- 确定分层许可：文档 `CC BY-SA 4.0`、代码 `BSL 1.1`（Change License `Apache-2.0`），署名惠子鑫（huizixin），见 `LICENSE`、`LICENSE-DOCS`、`NOTICE`。
+- 落盘冻结权威文档 `docs/vision/versions/RENFU-00-vision-naming-v1.0.md`（人福·仁福 RENFU v1.0，SHA-256 `aa5b1d4e1e49aa2797b4fb01ee71b9148891760597f2c00cc9a5ac42bfd6f684`）。
+- 建立项目级智能体规则 `AGENTS.md` 与文档体系 `docs/INDEX.md`、`docs/plans/IMPLEMENTATION-PLAN.md`、`docs/plans/GIT-AND-LICENSE-STANDARD.md`、`docs/plans/WEBSITE-PLAN.md`、`docs/rfcs/`。
+- 确定分层许可：文档 `CC BY-SA 4.0`、代码 `BSL 1.1`（Change License `Apache-2.0`），署名人福（huizixin），见 `LICENSE`、`LICENSE-DOCS`、`NOTICE`。
 - 建立单仓 Git 与 CI 门禁规范、RFC 与维护权交接机制、`scripts/setup-git-identity.sh`。
 - 上线静态官网（理念、目标、八域目标/功能/大体规划，统一标注「待具体实现」）与 GitHub Pages 配置。

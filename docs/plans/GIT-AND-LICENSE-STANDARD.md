@@ -1,6 +1,6 @@
 # 许可、署名与 Git 管理标准
 
-本文件是项目级规则的完整版；所有智能体请先读 [`../AGENTS.md`](../AGENTS.md)。规则只存放于本仓库，不写入全局配置或私有记忆。
+本文件是项目级规则的完整版；所有智能体请先读 [`../AGENTS.md`](../../AGENTS.md)。规则只存放于本仓库，不写入全局配置或私有记忆。
 
 ## 1. 许可与署名
 
@@ -8,9 +8,9 @@
 
 | 层 | 许可 | 落实的诉求 |
 |---|---|---|
-| 理念与治理文档（`docs/**`、RFC） | **CC BY-SA 4.0**（[`../LICENSE-DOCS`](../LICENSE-DOCS)），署名**惠子鑫（huizixin）** | 任何人可用、翻译、改编、继续写文档，必须署名且改编版沿用同许可 → 防止理念被私有化 |
-| 代码与 schema（`packages/**`、`specs/axis/**`、`index.html`、`assets/**`、`scripts/**`） | **BSL 1.1**（[`../LICENSE`](../LICENSE)），Change License = **Apache-2.0** | 官方条款授予所有人 `copy, modify, create derivative works, redistribute, non-production use` → 别人可基于已写代码继续开发；生产使用按 Additional Use Grant 精确放行 |
-| 署名与权威 | [`../NOTICE`](../NOTICE) + `GOVERNANCE.md` | 「人福·仁福 RENFU 理念由惠子鑫（huizixin）提出」；`RENFU-00 v1.0` 冻结并公开 SHA-256，禁止篡改冒充官方 |
+| 理念与治理文档（`docs/**`、RFC） | **CC BY-SA 4.0**（[`../LICENSE-DOCS`](../../LICENSE-DOCS)），署名**人福（huizixin）** | 任何人可用、翻译、改编、继续写文档，必须署名且改编版沿用同许可 → 防止理念被私有化 |
+| 代码与 schema（`packages/**`、`specs/axis/**`、`index.html`、`assets/**`、`scripts/**`） | **BSL 1.1**（[`../LICENSE`](../../LICENSE)），Change License = **Apache-2.0** | 官方条款授予所有人 `copy, modify, create derivative works, redistribute, non-production use` → 别人可基于已写代码继续开发；生产使用按 Additional Use Grant 精确放行 |
+| 署名与权威 | [`../NOTICE`](../../NOTICE) + `GOVERNANCE.md` | 「人福·仁福 RENFU 理念由人福（huizixin）提出」；`RENFU-00 v1.0` 冻结并公开 SHA-256，禁止篡改冒充官方 |
 
 **BSL 1.1 Additional Use Grant 要点**：
 1. 自然人可为自己非商业目的生产使用，包括部署自己的私有云；
@@ -43,7 +43,7 @@ main (唯一长期分支，受保护，始终可发布)
 ```
 
 - 禁止直推、禁止 force push 公共分支；回滚用 `git revert`；topic ≤ 2 周，PR 尽量 ≤ 400 行；不设长期 `develop`。
-- **提交身份（项目级，已确认）**：作者统一 `惠子鑫 <zixin_hui@163.com>`；`git commit -s` 生成 `Signed-off-by: 惠子鑫 <zixin_hui@163.com>`；不强制 `-S`。`scripts/setup-git-identity.sh` 仅用 `git config --local`，**绝不写 `--global`，绝不改全局配置**。智能体不得以自身名义作 author。
+- **提交身份（项目级，已确认）**：作者统一 `人福 <zixin_hui@163.com>`；`git commit -s` 生成 `Signed-off-by: 人福 <zixin_hui@163.com>`；不强制 `-S`。`scripts/setup-git-identity.sh` 仅用 `git config --local`，**绝不写 `--global`，绝不改全局配置**。智能体不得以自身名义作 author。
 - **Conventional Commits**：`type(scope): subject`，涉及原则/规范时附 `Principle: 1|2|3|4|none`、`Spec-Version`、`Refs`。
 - **红线**：不提交密钥、真实用户数据、精确位置/联系人/聊天样本、支付凭证明文；测试用合成数据。
 
@@ -67,4 +67,4 @@ SemVer 2.0，规范与实现独立版本线，实现包精确 pin `Spec-Version`
 
 ## 6. 维护权交接
 
-CODEOWNERS 绑角色组而非个人；主维护者 90 天无响应可发起「维护权移交」RFC，社区共识指定新 Steward；期间任何人可依 BSL 1.1 / CC BY-SA 4.0 自由 fork 继续开发，须保留署名、许可与 v1.0 完整性，上游通过 PR 回流。详见 [`../GOVERNANCE.md`](../GOVERNANCE.md)。
+CODEOWNERS 绑角色组而非个人；主维护者 90 天无响应可发起「维护权移交」RFC，社区共识指定新 Steward；期间任何人可依 BSL 1.1 / CC BY-SA 4.0 自由 fork 继续开发，须保留署名、许可与 v1.0 完整性，上游通过 PR 回流。详见 [`../GOVERNANCE.md`](../../GOVERNANCE.md)。

@@ -1,7 +1,7 @@
 人福·仁福 RENFU — Open Agent Service Network
-Copyright (c) 2026 惠子鑫（huizixin） <zixin_hui@163.com>
+Copyright (c) 2026 人福（huizixin） <zixin_hui@163.com>
 
-本项目的理念、目标、建设内容与命名由惠子鑫（huizixin）提出，属于提出者的个人想法与对未来的想象，不是确定性预言、行业结论或对所有人的约束；四条原则为本项目采纳的设计约束，而非外部强制要求。
+本项目的理念、目标、建设内容与命名由人福（huizixin）提出，属于提出者的个人想法与对未来的想象，不是确定性预言、行业结论或对所有人的约束；四条原则为本项目采纳的设计约束，而非外部强制要求。
 任何人可基于本理念与仓库中已有代码继续开发、部署、修正与撰写实现，须保留本署名与相应许可声明。
 
 一、权威版本
@@ -11,7 +11,7 @@ Copyright (c) 2026 惠子鑫（huizixin） <zixin_hui@163.com>
 - 翻译、注释与改编版须标明「非权威改编」及是否修改。
 
 二、许可分层
-- 文档、RFC 与治理文件：CC BY-SA 4.0（见 LICENSE-DOCS）。署名惠子鑫（huizixin），改编版须以相同许可共享。
+- 文档、RFC 与治理文件：CC BY-SA 4.0（见 LICENSE-DOCS）。署名人福（huizixin），改编版须以相同许可共享。
 - 源代码、schema、网页代码、脚本与配置：Business Source License 1.1（见 LICENSE），Change License 为 Apache License 2.0，每个版本首次公开发布起 4 周年为该版本 Change Date。
 
 三、BSL 1.1 Additional Use Grant 摘要（以 LICENSE 全文为准）

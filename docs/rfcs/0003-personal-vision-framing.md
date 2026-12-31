@@ -1,7 +1,7 @@
 # RFC 0003 — 明确整套理念的个人构想定位
 
 > 状态：accepted（定位与措辞修订）
-> 提案人：惠子鑫（huizixin）
+> 提案人：人福（huizixin）
 > 创建日期：2026-12-31
 
 ## 摘要
@@ -15,7 +15,7 @@
 ## 版本与兼容性
 
 - 遵循 `GOVERNANCE.md` 第 3 节：`RENFU-00 v1.0` 冻结正文不改写，SHA-256 `aa5b1d4e1e49aa2797b4fb01ee71b9148891760597f2c00cc9a5ac42bfd6f684` 继续受 CI 校验；v1.1 留档。
-- 新建 `docs/RENFU-00-vision-naming-v1.2.md` 为当前权威版；同步 README、官网、`AGENTS.md`、`docs/INDEX.md`、`NOTICE`。
+- 新建 `docs/vision/versions/RENFU-00-vision-naming-v1.2.md` 为当前权威版；同步 README、官网、`AGENTS.md`、`docs/INDEX.md`、`NOTICE`。
 - 项目以「第一块试金石」（服务方是否自愿发布签名能力清单）等可检验方式逐步验证这一想象，欢迎任何人基于它与已有代码继续修正、补充与实现。
 
 ## 替代方案
@@ -24,4 +24,4 @@
 
 ## 署名与许可
 
-本 RFC 及 v1.2 按 `CC BY-SA 4.0` 共享，署名惠子鑫（huizixin）。
+本 RFC 及 v1.2 按 `CC BY-SA 4.0` 共享，署名人福（huizixin）。

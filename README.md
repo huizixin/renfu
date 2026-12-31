@@ -6,9 +6,9 @@
 
 **「所有」是发起范围，不是自动执行范围。**
 
-> **定位说明**：本项目是提出者惠子鑫（huizixin）的**个人想法与对未来的想象**，不是确定性预言、行业结论或对所有人的约束。项目以「第一块试金石」等可检验方式逐步验证；任何人都可以基于这些想法与已有代码继续修正、补充与实现，只需保留署名与许可。
+> **定位说明**：本项目是提出者人福（huizixin）的**个人想法与对未来的想象**，不是确定性预言、行业结论或对所有人的约束。项目由提出者亲自负责实现这些想法：先完成参考实现与自发布的签名能力清单示例，不依赖任何真实服务方接入，也不以是否有人使用为前提；任何人都可以基于这些想法与已有代码继续修正、补充与实现，只需保留署名与许可。
 
-🌐 官网：[https://huizixin.github.io/renfu/](https://huizixin.github.io/renfu/) · 权威文档：[RENFU-00 v1.4](docs/RENFU-00-vision-naming-v1.4.md)（[v1.3](docs/RENFU-00-vision-naming-v1.3.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md)）
+🌐 官网：[https://huizixin.github.io/renfu/](https://huizixin.github.io/renfu/) · 权威文档：[RENFU-00 v1.5](docs/vision/RENFU-00-vision-naming-v1.5.md)（[v1.4](docs/vision/versions/RENFU-00-vision-naming-v1.4.md) · [v1.0 冻结留档](docs/vision/versions/RENFU-00-vision-naming-v1.0.md)）
 
 ---
 
@@ -31,7 +31,7 @@
 
 ### 观察与前提
 
-以下是我们对数字交互入口演变的观察与工作假设，不是确定性预言；项目主张以可验证的供给侧试金石逐步检验。
+以下是我们对数字交互入口演变的观察与工作假设，不是确定性预言；项目由提出者以参考实现逐步验证这些想法，不依赖外部采纳。
 
 未来不是“只有订票、打车这类低决策服务交给助手”，而是**所有数字交互的入口都可能从 App 迁移到个人助手**。聊天、内容、社交、信息、工具、交易、设备控制、助手间协作，都可以通过一句话发起。服务方不再主要靠完整 App 争夺用户，而是以**能力端点**的方式存在，被个人助手发现、编排和调用。
 
@@ -85,7 +85,7 @@
 | **治理目标** | 不做主观排序、不卖默认调用位、不做黑箱封禁；风险处置以公开标记、申诉、镜像可不采纳为原则；规则公开、治理可审计；用户可切换默认索引、偏好可迁移。 |
 | **生态目标** | 服务方低成本发布能力清单；第三方可自部署与镜像索引；助手可替换模型、云服务、可自装；硬件入口不锁死助手和云服务；开源社区可监督、可分叉、可改进。 |
 
-**第一块试金石（供给侧）**：先验证的不是“用户是否愿意说一句话买票”，而是**服务方是否愿意在无平台强制的情况下发布签名能力清单**。这是供给侧的硬约束——登记平台可以让发现更中立，但不能单独创造供给。
+**第一块试金石（生态长期观察，不是项目门槛）**：长期来看，值得观察的是**服务方是否愿意在无平台强制的情况下发布签名能力清单**。本项目不将它作为推进前置条件：由提出者先完成参考实现与自发布的签名能力清单示例，不依赖真实票务服务方或外部接入，也不以是否有人使用为前提。
 
 **Web3 定位**：仅作可选信任增强层，不是基础依赖；平台仍然不能排序、用户数据不上链、可验证不等于可信、不要求大众用户管理钱包私钥。
 
@@ -114,7 +114,7 @@
 
 - **目标**：连接、适配、传递，让服务方低成本发布签名能力清单，接入调用协议并生成回执；不依赖登记平台运行时即可发布服务。
 - **核心功能**：一键生成与签名能力清单、接入调用协议、回源验证握手、可核验调用回执。
-- **大体规划（S2，M2 硬门）**：依 `RENFU-02` 落地 SDK/CLI，对接至少 1 家自愿发布签名清单的真实票务服务方，验证供给侧试金石。
+- **大体规划（S2，参考实现）**：依 `RENFU-02` 落地 SDK/CLI 与自发布签名能力清单示例；由提出者自行实现，不依赖外部服务方接入，也不以是否有人使用为前提。
 - **状态**：待具体实现。
 
 ### P3 · 守·端侧网关 Luna（个人助手模块）
@@ -154,22 +154,22 @@
 
 ### 路线图摘要
 
-S0 官网与治理（当前）→ S1 Axis 规范 → S2 Mercury 供给侧试金石（M2 关键门）→ S3 Sol 登记台 → S4 Luna + Venus → S5 Mars + 票务端到端闭环 → S6 Jupiter → S7 Saturn；可选 S8 Web3 信任增强。详见 [实施计划](docs/IMPLEMENTATION-PLAN.md)。
+S0 官网与治理（当前）→ S1 Axis 规范 → S2 Mercury 参考实现（自发布签名清单示例）→ S3 Sol 登记台 → S4 Luna + Venus → S5 Mars + 自有票务示例闭环 → S6 Jupiter → S7 Saturn；可选 S8 Web3 信任增强。项目由提出者自行推进，不以外部服务方接入或用户量作为前提。详见 [实施计划](docs/plans/IMPLEMENTATION-PLAN.md)。
 
 ## 四、文档与参与
 
-- [RENFU-00 理念、目标、建设内容与命名 v1.4（当前权威版）](docs/RENFU-00-vision-naming-v1.4.md) · [v1.3](docs/RENFU-00-vision-naming-v1.3.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md) · [RFC 0002](docs/rfcs/0002-soften-core-judgment-wording.md) · [RFC 0003](docs/rfcs/0003-personal-vision-framing.md) · [RFC 0004](docs/rfcs/0004-open-source-as-privacy-precondition.md) · [RFC 0005](docs/rfcs/0005-registry-independent-product.md)
-- [文档索引与编号体系](docs/INDEX.md) · [实施计划与路线图](docs/IMPLEMENTATION-PLAN.md)
-- [许可、署名与 Git 管理标准](docs/GIT-AND-LICENSE-STANDARD.md) · [官网设计与上线说明](docs/WEBSITE-PLAN.md) · [RFC 提案索引](docs/rfcs/README.md)
-- [AGENTS.md 项目级智能体规则](AGENTS.md) · [GOVERNANCE.md 治理规则](GOVERNANCE.md) · [CONTRIBUTING.md 贡献指南](CONTRIBUTING.md) · [子项目智能体分工](docs/AGENT-OWNERSHIP.md)
+- [RENFU-00 理念、目标、建设内容与命名 v1.5（当前权威版）](docs/vision/RENFU-00-vision-naming-v1.5.md) · [v1.4](docs/vision/versions/RENFU-00-vision-naming-v1.4.md) · [v1.0 冻结留档](docs/vision/versions/RENFU-00-vision-naming-v1.0.md) · [RFC 0002](docs/rfcs/0002-soften-core-judgment-wording.md) · [RFC 0003](docs/rfcs/0003-personal-vision-framing.md) · [RFC 0004](docs/rfcs/0004-open-source-as-privacy-precondition.md) · [RFC 0005](docs/rfcs/0005-registry-independent-product.md) · [RFC 0006](docs/rfcs/0006-self-implementation-no-gate.md)
+- [文档索引与编号体系](docs/INDEX.md) · [实施计划与路线图](docs/plans/IMPLEMENTATION-PLAN.md)
+- [许可、署名与 Git 管理标准](docs/plans/GIT-AND-LICENSE-STANDARD.md) · [官网设计与上线说明](docs/plans/WEBSITE-PLAN.md) · [RFC 提案索引](docs/rfcs/README.md)
+- [AGENTS.md 项目级智能体规则](AGENTS.md) · [GOVERNANCE.md 治理规则](GOVERNANCE.md) · [CONTRIBUTING.md 贡献指南](CONTRIBUTING.md) · [子项目智能体分工](docs/governance/AGENT-OWNERSHIP.md)
 
-**子项目智能体分工**：八域每一个子项目都有对应的负责智能体（`agent:axis` / `agent:sol` / `agent:mercury` / `agent:luna` / `agent:mars` / `agent:venus` / `agent:jupiter` / `agent:saturn`，治理与官网由 `agent:governance` 负责）。身份属于仓库、不属于平台或会话——不论换到哪个平台，接手的智能体都按 `AGENTS.md` 与 [`docs/AGENT-OWNERSHIP.md`](docs/AGENT-OWNERSHIP.md) 认领身份，**各自改动自己负责的路径、各自用 `Agent: agent:<domain>` 单独提交**；跨域需求走 Issue / RFC，由对应智能体实施。
+**子项目智能体分工**：八域每一个子项目都有对应的负责智能体（`agent:axis` / `agent:sol` / `agent:mercury` / `agent:luna` / `agent:mars` / `agent:venus` / `agent:jupiter` / `agent:saturn`，治理与官网由 `agent:governance` 负责）。身份属于仓库、不属于平台或会话——不论换到哪个平台，接手的智能体都按 `AGENTS.md` 与 [`docs/governance/AGENT-OWNERSHIP.md`](docs/governance/AGENT-OWNERSHIP.md) 认领身份，**各自改动自己负责的路径、各自用 `Agent: agent:<domain>` 单独提交**；跨域需求走 Issue / RFC，由对应智能体实施。
 
-**任何人都可以提建议**：开 Issue、提交 RFC PR 或改进 PR；无 CLA、仅 DCO（`git commit -s`）。所有提交作者统一为惠子鑫（本机运行 `sh scripts/setup-git-identity.sh` 仅设置本仓库本地 git 配置，不改全局）。任何智能体进入本仓库请先通读 `AGENTS.md`。
+**任何人都可以提建议**：开 Issue、提交 RFC PR 或改进 PR；无 CLA、仅 DCO（`git commit -s`）。所有提交作者统一为人福（本机运行 `sh scripts/setup-git-identity.sh` 仅设置本仓库本地 git 配置，不改全局）。任何智能体进入本仓库请先通读 `AGENTS.md`。
 
 ## 五、署名与许可
 
-**人福·仁福 RENFU 理念由惠子鑫（huizixin）提出。** 任何人可基于本理念与已有代码继续开发和部署，须保留署名与许可声明。
+**人福·仁福 RENFU 理念由人福（huizixin）提出。** 任何人可基于本理念与已有代码继续开发和部署，须保留署名与许可声明。
 
 - 文档与理念：`CC BY-SA 4.0`（[LICENSE-DOCS](LICENSE-DOCS)）—— 署名 + 相同方式共享，防止理念被私有化。
 - 代码与 schema：`Business Source License 1.1`（[LICENSE](LICENSE)）—— 允许所有人复制、修改、继续开发与非生产使用；个人自部署、硬件嵌入（须允许用户接入自有云）与非营利使用放行；公司商业化受限；**每个版本公开发布 4 年后自动转为 Apache-2.0**。

@@ -98,10 +98,10 @@ jobs:
       - name: 必备文件与冻结正文哈希
         shell: bash
         run: |
-          for f in AGENTS.md README.md LICENSE LICENSE-DOCS NOTICE index.html .nojekyll scripts/setup-git-identity.sh docs/INDEX.md docs/AGENT-OWNERSHIP.md docs/RENFU-00-vision-naming-v1.0.md docs/RENFU-00-vision-naming-v1.4.md docs/IMPLEMENTATION-PLAN.md docs/GIT-AND-LICENSE-STANDARD.md docs/WEBSITE-PLAN.md; do
+          for f in AGENTS.md README.md LICENSE LICENSE-DOCS NOTICE index.html .nojekyll scripts/setup-git-identity.sh docs/INDEX.md docs/governance/AGENT-OWNERSHIP.md docs/vision/RENFU-00-vision-naming-v1.5.md docs/vision/versions/RENFU-00-vision-naming-v1.0.md docs/vision/versions/RENFU-00-vision-naming-v1.4.md docs/plans/IMPLEMENTATION-PLAN.md docs/plans/GIT-AND-LICENSE-STANDARD.md docs/plans/WEBSITE-PLAN.md specs/README.md packages/README.md examples/README.md; do
             test -f "$f" || { echo "缺少必备文件：$f"; exit 1; }
           done
-          HASH="$(head -c 11958 docs/RENFU-00-vision-naming-v1.0.md | shasum -a 256 | awk '{print $1}')"
+          HASH="$(head -c 11958 docs/vision/versions/RENFU-00-vision-naming-v1.0.md | shasum -a 256 | awk '{print $1}')"
           test "$HASH" = "aa5b1d4e1e49aa2797b4fb01ee71b9148891760597f2c00cc9a5ac42bfd6f684" || { echo "RENFU-00 v1.0 冻结正文被改动"; exit 1; }
           echo "必备文件与冻结正文校验通过"
       - name: 旧命名与敏感样本扫描
@@ -114,6 +114,7 @@ jobs:
               --exclude=RENFU-00-vision-naming-v1.2.md \
               --exclude=RENFU-00-vision-naming-v1.3.md \
               --exclude=RENFU-00-vision-naming-v1.4.md \
+              --exclude=RENFU-00-vision-naming-v1.5.md \
               --exclude=WEBSITE-PLAN.md --exclude=pr-checks.yml . ; then
             echo "发现禁用旧命名或宗教叙事用词"
             exit 1
@@ -148,7 +149,7 @@ jobs:
           missing = required_ids - p.ids
           if missing:
               sys.exit(f"官网缺少区块锚点：{sorted(missing)}")
-          if "待具体实现" not in html or "惠子鑫" not in html:
+          if "待具体实现" not in html or "人福（huizixin）" not in html:
               sys.exit("官网缺少「待具体实现」标注或署名")
           if re.search(r'https?://(cdn|unpkg|fonts\.googleapis)', html):
               sys.exit("官网不允许外部 CDN 依赖")
@@ -159,9 +160,11 @@ jobs:
                   continue
               local_targets.append(h.split("#", 1)[0])
 
-          for name in ["README.md", "docs/INDEX.md", "docs/IMPLEMENTATION-PLAN.md",
-                       "docs/GIT-AND-LICENSE-STANDARD.md", "docs/WEBSITE-PLAN.md",
-                       "docs/rfcs/README.md", "CONTRIBUTING.md", "GOVERNANCE.md"]:
+          for name in ["README.md", "docs/INDEX.md", "docs/plans/IMPLEMENTATION-PLAN.md",
+                       "docs/plans/GIT-AND-LICENSE-STANDARD.md", "docs/plans/WEBSITE-PLAN.md",
+                       "docs/rfcs/README.md", "CONTRIBUTING.md", "GOVERNANCE.md",
+                       "docs/governance/AGENT-OWNERSHIP.md", "docs/vision/RENFU-00-vision-naming-v1.5.md",
+                       "specs/README.md", "packages/README.md", "examples/README.md"]:
               text = open(name, encoding="utf-8").read()
               for m in re.finditer(r'\]\(([^)]+)\)', text):
                   target = m.group(1).split("#", 1)[0]

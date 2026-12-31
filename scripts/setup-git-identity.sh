@@ -7,9 +7,9 @@ if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   exit 1
 fi
 
-git config --local user.name "惠子鑫"
+git config --local user.name "人福"
 git config --local user.email "zixin_hui@163.com"
 
 echo "已设置本仓库提交身份：$(git config --local user.name) <$(git config --local user.email)>"
-echo "提交时请使用：git commit -s  （生成 Signed-off-by: 惠子鑫 <zixin_hui@163.com>）"
+echo "提交时请使用：git commit -s  （生成 Signed-off-by: 人福 <zixin_hui@163.com>）"
 echo "未修改任何 git 全局配置。"
