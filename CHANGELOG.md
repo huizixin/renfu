@@ -2,6 +2,19 @@
 
 本项目遵循语义化版本与 Conventional Commits；此处记录对外可见的里程碑。
 
+## 2026-12-31 — RENFU-00 v1.3：开源作为数据隐私前提
+
+- 新增 `docs/RENFU-00-vision-naming-v1.3.md`：一、理念增加「4. 为什么开源是必须的」——助手处理最敏感完整数据，闭源云端无法验证；云端编排框架与模型应开源可审计、可自部署、可替换，示例为 opencode harness + DeepSeek（示例而非绑定）。
+- 同步 README、官网（新增「为什么开源是必须的」区块）、`AGENTS.md`、`docs/INDEX.md`、`docs/IMPLEMENTATION-PLAN.md`、`docs/WEBSITE-PLAN.md`；新增 `docs/rfcs/0004-open-source-as-privacy-precondition.md`。
+- v1.0 冻结正文与 SHA-256 保持不变，v1.1、v1.2 留档。
+
+## 2026-12-31 — 官网视觉升级：深空玻璃态
+
+- 官网改为未来感视觉：深空底色、冷色极光与中性节点网络背景、大字符排版、玻璃态面板；保持纯静态、零构建、零外部字体与 CDN。
+- 内容不变：仍覆盖理念、四条原则、四层目标与试金石、八域（统一标注「待具体实现」）、S0～S7 路线图、参与与署名；锚点、署名与许可链接保持一致。
+- 无障碍：WCAG AA 对比度、键盘可达、移动端单列；`prefers-reduced-motion` 下关闭全部动效。
+- `docs/WEBSITE-PLAN.md` 同步更新视觉设计方向。
+
 ## 2026-12-31 — S0 文档治理与官网基线
 
 - 落盘冻结权威文档 `docs/RENFU-00-vision-naming-v1.0.md`（人福·仁福 RENFU v1.0，SHA-256 `aa5b1d4e1e49aa2797b4fb01ee71b9148891760597f2c00cc9a5ac42bfd6f684`）。

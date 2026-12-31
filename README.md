@@ -8,7 +8,7 @@
 
 > **定位说明**：本项目是提出者惠子鑫（huizixin）的**个人想法与对未来的想象**，不是确定性预言、行业结论或对所有人的约束。项目以「第一块试金石」等可检验方式逐步验证；任何人都可以基于这些想法与已有代码继续修正、补充与实现，只需保留署名与许可。
 
-🌐 官网：[https://huizixin.github.io/renfu/](https://huizixin.github.io/renfu/) · 权威文档：[RENFU-00 v1.2](docs/RENFU-00-vision-naming-v1.2.md)（[v1.1](docs/RENFU-00-vision-naming-v1.1.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md)）
+🌐 官网：[https://huizixin.github.io/renfu/](https://huizixin.github.io/renfu/) · 权威文档：[RENFU-00 v1.3](docs/RENFU-00-vision-naming-v1.3.md)（[v1.2](docs/RENFU-00-vision-naming-v1.2.md) · [v1.1](docs/RENFU-00-vision-naming-v1.1.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md)）
 
 ---
 
@@ -38,6 +38,14 @@
 - 端侧持有密钥、敏感数据、社交关系、内容偏好和审批权；云侧负责智能，但不持有支付私钥。
 - 支付、审计、争议独立处理；每次调用有回执，风险标记公开可申诉。
 - 平台开源、可自部署、索引可镜像、用户可切换默认索引、偏好可迁移，防止登记平台自己变成新的垄断入口。
+
+### 为什么开源是必须的
+
+未来个人助手要接触的是用户最敏感、最完整的数据：意图、位置、联系人、社交关系、长期记忆与支付。只要这些处理发生在看不见源码的闭源云端，用户就无法确认数据如何被存储、如何使用、是否被用于训练或用来影响自己的选择；「相信某家公司」不能成为隐私保障。
+
+因此，随着助手承担越来越多的数字交互，**开源不是可选项，而是数据隐私的前提**：云端运行的编排框架（harness）与模型都应可审计、可自部署、可替换。一条可参考的路径是：云端运行开源的编排框架（例如 **opencode harness**）与开源的模型（例如 **DeepSeek**），任何人都能检查代码与权重来源，也能在本地或自己的云上复现与替换。
+
+这只是示例而非绑定：模型、harness、云服务与调用协议始终可以替换，不写死任何供应商。开源也不自动等于可信——可验证不等于可信——但闭源一定无法验证。端侧仍持有密钥、审批权与敏感原文，云端只处理最小必要信息并接受审计。
 
 ### 四条不可妥协的原则
 
@@ -104,7 +112,7 @@
 
 - **目标**：云侧规划与行动，负责智能与编排，但支付权力仍在端侧。
 - **核心功能**：规划、记忆、多步任务、工具调用、模型替换、提示注入防护、失败回退。
-- **边界与规划（S5）**：不持有支付私钥，工具调用与审批分离；依 `RENFU-05` 实现并跑通票务端到端闭环与注入防护测试。
+- **边界与规划（S5）**：不持有支付私钥，工具调用与审批分离；云端编排框架与模型应开源可审计（例如 opencode harness 与 DeepSeek 模型，仅为示例且可替换）；依 `RENFU-05` 实现并跑通票务端到端闭环与注入防护测试。
 - **状态**：待具体实现。
 
 ### P5 · 契·身份支付审计 Venus（个人助手横切模块）
@@ -134,7 +142,7 @@ S0 官网与治理（当前）→ S1 Axis 规范 → S2 Mercury 供给侧试金�
 
 ## 四、文档与参与
 
-- [RENFU-00 理念、目标、建设内容与命名 v1.2（当前权威版）](docs/RENFU-00-vision-naming-v1.2.md) · [v1.1](docs/RENFU-00-vision-naming-v1.1.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md) · [RFC 0002](docs/rfcs/0002-soften-core-judgment-wording.md) · [RFC 0003](docs/rfcs/0003-personal-vision-framing.md)
+- [RENFU-00 理念、目标、建设内容与命名 v1.3（当前权威版）](docs/RENFU-00-vision-naming-v1.3.md) · [v1.2](docs/RENFU-00-vision-naming-v1.2.md) · [v1.1](docs/RENFU-00-vision-naming-v1.1.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md) · [RFC 0002](docs/rfcs/0002-soften-core-judgment-wording.md) · [RFC 0003](docs/rfcs/0003-personal-vision-framing.md) · [RFC 0004](docs/rfcs/0004-open-source-as-privacy-precondition.md)
 - [文档索引与编号体系](docs/INDEX.md) · [实施计划与路线图](docs/IMPLEMENTATION-PLAN.md)
 - [许可、署名与 Git 管理标准](docs/GIT-AND-LICENSE-STANDARD.md) · [官网设计与上线说明](docs/WEBSITE-PLAN.md) · [RFC 提案索引](docs/rfcs/README.md)
 - [AGENTS.md 项目级智能体规则](AGENTS.md) · [GOVERNANCE.md 治理规则](GOVERNANCE.md) · [CONTRIBUTING.md 贡献指南](CONTRIBUTING.md)
