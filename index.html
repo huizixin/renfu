@@ -161,7 +161,7 @@
             <span class="hero-line" id="hero-l1">万端</span>
             <span class="hero-line hero-line-accent" id="hero-l2">归己</span>
           </h1>
-          <p class="hero-sub" id="hero-sub">所有终端都是入口：手机 · PC · 眼镜 · 耳机 · 手链 · 手表 · 车机 · 音箱……<br>个人终端 + 自部署云服务（开源 harness）＝ 自己的个人助手：n 个终端 → 1 个自己 → n 个 MCP 能力</p>
+          <p class="hero-sub" id="hero-sub">所有终端都是入口：手机 · PC · 眼镜 · 耳机 · 手链 · 手表 · 车机 · 音箱……<br>个人终端 + 自部署云服务（开源 harness）＝ 自己的个人助手：多端归自己，一个助手调用多个 MCP 能力</p>
           <div class="hero-dots" role="tablist" aria-label="两个核心理念轮播">
             <button type="button" class="hero-dot is-active" data-slide="0" aria-label="理念一 万端归己：所有终端都是入口，个人终端加自部署云的个人助手" aria-pressed="true"></button>
             <button type="button" class="hero-dot" data-slide="1" aria-label="理念二 万源归录：能力服务端来登记备案" aria-pressed="false"></button>
@@ -183,29 +183,29 @@
           <span class="sec-no" aria-hidden="true">00</span>
           <div class="sec-head-body">
             <p class="eyebrow" data-i18n="arch.eyebrow">架构全景</p>
-            <h2 id="arch-title" data-i18n="arch.h2">n 多用户端 → 服务端 →<br>n MCP 能力</h2>
-            <p class="sec-key reveal" data-i18n="arch.key">一句话：<strong>所有终端都是入口，核心是自己的个人助手</strong>（个人终端 + 自部署云服务），向下串起服务端与 n 个 MCP 能力。</p>
-            <p class="lead reveal" data-i18n="arch.lead">个人助手的整体架构：n 多用户端（手机、PC、眼镜、耳机、手链、手表、车机、音箱及其他硬件）→ 服务端（你部署的开源 harness 与模型）→ n 个 MCP 能力（服务方能力端点）。能力登记台是<strong>单独的一条主线产品，不是个人助手的延伸</strong>——独立建设、独立部署、独立版本，只记录、验证与中性检索，不排序、不竞价、不落用户数据。</p>
+            <h2 id="arch-title" data-i18n="arch.h2">多用户端 → 服务端 →<br>MCP 能力</h2>
+            <p class="sec-key reveal" data-i18n="arch.key">一句话：<strong>所有终端都是入口，核心是自己的个人助手</strong>（个人终端 + 自部署云服务），向下串起服务端与多个 MCP 能力。</p>
+            <p class="lead reveal" data-i18n="arch.lead">个人助手的整体架构：多用户端（手机、PC、眼镜、耳机、手链、手表、车机、音箱及其他硬件）→ 服务端（你部署的开源 harness 与模型）→ 多个 MCP 能力（服务方能力端点）。能力登记台是<strong>单独的一条主线产品，不是个人助手的延伸</strong>——独立建设、独立部署、独立版本，只记录、验证与中性检索，不排序、不竞价、不落用户数据。</p>
           </div>
         </header>
 
-        <div class="flow reveal" aria-label="个人助手整体架构：n 多用户端 → 服务端 → n MCP 能力">
+        <div class="flow reveal" aria-label="个人助手整体架构：多用户端 → 服务端 → MCP 能力">
           <article class="flow-node">
-            <span class="flow-num" aria-hidden="true">n</span>
+            <span class="flow-num" aria-hidden="true">01</span>
             <h3 data-i18n="arch.f0.title">多用户端</h3>
             <p data-i18n="arch.f0.desc">所有设备用户端都是入口：手机 · PC · 平板 · 手表 · 眼镜 · 耳机 · 手链 · 车机 · 音箱及其他硬件；其他硬件按接入实现规范接入。</p>
             <p class="flow-meta">P3 Luna · P6 Jupiter</p>
           </article>
           <div class="flow-arrow" aria-hidden="true"></div>
           <article class="flow-node flow-node-core">
-            <span class="flow-num" aria-hidden="true">1</span>
+            <span class="flow-num" aria-hidden="true">02</span>
             <h3 data-i18n="arch.f1.title">服务端</h3>
             <p data-i18n="arch.f1.desc">你自部署的云端服务：运行开源可审计、可替换的 harness 与模型（示例：opencode harness + DeepSeek），负责规划、记忆、多步工具调用、模型替换与提示注入防护；不持有支付私钥，高风险动作由端侧确认。</p>
             <p class="flow-meta">P4 Mars · P5 Venus</p>
           </article>
           <div class="flow-arrow" aria-hidden="true"></div>
           <article class="flow-node">
-            <span class="flow-num" aria-hidden="true">n</span>
+            <span class="flow-num" aria-hidden="true">03</span>
             <h3 data-i18n="arch.f2.title">MCP 能力</h3>
             <p data-i18n="arch.f2.desc">服务方以 MCP 能力端点接入：自发布签名能力清单，个人助手按用户意图与用户策略发现候选，回源验证后调用并生成可核验回执。</p>
             <p class="flow-meta">P2 Mercury · service endpoints</p>
@@ -233,7 +233,7 @@
           <div class="sec-head-body">
             <p class="eyebrow" data-i18n="vision.eyebrow">理念</p>
             <h2 id="vision-title" data-i18n="vision.h2">入口可以更短，<br>权力不能更集中</h2>
-            <p class="sec-key reveal" data-i18n="vision.key">两条核心观念各有名字：<strong>万端归己</strong>（OwnTerm）——N 个终端归向 1 个自己的个人助手，再由这 1 个助手调用 N 个 MCP 能力；<strong>万源归录</strong>（OneRecord）——N 个能力服务端来登记备案，汇成 1 份公开记录，只记录、不排序。</p>
+            <p class="sec-key reveal" data-i18n="vision.key">两条核心观念各有名字：<strong>万端归己</strong>（OwnTerm）——多个终端归向一个自己的个人助手，再由这个助手调用多个 MCP 能力；<strong>万源归录</strong>（OneRecord）——多个能力服务端来登记备案，汇成一份公开记录，只记录、不排序。</p>
             <p class="lead reveal" data-i18n="vision.lead">以下是对数字交互入口演变的观察与工作假设：未来不是“只有订票、打车这类低决策服务交给助手”，而是所有数字交互的入口都可能从 App 迁移到个人助手。助手是意图到能力端点的编排层，不是内容所有者、社交图谱所有者或支付权力所有者。<strong>「所有」是发起范围，不是自动执行范围。</strong></p>
           </div>
         </header>
