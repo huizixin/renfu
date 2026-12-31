@@ -16,3 +16,4 @@
 |---|---|---|---|
 | 0001 | RFC 模板与提案规范示例 | template | 全部 |
 | [0002](0002-soften-core-judgment-wording.md) | 将「核心判断」调整为「观察与前提」 | accepted | 全部（措辞） |
+| [0003](0003-personal-vision-framing.md) | 明确整套理念的个人构想定位 | accepted | 全部（定位） |

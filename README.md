@@ -6,7 +6,9 @@
 
 **「所有」是发起范围，不是自动执行范围。**
 
-🌐 官网：[https://huizixin.github.io/renfu/](https://huizixin.github.io/renfu/) · 权威文档：[RENFU-00 v1.1](docs/RENFU-00-vision-naming-v1.1.md)（[v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md)）
+> **定位说明**：本项目是提出者惠子鑫（huizixin）的**个人想法与对未来的想象**，不是确定性预言、行业结论或对所有人的约束。项目以「第一块试金石」等可检验方式逐步验证；任何人都可以基于这些想法与已有代码继续修正、补充与实现，只需保留署名与许可。
+
+🌐 官网：[https://huizixin.github.io/renfu/](https://huizixin.github.io/renfu/) · 权威文档：[RENFU-00 v1.2](docs/RENFU-00-vision-naming-v1.2.md)（[v1.1](docs/RENFU-00-vision-naming-v1.1.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md)）
 
 ---
 
@@ -20,7 +22,7 @@
 
 助手是**意图到能力端点的编排层**；高风险、隐私敏感、社交关系和内容消费保留端侧处理、显式确认和可撤回授权。“所有”是发起范围，不是自动执行范围。
 
-### 真正的风险
+### 我们关注的风险
 
 如果这个入口由少数厂商的闭源 Bot 控制，用户的意图、位置、联系人、社交关系、内容偏好、支付和长期记忆会向少数节点集中。入口越短，用户比价越少，默认调用权越值钱；最后不是“用户选择服务”，而是“少数平台决定用户看见谁、默认调用谁”。这会形成比 App Store 更集中的新入口。
 
@@ -38,6 +40,8 @@
 - 平台开源、可自部署、索引可镜像、用户可切换默认索引、偏好可迁移，防止登记平台自己变成新的垄断入口。
 
 ### 四条不可妥协的原则
+
+> 以下四条是本项目采纳的设计约束（由提出者设定），用于保证按此构想实现的系统不滑向新的入口垄断；不是对外部项目或他人的强制要求。
 
 1. **服务方自发布，平台只记录** —— 平台不是裁判，不决定谁好谁坏，不排序、不卖默认调用位、不做黑箱封禁；排序交给 AI 端和用户策略。
 2. **用户数据不落登记平台** —— 不记录原始语音、精确位置、联系人、社交图谱、聊天内容、观看历史、支付凭证明文和交易全文。
@@ -130,7 +134,7 @@ S0 官网与治理（当前）→ S1 Axis 规范 → S2 Mercury 供给侧试金�
 
 ## 四、文档与参与
 
-- [RENFU-00 理念、目标、建设内容与命名 v1.1（当前权威版）](docs/RENFU-00-vision-naming-v1.1.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md) · [RFC 0002 措辞修订说明](docs/rfcs/0002-soften-core-judgment-wording.md)
+- [RENFU-00 理念、目标、建设内容与命名 v1.2（当前权威版）](docs/RENFU-00-vision-naming-v1.2.md) · [v1.1](docs/RENFU-00-vision-naming-v1.1.md) · [v1.0 冻结留档](docs/RENFU-00-vision-naming-v1.0.md) · [RFC 0002](docs/rfcs/0002-soften-core-judgment-wording.md) · [RFC 0003](docs/rfcs/0003-personal-vision-framing.md)
 - [文档索引与编号体系](docs/INDEX.md) · [实施计划与路线图](docs/IMPLEMENTATION-PLAN.md)
 - [许可、署名与 Git 管理标准](docs/GIT-AND-LICENSE-STANDARD.md) · [官网设计与上线说明](docs/WEBSITE-PLAN.md) · [RFC 提案索引](docs/rfcs/README.md)
 - [AGENTS.md 项目级智能体规则](AGENTS.md) · [GOVERNANCE.md 治理规则](GOVERNANCE.md) · [CONTRIBUTING.md 贡献指南](CONTRIBUTING.md)

@@ -6,8 +6,9 @@
 
 | 编号 | 文档 | 归属 | 状态 |
 |---|---|---|---|
-| RENFU-00 | [理念、目标、建设内容与命名 v1.1](RENFU-00-vision-naming-v1.1.md)（当前措辞版） | 全项目 | **ratified** |
-| RENFU-00 | [理念、目标、建设内容与命名 v1.0](RENFU-00-vision-naming-v1.0.md)（原版留档） | 全项目 | frozen（仅措辞由 v1.1 修订，见 [RFC 0002](rfcs/0002-soften-core-judgment-wording.md)） |
+| RENFU-00 | [理念、目标、建设内容与命名 v1.2](RENFU-00-vision-naming-v1.2.md)（当前权威版） | 全项目 | **ratified** |
+| RENFU-00 | [理念、目标、建设内容与命名 v1.1](RENFU-00-vision-naming-v1.1.md)（留档） | 全项目 | archived（见 [RFC 0002](rfcs/0002-soften-core-judgment-wording.md)） |
+| RENFU-00 | [理念、目标、建设内容与命名 v1.0](RENFU-00-vision-naming-v1.0.md)（原版留档） | 全项目 | frozen（见 [RFC 0003](rfcs/0003-personal-vision-framing.md)） |
 | RENFU-01 | Axis 能力清单 / 签名 / 版本 / 透明日志 / 争议与「不做清单」规范 | P0 独立规范层 | planned |
 | RENFU-02 | Mercury 服务接入与回执规范 | P2 支撑套件 | planned |
 | RENFU-03 | Sol 登记台 API、数据模型与中性检索契约 | P1 | planned |
