@@ -2,6 +2,13 @@
 
 本项目遵循语义化版本与 Conventional Commits；此处记录对外可见的里程碑。
 
+## 2026-12-31 — 官网：整体提亮、上滚玻璃顶栏、架构改为 n 多用户端 → 服务端 → n MCP 能力
+
+- 配色整体提亮：深空底 `#0C1528` / `#142240`、顶部辉光 `#2A4270`、正文 `#F5F9FF`、次要文字 `#C8D4E8`，极光透明度增强。
+- 顶栏静止透明；向上滚动时出现玻璃态背景，回到顶部或向下滚动时恢复透明。
+- 架构全景改为「n 多用户端 → 服务端 → n MCP 能力」三段流程图；能力登记台保留为独立的「不是个人助手的延伸」卡片。
+- 同步 README、AGENTS.md、docs/WEBSITE-PLAN.md。
+
 ## 2026-12-31 — 子项目智能体分工：每个子项目一个负责智能体，各自改动各自提交
 
 - 新增 `docs/AGENT-OWNERSHIP.md`：八域（P0～P7）各对应一个负责智能体（`agent:axis` / `agent:sol` / `agent:mercury` / `agent:luna` / `agent:mars` / `agent:venus` / `agent:jupiter` / `agent:saturn`），治理、文档与官网由 `agent:governance` 负责。

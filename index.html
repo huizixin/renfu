@@ -64,56 +64,44 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">00 / 架构全景</p>
-          <h2 id="arch-title">入口 · 个人助手 ·<br>云端 harness · 能力登记台</h2>
-          <p>所有设备用户端都是入口；核心是个人助手（包含 App、PC 端等入口，其他硬件按接入实现规范接入），云端运行开源的 harness 与模型。能力登记台是<strong>单独的一条主线产品，不是个人助手的延伸</strong>——它只记录、验证与中性检索，不排序。</p>
+          <h2 id="arch-title">n 多用户端 → 服务端 →<br>n MCP 能力</h2>
+          <p>个人助手的整体架构：所有设备用户端都是入口，服务端统一编排，下游接入 n 个 MCP 能力。能力登记台是<strong>单独的一条主线产品，不是个人助手的延伸</strong>——它与个人助手独立建设、独立部署、独立版本，只记录、验证与中性检索，不排序。</p>
         </div>
 
-        <ol class="arch-stack" aria-label="四层架构">
-          <li class="arch-layer glass reveal">
-            <span class="arch-no" aria-hidden="true">01</span>
+        <div class="arch-flow glass reveal" aria-label="个人助手整体架构：n 多用户端 → 服务端 → n MCP 能力">
+          <div class="arch-node">
+            <span class="arch-node-n" aria-hidden="true">n</span>
+            <h3>多用户端</h3>
+            <p>所有设备用户端都是入口：手机 App · PC 客户端 · 网页 · 平板 · 手表 · 眼镜 · 耳机 · 车机 · 音箱及其他硬件；其他硬件按接入实现规范接入。</p>
+            <span class="arch-node-meta">P3 守 Luna · P6 形 Jupiter</span>
+          </div>
+          <div class="arch-flow-arrow" aria-hidden="true"></div>
+          <div class="arch-node arch-node-core">
+            <span class="arch-node-n" aria-hidden="true">1</span>
+            <h3>服务端</h3>
+            <p>云端运行开源可审计、可替换的 harness 与模型（示例：opencode harness + DeepSeek），负责规划、记忆、多步工具调用、模型替换与提示注入防护；不持有支付私钥，高风险动作由端侧确认。</p>
+            <span class="arch-node-meta">P4 思 Mars · P5 契 Venus</span>
+          </div>
+          <div class="arch-flow-arrow" aria-hidden="true"></div>
+          <div class="arch-node">
+            <span class="arch-node-n" aria-hidden="true">n</span>
+            <h3>MCP 能力</h3>
+            <p>服务方以 MCP 能力端点接入：自发布签名能力清单，个人助手按用户意图与用户策略发现候选，回源验证后调用并生成可核验回执。</p>
+            <span class="arch-node-meta">P2 桥 Mercury · 服务方能力端点</span>
+          </div>
+        </div>
+
+        <div class="arch-independent glass reveal">
+          <p class="arch-split-label"><span>独立主线产品 · 不是个人助手的延伸</span></p>
+          <div class="arch-independent-body">
+            <span class="arch-no" aria-hidden="true">P1</span>
             <div class="arch-body">
-              <h3 class="arch-name">所有设备端 <span>都是入口</span></h3>
-              <p>手机 App · PC 客户端 · 网页 · 平板 · 手表 · 眼镜 · 耳机 · 车机 · 音箱及其他硬件，都是用户发起意图的入口。</p>
-            </div>
-            <span class="arch-tag">用户入口</span>
-          </li>
-          <li class="arch-arrow" aria-hidden="true"><span></span></li>
-          <li class="arch-layer glass reveal">
-            <span class="arch-no" aria-hidden="true">02</span>
-            <div class="arch-body">
-              <h3 class="arch-name">个人助手 <span>核心</span></h3>
-              <p>App、PC 端等入口的统一核心，其他硬件按接入实现规范接入。端侧网关脱敏、保管密钥、发起审批卡、本地审计与断网降级；高风险动作必须显式确认。</p>
-            </div>
-            <span class="arch-tag">P3 守 Luna · P6 形 Jupiter</span>
-          </li>
-          <li class="arch-arrow" aria-hidden="true"><span></span></li>
-          <li class="arch-layer glass reveal">
-            <span class="arch-no" aria-hidden="true">03</span>
-            <div class="arch-body">
-              <h3 class="arch-name">云端 harness <span>可审计、可替换</span></h3>
-              <p>负责规划、记忆、多步工具调用、模型替换与提示注入防护；不持有支付私钥。开源是数据隐私的前提：例如运行开源的 opencode harness 与开源的 DeepSeek 模型，仅为示例、可替换。</p>
-            </div>
-            <span class="arch-tag">P4 思 Mars · P5 契 Venus</span>
-          </li>
-          <li class="arch-split reveal" aria-hidden="true"><span>独立主线产品 · 不是个人助手的延伸</span></li>
-          <li class="arch-layer arch-layer-independent glass reveal">
-            <span class="arch-no" aria-hidden="true">04</span>
-            <div class="arch-body">
-              <h3 class="arch-name">能力登记台 <span>独立主线产品 · 只记录，不排序</span></h3>
-              <p>单独的一个主线产品，不是个人助手的延伸、附属模块或内部组件：独立建设、独立部署、独立版本。服务方能力清单的详细记录、验证与中性检索；公开透明日志、风险标记与公开申诉。不排序、不竞价、不卖默认调用位、不落用户数据，可自部署与被镜像。</p>
+              <h3 class="arch-name">能力登记台 <span>只记录，不排序</span></h3>
+              <p>单独的一个主线产品，不是个人助手的延伸、附属模块或内部组件：独立建设、独立部署、独立版本。服务方能力清单的详细记录、验证与中性检索；公开透明日志、风险标记与公开申诉。不排序、不竞价、不卖默认调用位、不落用户数据，可自部署与被镜像。个人助手只在用户策略下查询登记台，并回源调用 MCP 能力。</p>
             </div>
             <span class="arch-tag">P1 明 Sol · P0 枢 Axis</span>
-          </li>
-          <li class="arch-arrow" aria-hidden="true"><span></span></li>
-          <li class="arch-layer arch-layer-end glass reveal">
-            <span class="arch-no" aria-hidden="true">05</span>
-            <div class="arch-body">
-              <h3 class="arch-name">服务方能力端点 <span>自发布、可回源验证</span></h3>
-              <p>票务、内容、设备、交易等服务方自行发布签名能力清单；个人助手按用户意图与用户策略发现候选，回源验证后调用并生成回执。</p>
-            </div>
-            <span class="arch-tag">P2 桥 Mercury · 服务方</span>
-          </li>
-        </ol>
+          </div>
+        </div>
       </div>
     </section>
 

@@ -11,23 +11,23 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  /* 深空底色与文字 */
-  --bg-0: #05080F;
-  --bg-1: #0A0F1C;
-  --ink: #EEF3FA;
-  --ink-2: #AEB9CC;
-  --ink-3: #8A97AE;
+  /* 深空底色（提亮版）与文字 */
+  --bg-0: #0C1528;
+  --bg-1: #142240;
+  --ink: #F5F9FF;
+  --ink-2: #C8D4E8;
+  --ink-3: #9FB0CA;
 
   /* 冷色三色：青 / 靛 / 薄荷 */
   --cyan: #6EE7F9;
-  --indigo: #8B9CFF;
+  --indigo: #93A4FF;
   --mint: #5EEAD4;
   --accent: var(--cyan);
 
-  --line: rgba(255, 255, 255, 0.10);
-  --line-strong: rgba(255, 255, 255, 0.18);
-  --glass-hi: rgba(255, 255, 255, 0.085);
-  --glass-lo: rgba(255, 255, 255, 0.03);
+  --line: rgba(255, 255, 255, 0.13);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --glass-hi: rgba(255, 255, 255, 0.12);
+  --glass-lo: rgba(255, 255, 255, 0.045);
 
   --radius: 20px;
   --radius-sm: 12px;
@@ -121,7 +121,7 @@ code {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(120% 80% at 50% -10%, #101A30 0%, var(--bg-1) 42%, var(--bg-0) 100%);
+  background: radial-gradient(120% 90% at 50% -10%, #2A4270 0%, var(--bg-1) 46%, var(--bg-0) 100%);
 }
 
 .bg-aurora { position: absolute; inset: 0; }
@@ -132,17 +132,17 @@ code {
 }
 .bg-aurora span:nth-child(1) {
   width: 60vw; height: 60vw; left: -10vw; top: -8vw;
-  background: radial-gradient(circle at center, rgba(139, 156, 255, 0.42), rgba(139, 156, 255, 0) 62%);
+  background: radial-gradient(circle at center, rgba(147, 164, 255, 0.52), rgba(147, 164, 255, 0) 62%);
   animation: drift-a 34s ease-in-out infinite alternate;
 }
 .bg-aurora span:nth-child(2) {
   width: 56vw; height: 56vw; right: -14vw; top: 8vh;
-  background: radial-gradient(circle at center, rgba(110, 231, 249, 0.30), rgba(110, 231, 249, 0) 62%);
+  background: radial-gradient(circle at center, rgba(110, 231, 249, 0.40), rgba(110, 231, 249, 0) 62%);
   animation: drift-b 40s ease-in-out infinite alternate;
 }
 .bg-aurora span:nth-child(3) {
   width: 50vw; height: 50vw; left: 28vw; bottom: -12vw;
-  background: radial-gradient(circle at center, rgba(94, 234, 212, 0.22), rgba(94, 234, 212, 0) 62%);
+  background: radial-gradient(circle at center, rgba(94, 234, 212, 0.30), rgba(94, 234, 212, 0) 62%);
   animation: drift-c 46s ease-in-out infinite alternate;
 }
 @keyframes drift-a { to { transform: translate3d(8vw, 10vh, 0) scale(1.08); } }
@@ -193,8 +193,15 @@ code {
   z-index: 30;
   background: transparent;
   border-bottom: 1px solid transparent;
+  transition: background-color 250ms ease-out, border-color 250ms ease-out;
 }
-.site-header.is-scrolled { background: transparent; }
+/* 向上滚动时出现玻璃态背景；回到顶部或向下滚动时恢复透明 */
+.site-header.is-scrolled {
+  background: rgba(22, 38, 68, 0.58);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-bottom-color: var(--line);
+}
 
 .header-inner {
   display: flex;
@@ -602,6 +609,94 @@ code {
 }
 .arch-split::after { background: linear-gradient(90deg, rgba(139, 156, 255, 0.55), transparent); }
 
+/* 个人助手整体架构：n 多用户端 → 服务端 → n MCP 能力 */
+.arch-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+  padding: clamp(20px, 2.6vw, 32px);
+}
+.arch-node {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2vw, 26px);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+}
+.arch-node-core {
+  border-color: rgba(110, 231, 249, 0.38);
+  background: linear-gradient(180deg, rgba(110, 231, 249, 0.12), rgba(110, 231, 249, 0.03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 60px -30px rgba(110, 231, 249, 0.45);
+}
+.arch-node-n {
+  font-family: var(--font-mono);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--cyan), var(--indigo));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.arch-node h3 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+.arch-node p { margin: 0 0 var(--space-4); color: var(--ink-2); font-size: 0.95rem; }
+.arch-node-meta {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+.arch-flow-arrow { display: grid; place-items: center; min-width: 28px; }
+.arch-flow-arrow::before {
+  content: "→";
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(110, 231, 249, 0.6);
+}
+
+/* 独立主线产品：能力登记台 */
+.arch-independent {
+  margin-top: var(--space-6);
+  padding: clamp(22px, 2.6vw, 34px);
+  border-color: rgba(139, 156, 255, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 30px 80px -44px rgba(139, 156, 255, 0.55);
+}
+.arch-split-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.14em;
+  color: var(--indigo);
+}
+.arch-split-label::before, .arch-split-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(147, 164, 255, 0.55));
+}
+.arch-split-label::after { background: linear-gradient(90deg, rgba(147, 164, 255, 0.55), transparent); }
+.arch-split-label span { white-space: nowrap; }
+.arch-independent-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-6);
+}
+
 /* ---------- 跑马灯 ---------- */
 
 .ticker {
@@ -860,6 +955,9 @@ section { position: relative; padding: clamp(72px, 9vw, 128px) 0; }
 @media (max-width: 980px) {
   .hero-inner { grid-template-columns: 1fr; gap: var(--space-8); min-height: 0; }
   .orbit { width: min(320px, 80vw); }
+  .arch-flow { grid-template-columns: 1fr; gap: var(--space-2); }
+  .arch-flow-arrow { min-height: 30px; }
+  .arch-flow-arrow::before { content: "↓"; }
 }
 
 @media (max-width: 760px) {
@@ -883,6 +981,8 @@ section { position: relative; padding: clamp(72px, 9vw, 128px) 0; }
   .site-nav a { padding: 12px 16px; }
   .hero-statement { font-size: clamp(1.5rem, 7vw, 2.2rem); }
   .arch-layer { grid-template-columns: 1fr; gap: var(--space-3); padding: 22px 20px; }
+  .arch-independent-body { grid-template-columns: 1fr; gap: var(--space-3); }
+  .arch-split-label span { white-space: normal; }
   .arch-tag { justify-self: start; white-space: normal; }
   .arch-arrow { height: 22px; }
   .grid-two, .principles, .goals { grid-template-columns: 1fr; }

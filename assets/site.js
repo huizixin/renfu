@@ -59,9 +59,19 @@
   var progress = document.querySelector('.progress');
   var ticking = false;
 
+  var lastY = window.scrollY || window.pageYOffset || 0;
+
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
-    header.classList.toggle('is-scrolled', y > 24);
+    if (y <= 24) {
+      header.classList.remove('is-scrolled');
+    } else if (y < lastY - 2) {
+      /* 向上滚动时出现玻璃态背景 */
+      header.classList.add('is-scrolled');
+    } else if (y > lastY + 2) {
+      header.classList.remove('is-scrolled');
+    }
+    lastY = y;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
     progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
@@ -78,7 +88,7 @@
 
   /* ---------- 滚动渐显（仅由脚本添加类名，无脚本或无观察器时全部可见） ---------- */
 
-  var targets = document.querySelectorAll('.card, .principle, .goal, .callout, .acronym-item, .roadmap, .arch-layer');
+  var targets = document.querySelectorAll('.card, .principle, .goal, .callout, .acronym-item, .roadmap, .arch-flow, .arch-independent');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var reveal = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
